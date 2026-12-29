@@ -1,0 +1,19 @@
+---
+# The main text alone, for submission as a TeX file (main.tex). Render with
+# render-submission.sh. The other header options are in _metadata.yml.
+#
+# References to the supplement's figures, tables and sections are filled in
+# from the supplement's label table by the filter.
+filters:
+  - cross-document-refs.lua
+  - asm-template.lua
+external-labels: labels-supplement.tsv
+format:
+  pdf:
+    keep-tex: true
+    # Keep the .aux file, which render-submission.sh reads the figure and
+    # table numbers from, and the .log file, which it checks for bad links.
+    latex-clean: false
+---
+
+{{< include _main.qmd >}}

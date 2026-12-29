@@ -1,0 +1,1468 @@
+taxid	name	rank	family	genus	species	p_ww_human_source	status	p_infects_human	primary_host	n_records	n_records_with_host	pct_records_host_human
+3428315	Dolmedivirus noldo	species	Adamaviridae	Dolmedivirus	Dolmedivirus noldo	0.31	excluded: score below threshold	0.18	unknown	2	2	0
+3152476	Dolmedivirus	genus	Adamaviridae	Dolmedivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3152106	Adamaviridae	family	Adamaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+108098	Human mastadenovirus B	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus blackbeardi	0.91	retained	0.97	human	7351	6466	98.4
+3241406	Mastadenovirus blackbeardi	species	Adenoviridae	Mastadenovirus	Mastadenovirus blackbeardi	0.89	retained	0.93	human	7370	6485	98.4
+10533	Human adenovirus 1	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.91	retained	0.98	human	1066	993	99.6
+10515	Human adenovirus 2	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.94	retained	0.98	human	1763	1538	100
+28285	Human adenovirus 5	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.92	retained	0.98	human	584	522	99.8
+879186	Human adenovirus 57	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.94	retained	0.97	human	50	50	100
+10534	Human adenovirus 6	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.94	retained	0.98	human	244	209	100
+129951	Human mastadenovirus C	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.92	retained	0.97	human	5827	5182	99.3
+3241411	Mastadenovirus caesari	species	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.89	retained	0.93	human	5856	5211	99.3
+585065	Simian adenovirus 31	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	NA	not scored: no NCBI Virus records	NA	NA	NA	NA	NA
+585087	Simian adenovirus 31.1	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.28	excluded: score below threshold	0.31	nonhuman_primate	2	0	NA
+585093	Simian adenovirus 40.1	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.61	retained	0.55	human	1	0	NA
+585097	Simian adenovirus 42.1	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.3	excluded: score below threshold	0.3	nonhuman_primate	1	0	NA
+585099	Simian adenovirus 42.3	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.34	excluded: score below threshold	0.31	nonhuman_primate	1	0	NA
+585078	Simian adenovirus 44	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus caesari	0.29	excluded: score below threshold	0.29	nonhuman_primate	1	0	NA
+245072	Human adenovirus 51	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus dominans	0.94	retained	0.96	human	17	5	100
+130310	Human mastadenovirus D	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus dominans	0.91	retained	0.97	human	2993	1960	99
+3241420	Mastadenovirus dominans	species	Adenoviridae	Mastadenovirus	Mastadenovirus dominans	0.89	retained	0.95	human	2993	1960	99
+28284	Human adenovirus 40	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus faecale	0.94	retained	0.97	human	536	437	99.8
+10524	Human adenovirus 41	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus faecale	0.94	retained	0.97	human	2277	1977	100
+130309	Human mastadenovirus F	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus faecale	0.91	retained	0.96	human	3923	3321	99.6
+3241426	Mastadenovirus faecale	species	Adenoviridae	Mastadenovirus	Mastadenovirus faecale	0.91	retained	0.95	human	3947	3337	99.6
+3241429	Mastadenovirus longumcaudae	species	Adenoviridae	Mastadenovirus	Mastadenovirus longumcaudae	0.26	excluded: score below threshold	0.12	nonhuman_primate	27	25	0
+995022	Simian adenovirus 49	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus longumcaudae	0.13	excluded: score below threshold	0.12	nonhuman_primate	2	2	0
+1962299	Simian mastadenovirus B	no rank	Adenoviridae	Mastadenovirus	Mastadenovirus longumcaudae	0.17	excluded: score below threshold	0.1	nonhuman_primate	27	25	0
+10509	Mastadenovirus	genus	Adenoviridae	Mastadenovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10508	Adenoviridae	family	Adenoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3048417	Alphatorquevirus homin15	species	Anelloviridae	Alphatorquevirus	Alphatorquevirus homin15	0.93	retained	0.94	human	51	47	100
+687355	Torque teno virus 16	no rank	Anelloviridae	Alphatorquevirus	Alphatorquevirus homin15	0.93	retained	0.93	human	26	24	100
+687331	Alphatorquevirus	genus	Anelloviridae	Alphatorquevirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+687329	Anelloviridae	family	Anelloviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2499674	Betaarterivirus	genus	Arteriviridae	Betaarterivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+76803	Arteriviridae	family	Arteriviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2499607	Variarterivirinae	subfamily	Arteriviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10497	African swine fever virus	no rank	Asfarviridae	Asfivirus	Asfivirus haemorrhagiae	0.04	excluded: score below threshold	0.07	livestock	17671	15432	0
+3426474	Asfivirus haemorrhagiae	species	Asfarviridae	Asfivirus	Asfivirus haemorrhagiae	0.04	excluded: score below threshold	0.07	livestock	17766	15527	0
+39743	Asfivirus	genus	Asfarviridae	Asfivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+137992	Asfarviridae	family	Asfarviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1239438	Avastrovirus 2	no rank	Astroviridae	Avastrovirus	Avastrovirus galli	0.17	excluded: score below threshold	0.15	poultry	161	120	1.7
+3426505	Avastrovirus galli	species	Astroviridae	Avastrovirus	Avastrovirus galli	0.15	excluded: score below threshold	0.15	poultry	161	120	1.7
+336960	Avian nephritis virus 1	no rank	Astroviridae	Avastrovirus	Avastrovirus galli	0.07	excluded: score below threshold	0.1	poultry	71	57	1.8
+70793	Turkey astrovirus	species	Astroviridae	Avastrovirus	Turkey astrovirus	0.12	excluded: score below threshold	0.07	poultry	145	39	0
+249589	Avastrovirus	genus	Astroviridae	Avastrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+336962	unclassified Avastrovirus	no rank	Astroviridae	Avastrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1137931	Astrovirus wild boar/WBAstV-1/2011/HUN	species	Astroviridae	Mamastrovirus	Astrovirus wild boar/WBAstV-1/2011/HUN	0.32	excluded: score below threshold	0.15	other_mammal	4	4	0
+1518574	Burkina Faso astrovirus	species	Astroviridae	Mamastrovirus	Burkina Faso astrovirus	0.93	retained	0.92	human	2	2	100
+1518575	Human astrovirus BF34	no rank	Astroviridae	Mamastrovirus	Burkina Faso astrovirus	0.93	retained	0.93	human	2	2	100
+1157338	Canine astrovirus	species	Astroviridae	Mamastrovirus	Canine astrovirus	0.09	excluded: score below threshold	0.06	companion_animal	329	317	0
+1662272	Dromedary astrovirus	species	Astroviridae	Mamastrovirus	Dromedary astrovirus	0.2	excluded: score below threshold	0.12	livestock	15	15	0
+1389204	Feline astrovirus 2	species	Astroviridae	Mamastrovirus	Feline astrovirus 2	0.08	excluded: score below threshold	0.06	companion_animal	6	5	0
+1413815	Feline astrovirus Viseu	no rank	Astroviridae	Mamastrovirus	Feline astrovirus 2	0.08	excluded: score below threshold	0.05	companion_animal	1	1	0
+683173	Astrovirus VA2	no rank	Astroviridae	Mamastrovirus	HMO Astrovirus A	0.85	retained	0.61	human	190	123	100
+682382	HMO Astrovirus A	species	Astroviridae	Mamastrovirus	HMO Astrovirus A	0.8	retained	0.6	human	195	128	100
+1538452	Feline astrovirus D1	no rank	Astroviridae	Mamastrovirus	Mamastrovirus felis	0.08	excluded: score below threshold	0.05	companion_animal	4	4	0
+1239566	Mamastrovirus 2	no rank	Astroviridae	Mamastrovirus	Mamastrovirus felis	0.14	excluded: score below threshold	0.07	companion_animal	204	202	0
+3430626	Mamastrovirus felis	species	Astroviridae	Mamastrovirus	Mamastrovirus felis	0.13	excluded: score below threshold	0.06	companion_animal	208	206	0
+12456	Human astrovirus 1	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.98	human	1267	967	100
+626160	Human astrovirus 1 Beijing/128/2005/CHN	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.98	human	1	1	100
+626164	Human astrovirus 1 Beijing/176/2006/CHN	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.95	retained	0.98	human	1	1	100
+626180	Human astrovirus 1 Beijing/291/2007/CHN	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.98	human	1	1	100
+626181	Human astrovirus 1 Beijing/293/2007/CHN	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.98	human	1	1	100
+12701	Human astrovirus 2	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.96	human	117	44	100
+35740	Human astrovirus 3	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.93	retained	0.97	human	125	42	100
+35300	Human astrovirus 4	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.97	human	201	147	100
+35741	Human astrovirus 5	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.93	retained	0.97	human	121	93	100
+37130	Human astrovirus 6	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.97	human	20	8	100
+38950	Human astrovirus 7	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.94	retained	0.97	human	8	2	100
+43358	Human astrovirus 8	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.93	retained	0.96	human	119	62	100
+1239565	Mamastrovirus 1	no rank	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.91	retained	0.97	human	2773	2032	99.9
+3430629	Mamastrovirus hominis	species	Astroviridae	Mamastrovirus	Mamastrovirus hominis	0.92	retained	0.97	human	2773	2032	99.9
+568715	Astrovirus MLB1	no rank	Astroviridae	Mamastrovirus	Mamastrovirus melbournense	0.89	retained	0.73	human	329	275	100
+858367	Astrovirus MLB1 HK05	no rank	Astroviridae	Mamastrovirus	Mamastrovirus melbournense	0.89	retained	0.86	human	1	1	100
+1239570	Mamastrovirus 6	no rank	Astroviridae	Mamastrovirus	Mamastrovirus melbournense	0.87	retained	0.75	human	346	289	98.6
+3430631	Mamastrovirus melbournense	species	Astroviridae	Mamastrovirus	Mamastrovirus melbournense	0.86	retained	0.68	human	346	289	98.6
+1239574	Mamastrovirus 10	no rank	Astroviridae	Mamastrovirus	Mamastrovirus mustelae	0.16	excluded: score below threshold	0.06	other_mammal	20	7	0
+3430633	Mamastrovirus mustelae	species	Astroviridae	Mamastrovirus	Mamastrovirus mustelae	0.12	excluded: score below threshold	0.06	other_mammal	20	7	0
+1239567	Mamastrovirus 3	no rank	Astroviridae	Mamastrovirus	Mamastrovirus suisorientalis	0.15	excluded: score below threshold	0.19	livestock	909	837	0.5
+3430637	Mamastrovirus suisorientalis	species	Astroviridae	Mamastrovirus	Mamastrovirus suisorientalis	0.13	excluded: score below threshold	0.13	livestock	913	841	0.5
+3703182	Mamastrovirus suisvulgaris	species	Astroviridae	Mamastrovirus	Mamastrovirus suisvulgaris	0.07	excluded: score below threshold	0.05	livestock	111	111	0
+1105379	Porcine astrovirus 4	no rank	Astroviridae	Mamastrovirus	Mamastrovirus suisvulgaris	0.08	excluded: score below threshold	0.06	livestock	171	171	0
+767521	Astrovirus SG	no rank	Astroviridae	Mamastrovirus	Mamastrovirus virginiaense	0.9	retained	0.83	human	1	1	100
+645687	Astrovirus VA1	no rank	Astroviridae	Mamastrovirus	Mamastrovirus virginiaense	0.81	retained	0.47	human	87	74	100
+1239573	Mamastrovirus 9	no rank	Astroviridae	Mamastrovirus	Mamastrovirus virginiaense	0.81	retained	0.71	human	95	77	98.7
+3430641	Mamastrovirus virginiaense	species	Astroviridae	Mamastrovirus	Mamastrovirus virginiaense	0.81	retained	0.68	human	95	77	98.7
+1105378	Porcine astrovirus 2	species	Astroviridae	Mamastrovirus	Porcine astrovirus 2	0.06	excluded: score below threshold	0.08	livestock	214	214	0
+1161132	Rabbit astrovirus TN/2208/2010	species	Astroviridae	Mamastrovirus	Rabbit astrovirus TN/2208/2010	0.09	excluded: score below threshold	0.05	livestock	2	2	0
+1914442	Rodent astrovirus	species	Astroviridae	Mamastrovirus	Rodent astrovirus	0.13	excluded: score below threshold	0.07	rodent	191	191	0
+249588	Mamastrovirus	genus	Astroviridae	Mamastrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+526119	unclassified Mamastrovirus	no rank	Astroviridae	Mamastrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+683172	Astrovirus MLB2	species	Astroviridae	NA	Astrovirus MLB2	0.77	retained	0.59	human	101	66	100
+1247114	Astrovirus MLB3	species	Astroviridae	NA	Astrovirus MLB3	0.75	retained	0.67	human	7	3	100
+683174	Astrovirus VA3	species	Astroviridae	NA	Astrovirus VA3	0.85	retained	0.8	human	6	5	100
+1247113	Astrovirus VA4	species	Astroviridae	NA	Astrovirus VA4	0.88	retained	0.75	human	2	2	100
+1906170	Bastrovirus-like_virus/VietNam/Bat/17819_21	species	Astroviridae	NA	Bastrovirus-like_virus/VietNam/Bat/17819_21	0.2	excluded: score below threshold	0.15	unknown	3	3	0
+1906173	Bastrovirus/VietNam/Porcine/17489_85	species	Astroviridae	NA	Bastrovirus/VietNam/Porcine/17489_85	0.12	excluded: score below threshold	0.09	livestock	2	2	0
+1868658	Human astrovirus	species	Astroviridae	NA	Human astrovirus	0.91	retained	0.98	human	2241	1822	99.5
+1141625	Murine astrovirus	species	Astroviridae	NA	Murine astrovirus	0.14	excluded: score below threshold	0.07	rodent	120	113	0
+1093928	Porcine astrovirus 5	species	Astroviridae	NA	Porcine astrovirus 5	0.06	excluded: score below threshold	0.06	livestock	106	105	0
+39733	Astroviridae	family	Astroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+352926	unclassified Astroviridae	no rank	Astroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1721090	Tasmanian aquabirnavirus	species	Birnaviridae	Aquabirnavirus	Tasmanian aquabirnavirus	0.04	excluded: score below threshold	0.03	other_vertebrate	30	30	0
+39750	Aquabirnavirus	genus	Birnaviridae	Aquabirnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+344417	unclassified Aquabirnavirus	no rank	Birnaviridae	Aquabirnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3048151	Avibirnavirus gumboroense	species	Birnaviridae	Avibirnavirus	Avibirnavirus gumboroense	0.03	excluded: score below threshold	0.03	poultry	8916	6868	0
+10995	Infectious bursal disease virus	no rank	Birnaviridae	Avibirnavirus	Avibirnavirus gumboroense	0.03	excluded: score below threshold	0.03	poultry	8904	6856	0
+39751	Avibirnavirus	genus	Birnaviridae	Avibirnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3048176	Blosnavirus lati	species	Birnaviridae	Blosnavirus	Blosnavirus lati	0.04	excluded: score below threshold	0.03	other_vertebrate	4	4	0
+2583366	Lates calcarifer birnavirus	no rank	Birnaviridae	Blosnavirus	Blosnavirus lati	0.03	excluded: score below threshold	0.03	other_vertebrate	4	4	0
+564643	Blosnavirus	genus	Birnaviridae	Blosnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10993	Birnaviridae	family	Birnaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+99565	Chiba virus	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.83	human	2	0	NA
+158465	Human calicivirus Hu/NLV/GII/MD145-12/1987/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	NA	not scored: no NCBI Virus records	NA	NA	NA	NA	NA
+235136	Human calicivirus strain Mc37	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.97	human	1	0	NA
+82658	Lordsdale virus	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.92	retained	0.87	human	52	0	NA
+122928	Norovirus GI	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.97	human	9942	5250	99.6
+647514	Norovirus GI.1	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	1670	113	100
+647515	Norovirus GI.2	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.97	human	248	164	100
+647520	Norovirus GI.6	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	160	86	100
+647521	Norovirus GI.7	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	58	52	100
+1529909	Norovirus GI/Hu/JP/2007/GI.P3_GI.3/Shimizu/KK2866	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	2	2	100
+1529910	Norovirus GI/Hu/JP/2007/GI.P8_GI.8/Nagoya/KY531	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	1	1	100
+122929	Norovirus GII	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.98	human	54282	47661	99.5
+490043	Norovirus GII isolates	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.97	human	6216	3976	98.7
+684605	Norovirus GII.12	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.97	human	174	171	99.4
+579114	Norovirus GII.14	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	196	196	100
+552592	Norovirus GII.17	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	1308	1207	99.8
+490039	Norovirus GII.2	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	577	486	100
+1073050	Norovirus GII.21	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.96	human	64	63	100
+490041	Norovirus GII.3	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.97	human	935	872	99.4
+489821	Norovirus GII.4	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.97	human	8808	7682	99.6
+499193	Norovirus GII.6	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.92	retained	0.97	human	504	481	100
+508775	Norovirus GII.9	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.96	human	17	8	100
+1971450	Norovirus GII/Hu/HK/2016/GII.P16_GII.2/CUHK-NS-1082	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	0	NA
+1514999	Norovirus GII/Hu/HKG/2013/GII.4/CUHK-NS-141	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1712669	Norovirus GII/Hu/HKG/2015/GII.Pe_GII.17/CUHK-NS-682	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529911	Norovirus GII/Hu/JP/2000/GII.P12_GII.12/Saitama/KU16	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529914	Norovirus GII/Hu/JP/2001/GII.P22_GII.5/Saitama/T49	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529915	Norovirus GII/Hu/JP/2002/GII.P12_GII.13/Saitama/T80	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529916	Norovirus GII/Hu/JP/2002/GII.P16_GII.17/Saitama/T87	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529917	Norovirus GII/Hu/JP/2002/GII.P5_GII.5/Saitama/T52	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529918	Norovirus GII/Hu/JP/2007/GII.P15_GII.15/Sapporo/HK299	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529919	Norovirus GII/Hu/JP/2007/GII.P21_GII.21/Kawasaki/YO284	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529920	Norovirus GII/Hu/JP/2007/GII.P7_GII.14/Fukuoka/KK282	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1529921	Norovirus GII/Hu/JP/2007/GII.P7_GII.14/Sendai/YG99	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1529923	Norovirus GII/Hu/JP/2010/GII.P7_GII.7/Musashimurayama/TAKAsanKimchi	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.95	human	1	1	100
+1529924	Norovirus GII/Hu/JP/2011/GII/Yuzawa/Gira2HS	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	2	2	100
+1777882	Norovirus GII/Hu/ZAF/2009/GII.P4_GII.4/Johannesburg/4175	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1777884	Norovirus GII/Hu/ZAF/2011/GII.P4_GII.4/Johannesburg/7028	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.97	human	1	1	100
+1777885	Norovirus GII/Hu/ZAF/2012/GII.P4_GII.4/CapeTown/10105	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1777888	Norovirus GII/Hu/ZAF/2012/GII.P4_GII.4/Empangeni/9693	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+262897	Norovirus GIV	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.8	retained	0.89	unknown	242	106	53.8
+1160947	Norovirus GIV.1	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.95	human	55	13	61.5
+2594528	Norovirus GIX	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.92	human	82	74	100
+1246677	Norovirus GV	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.41	excluded: score below threshold	0.33	rodent	281	245	0
+1274209	Norovirus GVI	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.69	retained	0.8	companion_animal	51	51	0
+2978453	Norovirus GVIII	clade	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.96	human	1	1	100
+336619	Norovirus Hu/Chiba/04-1050/2005/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+1406147	Norovirus Hu/GI.2/Jingzhou/2013401/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+658397	Norovirus Hu/GI.2/Leuven/2003/BEL	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1173217	Norovirus Hu/GI.6/Kingston/ACT160D/2010/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1175308	Norovirus Hu/GI/10360/2010/VNM	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+290280	Norovirus Hu/GI/Otofuke/1979/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	0	NA
+546971	Norovirus Hu/GII-4/Aichi4/2006/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+1195631	Norovirus Hu/GII-4/CGMH19/2009/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1195635	Norovirus Hu/GII-4/CGMH23/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1195639	Norovirus Hu/GII-4/CGMH27/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+707416	Norovirus Hu/GII-4/Chiba4/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707423	Norovirus Hu/GII-4/Ehime3/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+546979	Norovirus Hu/GII-4/Ehime5/2006/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707426	Norovirus Hu/GII-4/Ehime5/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+546952	Norovirus Hu/GII-4/Hokkaido2/2006/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707445	Norovirus Hu/GII-4/Hokkaido2/2007/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	0	NA
+707451	Norovirus Hu/GII-4/Hokkaido5/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707455	Norovirus Hu/GII-4/Iwate3/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707459	Norovirus Hu/GII-4/Iwate5/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707471	Norovirus Hu/GII-4/Miyazaki1/2007/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707469	Norovirus Hu/GII-4/Miyazaki12/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+707470	Norovirus Hu/GII-4/Miyazaki13/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+707473	Norovirus Hu/GII-4/Miyazaki2/2007/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707489	Norovirus Hu/GII-4/Nagano3/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+707492	Norovirus Hu/GII-4/Niigata1/2007/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+707498	Norovirus Hu/GII-4/Niigata4/2007/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+546972	Norovirus Hu/GII-4/Sakai2/2006/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+707539	Norovirus Hu/GII-4/Toyama2/2008/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+546969	Norovirus Hu/GII-4/Toyama5/2006/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	0	NA
+1380573	Norovirus Hu/GII.12/CGMH38/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1380574	Norovirus Hu/GII.12/CGMH39/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1380575	Norovirus Hu/GII.12/CGMH40/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1380576	Norovirus Hu/GII.12/CGMH41/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1380577	Norovirus Hu/GII.12/CGMH42/2010/TW	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1046049	Norovirus Hu/GII.12/HS206/2010/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.97	human	1	1	100
+934293	Norovirus Hu/GII.12/HS210/2010/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+683855	Norovirus Hu/GII.14/8533/Maizuru/2008/JPN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	2	2	100
+748172	Norovirus Hu/GII.14/8610/Saga/2008/JPN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1723362	Norovirus Hu/GII.17/CHN/2015/ZHITHC-12	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1458701	Norovirus Hu/GII.2/HS255/2011/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1260940	Norovirus Hu/GII.2/KL109/1978/MYS	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+863240	Norovirus Hu/GII.3/CBNU1/2006/KOR	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1260941	Norovirus Hu/GII.3/HK71/1978/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1406148	Norovirus Hu/GII.3/Jingzhou/2013402/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1195791	Norovirus Hu/GII.4/5M/USA/2004	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498739	Norovirus Hu/GII.4/Aichi3/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498722	Norovirus Hu/GII.4/Akita5/2009/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518340	Norovirus Hu/GII.4/Aomori3/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498707	Norovirus Hu/GII.4/Aomori7/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+676540	Norovirus Hu/GII.4/Armidale/NSW390I/2008/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1331833	Norovirus Hu/GII.4/C00007876/2011/UK	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	0	NA
+1331834	Norovirus Hu/GII.4/C00007879/2011/UK	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.97	human	1	0	NA
+660656	Norovirus Hu/GII.4/CHDC2094/1974/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+660657	Norovirus Hu/GII.4/CHDC3967/1988/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+660658	Norovirus Hu/GII.4/CHDC4108/1987/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+660659	Norovirus Hu/GII.4/CHDC4871/1977/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+660660	Norovirus Hu/GII.4/CHDC5191/1974/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1184497	Norovirus Hu/GII.4/CHDC5191/1974/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498752	Norovirus Hu/GII.4/Chiba6/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498716	Norovirus Hu/GII.4/Ehime3/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518370	Norovirus Hu/GII.4/Ehime3/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498747	Norovirus Hu/GII.4/Ehime4/2009/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498674	Norovirus Hu/GII.4/Fukui3/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498675	Norovirus Hu/GII.4/Fukui4/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498723	Norovirus Hu/GII.4/Fukui5/2009/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518352	Norovirus Hu/GII.4/Fukui6/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518371	Norovirus Hu/GII.4/GII4-HK01/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1282423	Norovirus Hu/GII.4/GZ2010-L26/Guangzhou/CHN/2010	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	3	3	100
+1282425	Norovirus Hu/GII.4/GZ2010-L87/Guangzhou/CHN/2011	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	3	3	100
+1458704	Norovirus Hu/GII.4/HS66/2001/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1498714	Norovirus Hu/GII.4/Hiroshima2/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498666	Norovirus Hu/GII.4/Hiroshima4/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498702	Norovirus Hu/GII.4/Hiroshimacity3/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498703	Norovirus Hu/GII.4/Hokkaido1/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1518337	Norovirus Hu/GII.4/Hokkaido1/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498669	Norovirus Hu/GII.4/Hokkaido4/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+880562	Norovirus Hu/GII.4/JB-15/KOR/2008	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1241969	Norovirus Hu/GII.4/Jannali/NSW774M/2011/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.97	human	1	1	100
+1432853	Norovirus Hu/GII.4/Jiangsu2/2012/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+392172	Norovirus Hu/GII.4/MD-2004/2004/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1383590	Norovirus Hu/GII.4/NIHIC18.1/2012/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.97	human	1	1	100
+1383609	Norovirus Hu/GII.4/NIHIC28.4/2012/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1383606	Norovirus Hu/GII.4/NIHIC28.5/2012/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1183266	Norovirus Hu/GII.4/NSW123B/2010/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1498753	Norovirus Hu/GII.4/Nagano26/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498676	Norovirus Hu/GII.4/Nagano3/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1133122	Norovirus Hu/GII.4/New Orleans/2010/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498670	Norovirus Hu/GII.4/Niigata2/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498764	Norovirus Hu/GII.4/Niigata3/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498732	Norovirus Hu/GII.4/Niigata5/2009/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1316726	Norovirus Hu/GII.4/Ohio/684/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498758	Norovirus Hu/GII.4/Osaka1/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498660	Norovirus Hu/GII.4/Osaka2/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498661	Norovirus Hu/GII.4/Osaka3/2010/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498755	Norovirus Hu/GII.4/Osaka4/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1518347	Norovirus Hu/GII.4/Saitama2/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518361	Norovirus Hu/GII.4/Sakai3/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498640	Norovirus Hu/GII.4/Shimane1/2009/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1498649	Norovirus Hu/GII.4/Shimane2/2009/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1498691	Norovirus Hu/GII.4/Shimane2/2011/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518364	Norovirus Hu/GII.4/Shimane3/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1518365	Norovirus Hu/GII.4/Shimane5/2012/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+676544	Norovirus Hu/GII.4/Sutherland/NSW505G/2007/AUS	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+884091	Norovirus Hu/GII.6/186/2005/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1260944	Norovirus Hu/GII.6/CHDC4073/1984/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.96	human	1	1	100
+1282430	Norovirus Hu/GII.6/GZ2010-L96/Guangzhou/CHN/2011	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	3	3	100
+1458705	Norovirus Hu/GII.6/HS245/2010/USA	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1183319	Norovirus Hu/GII.g-GII.12/Gunnedah/NSW895P/2010/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.96	human	1	1	100
+676532	Norovirus Hu/GII.g-GII.12/StGeorge/NSW199U/2008/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1183320	Norovirus Hu/GII.g-GII.12/Wahroonga/NSW004P/2009/AU	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1291826	Norovirus Hu/GII/20154/2009/VNM	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	2	2	100
+1291857	Norovirus Hu/GII/20263/2009/VNM	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1291864	Norovirus Hu/GII/20365/2010/VNM	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1486684	Norovirus Hu/GII/BG1C0004/2010/BGD	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1486685	Norovirus Hu/GII/BG1C0066/2011/BGD	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1903562	Norovirus Hu/GII/CN/2013/GII.17/13010141	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1803540	Norovirus Hu/GII/CN/2014/GII.17/1401084	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	2	2	100
+1803541	Norovirus Hu/GII/CN/2014/GII.17/1401169	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	2	2	100
+1803542	Norovirus Hu/GII/CN/2014/GII.17/1401184	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	2	2	100
+1803543	Norovirus Hu/GII/CN/2014/GII.17/1402047	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	2	2	100
+1803544	Norovirus Hu/GII/CN/2014/GII.17/FX141210-5	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	2	2	100
+1803545	Norovirus Hu/GII/CN/2014/GII.17/FX141226-31	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	2	2	100
+1335448	Norovirus Hu/GII/Hy-718/KOR	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934261	Norovirus Hu/GII/JP/2004/GII.P12_GII.2/Tochigi-92	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934290	Norovirus Hu/GII/JP/2004/GII.P2_GII.2/Hokkaido-13	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934288	Norovirus Hu/GII/JP/2006/GII.P2_GII.2/Hokkaido-14	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934289	Norovirus Hu/GII/JP/2008/GII.P2_GII.2/Hokkaido-15	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934287	Norovirus Hu/GII/JP/2009/GII.P16_GII.2/Kanagawa-49	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934307	Norovirus Hu/GII/JP/2010/GII.P16_GII.2/Ehime-43	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934285	Norovirus Hu/GII/JP/2010/GII.P16_GII.2/Kanagawa-51	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934280	Norovirus Hu/GII/JP/2010/GII.P16_GII.2/Osaka-019	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934297	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Hiroshima-26	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934293	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Hokkaido-17	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934279	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Osaka-023	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934277	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Osaka-18	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934275	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Osaka-26	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934294	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Yamaguchi-4	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934304	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Ehime-46	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934292	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Hokkaido-18	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934272	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Saitama-121	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934271	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Saitama-122	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934259	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Tochigi-26	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934258	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Tochigi-30	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934303	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Ehime-6	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934302	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Ehime-8	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934281	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Miyagi-8	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1934270	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Saitama-123	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934269	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Saitama-124	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934268	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Saitama-125	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1640678	Norovirus Hu/GII/JP/2013/GII.P17_GII.17/Saitama5203	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1640679	Norovirus Hu/GII/JP/2013/GII.P17_GII.17/Saitama5309	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934284	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Kanagawa-52	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934276	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Osaka-225	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1934267	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Saitama-126	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934260	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Tochigi-17	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934265	Norovirus Hu/GII/JP/2014/GII.Pe_GII.2/Saitama-127	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1634342	Norovirus Hu/GII/JP/2015/GII.P17_GII.17/Kawasaki308	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1934283	Norovirus Hu/GII/JP/2015/GII.P2_GII.2/Miyagi-63	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+1934266	Norovirus Hu/GII/JP/2015/GII.P2_GII.2/Saitama-169	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1886598	Norovirus Hu/GII/JP/2016/GII.P16_GII.4_Sydney2012/Kawasaki194	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.98	human	1	1	100
+1336082	Norovirus Hu/GII/Seoul1055/KOR/2010	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1336084	Norovirus Hu/GII/Seoul1072/KOR/2010	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1338688	Norovirus Hu/GIV.1/CCDC GR1113-59/CHN/2011	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1646491	Norovirus Hu/GIX/3-250/Tokyo/1995/JPN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+1539764	Norovirus Hu/GVIII/2-18/Tokyo/1986/JPN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.98	human	1	1	100
+370037	Norovirus Hu/Guangzhou/NVgz01/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	0	NA
+379081	Norovirus Hu/MK04/2004/JP	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	0	NA
+150137	Norovirus Hu/NLV/GII/Neustrelitz260/2000/DE	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	2	0	NA
+1261196	Norovirus Hu/Norwalk/10051/2009/VNM	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.96	retained	0.97	human	1	1	100
+1261230	Norovirus Hu/Norwalk/10238/2009/VNM	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+756497	Norovirus Hu/Shanghai/SH312/2009/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+756496	Norovirus Hu/Shanghai/SH5/2009/CHN	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	1	100
+479952	Norovirus Hu/Texas/TCH04-577/2004/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.95	retained	0.97	human	1	0	NA
+673457	Norovirus dog/GVI.1/HKU_Ca026F/2007/HKG	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.67	retained	0.33	companion_animal	2	2	0
+235544	Norovirus genogroup 1 isolates	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.93	retained	0.97	human	1337	478	99.8
+150080	Norovirus isolates	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.9	retained	0.98	human	3733	1784	89.9
+3431196	Norovirus norwalkense	species	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.97	human	71474	55701	97.8
+1088689	Norovirus pig/GII/Ch6/China/2009	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.75	retained	0.63	livestock	1	1	0
+316620	Norovirus swine/GII/OH-QW125/03/US	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.72	retained	0.44	livestock	1	1	0
+11983	Norwalk virus	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.97	human	71474	55701	97.8
+95340	Norwalk-like virus	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.91	retained	0.96	human	1827	46	50
+1903318	Primate norovirus	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.6	retained	0.73	nonhuman_primate	2	0	NA
+52276	Snow Mountain virus	no rank	Caliciviridae	Norovirus	Norovirus norwalkense	0.94	retained	0.95	human	3	1	100
+142786	Norovirus	genus	Caliciviridae	Norovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1489836	Atlantic salmon calicivirus	no rank	Caliciviridae	Salovirus	Salovirus nordlandense	0.06	excluded: score below threshold	0.03	other_vertebrate	4	4	0
+2560615	Nordland virus	no rank	Caliciviridae	Salovirus	Salovirus nordlandense	0.07	excluded: score below threshold	0.04	other_vertebrate	4	4	0
+3394917	Salovirus nordlandense	species	Caliciviridae	Salovirus	Salovirus nordlandense	0.09	excluded: score below threshold	0.05	other_vertebrate	5	5	0
+2560219	Salovirus	genus	Caliciviridae	Salovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2849715	Cowden I virus	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.9	retained	0.75	human	2	0	NA
+2849733	Ehime virus	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.93	retained	0.92	human	1	0	NA
+290314	Sapovirus C12	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.88	retained	0.74	human	2	0	NA
+515176	Sapovirus GI	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.91	retained	0.97	human	2478	2044	99.9
+1398551	Sapovirus GI.2	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.91	retained	0.97	human	506	497	100
+515177	Sapovirus GII	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.93	retained	0.97	human	1061	948	100
+291175	Sapovirus Hu/Dresden/pJG-Sap01/DE	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.93	retained	0.94	human	2	0	NA
+1346530	Sapovirus Hu/G1/BE-HPI01/DE/2012	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.92	retained	0.96	human	1	1	100
+985691	Sapovirus Hu/GI.2/BR-DF01/BRA/2009	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.93	retained	0.95	human	1	1	100
+758863	Sapovirus Hu/GI/Sapporo/MT-2010/1982	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.93	retained	0.97	human	2	2	100
+1280920	Sapovirus Hu/Nagoya/NGY-1/2012/JPN	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.93	retained	0.95	human	2	0	NA
+234601	Sapovirus Mc10	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.89	retained	0.76	human	2	0	NA
+280756	Sapovirus isolates	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.83	retained	0.96	human	1527	964	54.5
+1401324	Sapovirus pig/Gansu/CH430/2012/CHN	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.6	retained	0.65	livestock	1	1	0
+638664	Sapovirus pig/sav1/2008/CHN	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.56	excluded: score below threshold	0.6	livestock	1	1	0
+3432266	Sapovirus sapporoense	species	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.86	retained	0.96	human	6093	4797	83.5
+95342	Sapporo virus	no rank	Caliciviridae	Sapovirus	Sapovirus sapporoense	0.85	retained	0.96	human	5961	4665	83
+95341	Sapovirus	genus	Caliciviridae	Sapovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+673763	Calicivirus isolate Allston 2008/US	no rank	Caliciviridae	Vesivirus	Canine vesivirus	0.22	excluded: score below threshold	0.16	companion_animal	1	0	NA
+673764	Calicivirus isolate Allston 2009/US	no rank	Caliciviridae	Vesivirus	Canine vesivirus	0.21	excluded: score below threshold	0.17	companion_animal	1	0	NA
+1176484	Canine vesivirus	species	Caliciviridae	Vesivirus	Canine vesivirus	0.15	excluded: score below threshold	0.12	companion_animal	43	38	5.3
+95337	Vesivirus	genus	Caliciviridae	Vesivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+182093	unclassified Vesivirus	no rank	Caliciviridae	Vesivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11974	Caliciviridae	family	Caliciviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1673638	Cyclovirus Equ1	no rank	Circoviridae	Cyclovirus	Cyclovirus caballo	0.17	excluded: score below threshold	0.12	livestock	2	2	0
+3052152	Cyclovirus caballo	species	Circoviridae	Cyclovirus	Cyclovirus caballo	0.21	excluded: score below threshold	0.15	livestock	2	2	0
+742914	Cyclovirus	genus	Circoviridae	Cyclovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1353241	Fur seal faeces associated circular DNA virus	species	Circoviridae	NA	Fur seal faeces associated circular DNA virus	0.18	excluded: score below threshold	0.09	livestock	19	19	0
+1475062	Porcine stool-associated circular virus 4	species	Circoviridae	NA	Porcine stool-associated circular virus 4	0.07	excluded: score below threshold	0.06	livestock	2	2	0
+39724	Circoviridae	family	Circoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+642248	unclassified Circoviridae	no rank	Circoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3433809	Alphacoronavirus amsterdamense	species	Coronaviridae	Alphacoronavirus	Alphacoronavirus amsterdamense	0.93	retained	0.96	human	1560	1276	100
+277944	Human coronavirus NL63	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus amsterdamense	0.94	retained	0.98	human	1560	1276	100
+1176035	Alpaca respiratory coronavirus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus chicagoense	0.23	excluded: score below threshold	0.27	livestock	1	1	0
+3433756	Alphacoronavirus chicagoense	species	Coronaviridae	Alphacoronavirus	Alphacoronavirus chicagoense	0.89	retained	0.94	human	1359	1242	87.1
+11137	Human coronavirus 229E	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus chicagoense	0.92	retained	0.97	human	1359	1242	87.1
+3433778	Alphacoronavirus neovisontis	species	Coronaviridae	Alphacoronavirus	Alphacoronavirus neovisontis	0.1	excluded: score below threshold	0.08	companion_animal	150	150	0
+1264898	Ferret coronavirus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus neovisontis	0.07	excluded: score below threshold	0.07	companion_animal	116	116	0
+3433789	Alphacoronavirus porci	species	Coronaviridae	Alphacoronavirus	Alphacoronavirus porci	0.05	excluded: score below threshold	0.08	livestock	9288	8822	0
+28295	Porcine epidemic diarrhea virus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus porci	0.06	excluded: score below threshold	0.07	livestock	9287	8821	0
+3433770	Alphacoronavirus ratti	species	Coronaviridae	Alphacoronavirus	Alphacoronavirus ratti	0.1	excluded: score below threshold	0.08	rodent	38	38	0
+1508224	Lucheng Rn rat coronavirus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus ratti	0.1	excluded: score below threshold	0.08	rodent	38	38	0
+693997	Alphacoronavirus 1	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.21	excluded: score below threshold	0.22	companion_animal	7607	6261	0.4
+3433814	Alphacoronavirus suis	species	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.15	excluded: score below threshold	0.14	livestock	7719	6373	0.3
+12663	Feline coronavirus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.07	excluded: score below threshold	0.07	companion_animal	5020	4082	0
+502100	Feline coronavirus RM	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.05	excluded: score below threshold	0.08	companion_animal	1	1	0
+11135	Feline infectious peritonitis virus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.05	excluded: score below threshold	0.06	companion_animal	554	529	0
+11146	Porcine respiratory coronavirus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.04	excluded: score below threshold	0.05	livestock	257	214	0
+33737	Porcine transmissible gastroenteritis coronavirus strain Miller	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.04	excluded: score below threshold	0.06	livestock	2	2	0
+11149	Transmissible gastroenteritis virus	no rank	Coronaviridae	Alphacoronavirus	Alphacoronavirus suis	0.05	excluded: score below threshold	0.05	livestock	556	386	0
+1964806	Coronavirus AcCoV-JC34	species	Coronaviridae	Alphacoronavirus	Coronavirus AcCoV-JC34	0.23	excluded: score below threshold	0.12	rodent	4	4	0
+693996	Alphacoronavirus	genus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509480	Duvinacovirus	subgenus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509492	Luchacovirus	subgenus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509496	Minacovirus	subgenus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509505	Pedacovirus	subgenus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509512	Setracovirus	subgenus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509514	Tegacovirus	subgenus	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2724758	unclassified Luchacovirus	no rank	Coronaviridae	Alphacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+694003	Betacoronavirus 1	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus gravedinis	0.79	retained	0.96	unknown	5554	4736	49
+3433757	Betacoronavirus gravedinis	species	Coronaviridae	Betacoronavirus	Betacoronavirus gravedinis	0.72	retained	0.91	unknown	5557	4739	49
+11128	Bovine coronavirus	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus gravedinis	0.2	excluded: score below threshold	0.41	livestock	2190	1534	0.1
+31631	Human coronavirus OC43	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus gravedinis	0.94	retained	0.98	human	2415	2316	99.6
+42005	Porcine hemagglutinating encephalomyelitis virus	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus gravedinis	0.05	excluded: score below threshold	0.05	livestock	395	380	0
+3433758	Betacoronavirus hongkongense	species	Coronaviridae	Betacoronavirus	Betacoronavirus hongkongense	0.9	retained	0.95	human	945	828	99.9
+290028	Human coronavirus HKU1	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus hongkongense	0.91	retained	0.98	human	945	828	99.9
+3433759	Betacoronavirus muris	species	Coronaviridae	Betacoronavirus	Betacoronavirus muris	0.1	excluded: score below threshold	0.08	rodent	1302	1139	0
+694005	Murine coronavirus	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus muris	0.09	excluded: score below threshold	0.08	rodent	1302	1139	0
+11138	Murine hepatitis virus	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus muris	0.08	excluded: score below threshold	0.07	rodent	165	26	0
+442736	Bat SARS coronavirus HKU3	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus pandemicum	0.59	excluded: score below threshold	0.34	bat	19	4	0
+3418604	Betacoronavirus pandemicum	species	Coronaviridae	Betacoronavirus	Betacoronavirus pandemicum	0.94	retained	0.95	human	9225639	9216347	100
+2697049	Severe acute respiratory syndrome coronavirus 2	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus pandemicum	0.94	retained	0.97	human	9224530	9215757	100
+694009	Severe acute respiratory syndrome-related coronavirus	no rank	Coronaviridae	Betacoronavirus	Betacoronavirus pandemicum	0.84	retained	0.78	bat	1109	590	7.3
+694002	Betacoronavirus	genus	Coronaviridae	Betacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509481	Embecovirus	subgenus	Coronaviridae	Betacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509511	Sarbecovirus	subgenus	Coronaviridae	Betacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3433740	Deltacoronavirus lonchurae	species	Coronaviridae	Deltacoronavirus	Deltacoronavirus lonchurae	0.05	excluded: score below threshold	0.05	wild_bird	2	2	0
+1297661	Munia coronavirus HKU13	no rank	Coronaviridae	Deltacoronavirus	Deltacoronavirus lonchurae	0.06	excluded: score below threshold	0.05	wild_bird	2	2	0
+572289	Munia coronavirus HKU13-3514	no rank	Coronaviridae	Deltacoronavirus	Deltacoronavirus lonchurae	0.05	excluded: score below threshold	0.04	wild_bird	1	1	0
+1965089	Coronavirus HKU15	no rank	Coronaviridae	Deltacoronavirus	Deltacoronavirus suis	0.08	excluded: score below threshold	0.12	livestock	826	758	0.5
+3433742	Deltacoronavirus suis	species	Coronaviridae	Deltacoronavirus	Deltacoronavirus suis	0.08	excluded: score below threshold	0.14	livestock	826	758	0.5
+1159905	Porcine coronavirus HKU15	no rank	Coronaviridae	Deltacoronavirus	Deltacoronavirus suis	0.08	excluded: score below threshold	0.08	livestock	823	755	0.5
+2509474	Buldecovirus	subgenus	Coronaviridae	Deltacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1159901	Deltacoronavirus	genus	Coronaviridae	Deltacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2569586	Canada goose coronavirus	species	Coronaviridae	Gammacoronavirus	Canada goose coronavirus	0.05	excluded: score below threshold	0.04	wild_bird	1	1	0
+694014	Avian coronavirus	no rank	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.09	excluded: score below threshold	0.06	poultry	19450	16971	0
+300188	Duck coronavirus	no rank	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.07	excluded: score below threshold	0.06	poultry	238	238	0
+3433766	Gammacoronavirus galli	species	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.07	excluded: score below threshold	0.06	poultry	19682	17203	0
+11120	Infectious bronchitis virus	no rank	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.06	excluded: score below threshold	0.05	poultry	16510	14181	0
+658929	Infectious bronchitis virus ITA/90254/2005	no rank	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.04	excluded: score below threshold	0.04	poultry	1	0	NA
+658930	Infectious bronchitis virus NGA/A116E7/2006	no rank	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.04	excluded: score below threshold	0.03	poultry	1	0	NA
+11152	Turkey coronavirus	no rank	Coronaviridae	Gammacoronavirus	Gammacoronavirus galli	0.07	excluded: score below threshold	0.05	poultry	145	125	0
+694013	Gammacoronavirus	genus	Coronaviridae	Gammacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509487	Igacovirus	subgenus	Coronaviridae	Gammacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1433214	unclassified Gammacoronavirus	no rank	Coronaviridae	Gammacoronavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2050018	Rodent coronavirus	species	Coronaviridae	NA	Rodent coronavirus	0.13	excluded: score below threshold	0.09	rodent	181	179	0
+11118	Coronaviridae	family	Coronaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2501931	Orthocoronavirinae	subfamily	Coronaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2730119	unclassified Orthocoronavirinae	no rank	Coronaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1541211	Cripavirus NB-1/2011/HUN	species	Dicistroviridae	Cripavirus	Cripavirus NB-1/2011/HUN	0.33	excluded: score below threshold	0.15	unknown	2	0	NA
+144051	Cripavirus	genus	Dicistroviridae	Cripavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+336633	unclassified Cripavirus	no rank	Dicistroviridae	Cripavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1776109	Goose dicistrovirus	species	Dicistroviridae	NA	Goose dicistrovirus	0.06	excluded: score below threshold	0.03	poultry	3	1	0
+232795	Dicistroviridae	family	Dicistroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+336635	unclassified Dicistroviridae	no rank	Dicistroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3429810	Hudisavirus sewis	species	Endolinaviridae	Hudisavirus	Hudisavirus sewis	0.11	excluded: score below threshold	0.08	livestock	2	2	0
+2892554	Porcine associated circular DNA virus 5	no rank	Endolinaviridae	Hudisavirus	Hudisavirus sewis	0.07	excluded: score below threshold	0.07	livestock	2	2	0
+2021738	Hudisavirus sp.	species	Endolinaviridae	Hudisavirus	Hudisavirus sp.	0.7	excluded: sp. bin	0.45	unknown	30	15	93.3
+3152695	Hudisavirus	genus	Endolinaviridae	Hudisavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3718166	unclassified Hudisavirus	no rank	Endolinaviridae	Hudisavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3152118	Endolinaviridae	family	Endolinaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3048459	Orthoflavivirus zikaense	species	Flaviviridae	Orthoflavivirus	Orthoflavivirus zikaense	0.92	retained	0.95	human	2399	2108	82.5
+64320	Zika virus	no rank	Flaviviridae	Orthoflavivirus	Orthoflavivirus zikaense	0.92	retained	0.96	human	2398	2107	82.5
+3700964	Euflavivirus	subgenus	Flaviviridae	Orthoflavivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3044782	Orthoflavivirus	genus	Flaviviridae	Orthoflavivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11050	Flaviviridae	family	Flaviviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1862824	Gemycircularvirus HV-GcV1	species	Genomoviridae	Gemycircularvirus	Gemycircularvirus HV-GcV1	0.75	retained	0.65	human	2	2	100
+1843739	Faeces associated gemycircularvirus 19	no rank	Genomoviridae	Gemycircularvirus	Gemycircularvirus porci1	0.08	excluded: score below threshold	0.07	livestock	2	2	0
+2844505	Gemycircularvirus porci1	species	Genomoviridae	Gemycircularvirus	Gemycircularvirus porci1	0.08	excluded: score below threshold	0.08	livestock	2	2	0
+1985393	Porcine associated gemycircularvirus 1	no rank	Genomoviridae	Gemycircularvirus	Gemycircularvirus porci1	0.07	excluded: score below threshold	0.06	livestock	2	2	0
+2016461	Giant panda associated gemycircularvirus	species	Genomoviridae	Gemycircularvirus	Giant panda associated gemycircularvirus	0.21	excluded: score below threshold	0.07	unknown	21	6	0
+1542744	Gemycircularvirus	genus	Genomoviridae	Gemycircularvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1910929	unclassified Gemycircularvirus	no rank	Genomoviridae	Gemycircularvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1843734	Faeces associated gemycircularvirus 14	no rank	Genomoviridae	Gemygorvirus	Gemygorvirus malas1	0.09	excluded: score below threshold	0.06	wild_bird	3	3	0
+2844550	Gemygorvirus malas1	species	Genomoviridae	Gemygorvirus	Gemygorvirus malas1	0.12	excluded: score below threshold	0.09	unknown	5	5	0
+1985426	Mallard associated gemygorvirus 1	no rank	Genomoviridae	Gemygorvirus	Gemygorvirus malas1	0.09	excluded: score below threshold	0.06	wild_bird	5	5	0
+2844553	Gemygorvirus ptero1	species	Genomoviridae	Gemygorvirus	Gemygorvirus ptero1	0.14	excluded: score below threshold	0.07	bat	3	3	0
+1795988	Pacific flying fox faeces associated gemycircularvirus-1	no rank	Genomoviridae	Gemygorvirus	Gemygorvirus ptero1	0.11	excluded: score below threshold	0.05	bat	2	2	0
+1985427	pteropus associated gemygorvirus 1	no rank	Genomoviridae	Gemygorvirus	Gemygorvirus ptero1	0.12	excluded: score below threshold	0.06	bat	3	3	0
+1985366	Gemygorvirus	genus	Genomoviridae	Gemygorvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2844581	Gemykibivirus humas1	species	Genomoviridae	Gemykibivirus	Gemykibivirus humas1	0.7	retained	0.63	human	7	2	100
+2004487	Human associated gemykibivirus 1	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus humas1	0.78	retained	0.72	human	7	2	100
+1516081	MSSI2.225 virus	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus humas1	0.82	retained	0.64	human	2	0	NA
+1673681	Gemycircularvirus C1c	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus humas3	0.79	retained	0.67	human	2	2	100
+2844583	Gemykibivirus humas3	species	Genomoviridae	Gemykibivirus	Gemykibivirus humas3	0.52	excluded: score below threshold	0.58	unknown	4	4	50
+2004960	Human associated gemykibivirus 3	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus humas3	0.55	excluded: score below threshold	0.65	unknown	4	4	50
+2844590	Gemykibivirus monas1	species	Genomoviridae	Gemykibivirus	Gemykibivirus monas1	0.14	excluded: score below threshold	0.12	unknown	2	2	0
+2004963	Mongoose associated gemykibivirus 1	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus monas1	0.12	excluded: score below threshold	0.07	other_mammal	2	2	0
+1634486	Mongoose feces-associated gemycircularvirus b	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus monas1	0.09	excluded: score below threshold	0.06	unknown	2	2	0
+2844597	Gemykibivirus ptero1	species	Genomoviridae	Gemykibivirus	Gemykibivirus ptero1	0.16	excluded: score below threshold	0.08	bat	2	2	0
+1795991	Pacific flying fox faeces associated gemycircularvirus-12	no rank	Genomoviridae	Gemykibivirus	Gemykibivirus ptero1	0.09	excluded: score below threshold	0.05	bat	1	1	0
+1941236	Gemykibivirus	genus	Genomoviridae	Gemykibivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1985416	Bovine associated gemykrogvirus 1	no rank	Genomoviridae	Gemykrogvirus	Gemykrogvirus bovas1	0.26	excluded: score below threshold	0.15	livestock	2	0	NA
+2844626	Gemykrogvirus bovas1	species	Genomoviridae	Gemykrogvirus	Gemykrogvirus bovas1	0.69	retained	0.62	human	2	0	NA
+1516080	HCBI9.212 virus	no rank	Genomoviridae	Gemykrogvirus	Gemykrogvirus bovas1	0.28	excluded: score below threshold	0.26	livestock	2	0	NA
+1930298	Chicken stool-associated gemycircularvirus	no rank	Genomoviridae	Gemykrogvirus	Gemykrogvirus galga2	0.07	excluded: score below threshold	0.08	poultry	5	5	0
+2844629	Gemykrogvirus galga2	species	Genomoviridae	Gemykrogvirus	Gemykrogvirus galga2	0.11	excluded: score below threshold	0.12	unknown	5	5	0
+1985367	Gemykrogvirus	genus	Genomoviridae	Gemykrogvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2202565	Genomoviridae sp.	species	Genomoviridae	NA	Genomoviridae sp.	0.24	excluded: sp. bin	0.29	unknown	1248	998	0.6
+1910928	Genomoviridae	family	Genomoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1941235	unclassified Genomoviridae	no rank	Genomoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+54290	GB virus C	no rank	Hepaciviridae	Pegivirus	Pegivirus hominis	0.92	retained	0.97	human	5086	1504	93.4
+3052608	Pegivirus hominis	species	Hepaciviridae	Pegivirus	Pegivirus hominis	0.92	retained	0.96	human	5425	1775	94.4
+1307799	Pegivirus	genus	Hepaciviridae	Pegivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3700683	Hepaciviridae	family	Hepaciviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3426542	Avihepadnavirus anatigruidae	species	Hepadnaviridae	Avihepadnavirus	Avihepadnavirus anatigruidae	0.07	excluded: score below threshold	0.05	wild_bird	310	284	0
+12639	Duck hepatitis B virus	no rank	Hepadnaviridae	Avihepadnavirus	Avihepadnavirus anatigruidae	0.05	excluded: score below threshold	0.04	poultry	310	284	0
+10437	Avihepadnavirus	genus	Hepadnaviridae	Avihepadnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2746927	Bluegill hepatitis B virus	no rank	Hepadnaviridae	Metahepadnavirus	Metahepadnavirus lepomi	0.27	excluded: score below threshold	0.09	other_vertebrate	3	3	33.3
+3430817	Metahepadnavirus lepomi	species	Hepadnaviridae	Metahepadnavirus	Metahepadnavirus lepomi	0.45	excluded: score below threshold	0.15	other_vertebrate	3	3	33.3
+2733290	Metahepadnavirus	genus	Hepadnaviridae	Metahepadnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10407	Hepatitis B virus	no rank	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus hominoidei	0.92	retained	0.98	human	129416	104632	99.7
+3431302	Orthohepadnavirus hominoidei	species	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus hominoidei	0.9	retained	0.98	human	129492	104708	99.7
+3431307	Orthohepadnavirus marmotae	species	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus marmotae	0.13	excluded: score below threshold	0.05	rodent	178	76	0
+35269	Woodchuck hepatitis virus	no rank	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus marmotae	0.1	excluded: score below threshold	0.06	rodent	178	76	0
+41952	Arctic ground squirrel hepatitis B virus	no rank	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus sciuri	0.06	excluded: score below threshold	0.04	rodent	2	2	0
+10406	Ground squirrel hepatitis virus	no rank	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus sciuri	0.08	excluded: score below threshold	0.04	rodent	5	2	0
+3431463	Orthohepadnavirus sciuri	species	Hepadnaviridae	Orthohepadnavirus	Orthohepadnavirus sciuri	0.1	excluded: score below threshold	0.04	rodent	5	2	0
+10405	Orthohepadnavirus	genus	Hepadnaviridae	Orthohepadnavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10404	Hepadnaviridae	family	Hepadnaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1678143	Paslahepevirus balayani	species	Hepeviridae	Paslahepevirus	Paslahepevirus balayani	0.6	retained	0.8	livestock	12410	11327	68.6
+2848127	swine hepatitis E virus genotype 3a	no rank	Hepeviridae	Paslahepevirus	Paslahepevirus balayani	0.41	excluded: score below threshold	0.75	livestock	1	0	NA
+2948857	Paslahepevirus	genus	Hepeviridae	Paslahepevirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1213422	Ferret hepatitis E virus	no rank	Hepeviridae	Rocahepevirus	Rocahepevirus ratti	0.18	excluded: score below threshold	0.18	companion_animal	69	69	0
+879096	Hepatitis E virus rat/R63/DEU/2009	no rank	Hepeviridae	Rocahepevirus	Rocahepevirus ratti	0.25	excluded: score below threshold	0.19	rodent	2	2	0
+1678145	Rocahepevirus ratti	species	Hepeviridae	Rocahepevirus	Rocahepevirus ratti	0.2	excluded: score below threshold	0.29	rodent	940	833	13
+2948883	Rocahepevirus	genus	Hepeviridae	Rocahepevirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+291484	Hepatitis E virus	species	Hepeviridae	NA	Hepatitis E virus	0.72	retained	0.98	livestock	16251	14561	68.1
+3079366	Hepeviridae	family	Hepeviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946639	Orthohepevirinae	subfamily	Hepeviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1009842	unclassified Hepeviridae	no rank	Hepeviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1911104	King virus	species	Iflaviridae	NA	King virus	0.07	excluded: score below threshold	0.03	invertebrate	6	2	0
+699189	Iflaviridae	family	Iflaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1111709	unclassified Iflaviridae	no rank	Iflaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3426216	Alphanodavirus nodamuraense	species	Nodaviridae	Alphanodavirus	Alphanodavirus nodamuraense	0.18	excluded: score below threshold	0.1	invertebrate	5	0	NA
+12288	Nodamura virus	no rank	Nodaviridae	Alphanodavirus	Alphanodavirus nodamuraense	0.19	excluded: score below threshold	0.1	invertebrate	5	0	NA
+143920	Alphanodavirus	genus	Nodaviridae	Alphanodavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3427237	Betanodavirus epinepheli	species	Nodaviridae	Betanodavirus	Betanodavirus epinepheli	0.04	excluded: score below threshold	0.03	other_vertebrate	690	556	0
+43763	Redspotted grouper nervous necrosis virus	no rank	Nodaviridae	Betanodavirus	Betanodavirus epinepheli	0.04	excluded: score below threshold	0.03	other_vertebrate	639	509	0
+247507	Sevenband grouper nervous necrosis virus	no rank	Nodaviridae	Betanodavirus	Betanodavirus epinepheli	0.03	excluded: score below threshold	0.02	other_vertebrate	8	4	0
+3427238	Betanodavirus pseudocarangis	species	Nodaviridae	Betanodavirus	Betanodavirus pseudocarangis	0.03	excluded: score below threshold	0.03	other_vertebrate	193	187	0
+683176	Senegalese sole Iberian betanodavirus	no rank	Nodaviridae	Betanodavirus	Betanodavirus pseudocarangis	0.03	excluded: score below threshold	0.03	other_vertebrate	6	6	0
+35297	Striped jack nervous necrosis virus	no rank	Nodaviridae	Betanodavirus	Betanodavirus pseudocarangis	0.03	excluded: score below threshold	0.03	other_vertebrate	193	187	0
+3427239	Betanodavirus takifugui	species	Nodaviridae	Betanodavirus	Betanodavirus takifugui	0.03	excluded: score below threshold	0.02	other_vertebrate	5	0	NA
+43764	Tiger puffer nervous necrosis virus	no rank	Nodaviridae	Betanodavirus	Betanodavirus takifugui	0.04	excluded: score below threshold	0.02	other_vertebrate	5	0	NA
+99486	Atlantic halibut nodavirus	no rank	Nodaviridae	Betanodavirus	Betanodavirus verasperi	0.03	excluded: score below threshold	0.02	other_vertebrate	7	5	0
+43761	Barfin flounder nervous necrosis virus	no rank	Nodaviridae	Betanodavirus	Betanodavirus verasperi	0.04	excluded: score below threshold	0.03	other_vertebrate	82	17	0
+3427240	Betanodavirus verasperi	species	Nodaviridae	Betanodavirus	Betanodavirus verasperi	0.04	excluded: score below threshold	0.03	other_vertebrate	82	17	0
+143919	Betanodavirus	genus	Nodaviridae	Betanodavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+12283	Nodaviridae	family	Nodaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3050295	Cytomegalovirus humanbeta5	species	Orthoherpesviridae	Cytomegalovirus	Cytomegalovirus humanbeta5	0.94	retained	0.98	human	10719	5944	99.9
+10359	Human betaherpesvirus 5	no rank	Orthoherpesviridae	Cytomegalovirus	Cytomegalovirus humanbeta5	0.95	retained	0.98	human	10690	5915	99.9
+3050308	Cytomegalovirus macacinebeta3	species	Orthoherpesviridae	Cytomegalovirus	Cytomegalovirus macacinebeta3	0.2	excluded: score below threshold	0.09	nonhuman_primate	94	48	0
+47929	macacine betaherpesvirus 3	no rank	Orthoherpesviridae	Cytomegalovirus	Cytomegalovirus macacinebeta3	0.13	excluded: score below threshold	0.08	nonhuman_primate	91	46	0
+10358	Cytomegalovirus	genus	Orthoherpesviridae	Cytomegalovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3050299	Lymphocryptovirus humangamma4	species	Orthoherpesviridae	Lymphocryptovirus	Lymphocryptovirus humangamma4	0.95	retained	0.98	human	7530	6599	99.8
+10376	human gammaherpesvirus 4	no rank	Orthoherpesviridae	Lymphocryptovirus	Lymphocryptovirus humangamma4	0.94	retained	0.99	human	7498	6567	99.8
+10375	Lymphocryptovirus	genus	Orthoherpesviridae	Lymphocryptovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+12657	Equid gammaherpesvirus 2	no rank	Orthoherpesviridae	Percavirus	Percavirus equidgamma2	0.05	excluded: score below threshold	0.04	livestock	635	462	0
+3050281	Percavirus equidgamma2	species	Orthoherpesviridae	Percavirus	Percavirus equidgamma2	0.06	excluded: score below threshold	0.04	livestock	638	465	0
+548688	Percavirus	genus	Orthoherpesviridae	Percavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10372	Human betaherpesvirus 7	no rank	Orthoherpesviridae	Roseolovirus	Roseolovirus humanbeta7	0.95	retained	0.98	human	70	30	100
+3050298	Roseolovirus humanbeta7	species	Orthoherpesviridae	Roseolovirus	Roseolovirus humanbeta7	0.95	retained	0.98	human	74	34	100
+40272	Roseolovirus	genus	Orthoherpesviridae	Roseolovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10298	Human alphaherpesvirus 1	no rank	Orthoherpesviridae	Simplexvirus	Simplexvirus humanalpha1	0.92	retained	0.98	human	5189	3369	98
+3050292	Simplexvirus humanalpha1	species	Orthoherpesviridae	Simplexvirus	Simplexvirus humanalpha1	0.92	retained	0.98	human	5196	3376	97.9
+10294	Simplexvirus	genus	Orthoherpesviridae	Simplexvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10326	Equid alphaherpesvirus 1	no rank	Orthoherpesviridae	Varicellovirus	Varicellovirus equidalpha1	0.06	excluded: score below threshold	0.07	livestock	1455	916	0
+3050276	Varicellovirus equidalpha1	species	Orthoherpesviridae	Varicellovirus	Varicellovirus equidalpha1	0.06	excluded: score below threshold	0.06	livestock	1455	916	0
+10319	Varicellovirus	genus	Orthoherpesviridae	Varicellovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10293	Alphaherpesvirinae	subfamily	Orthoherpesviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10357	Betaherpesvirinae	subfamily	Orthoherpesviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10374	Gammaherpesvirinae	subfamily	Orthoherpesviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3044472	Orthoherpesviridae	family	Orthoherpesviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2955291	Alphainfluenzavirus influenzae	species	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.8	retained	0.97	human	1678132	1618415	59.3
+114727	H1N1 subtype	serotype	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.86	retained	0.97	human	153409	148518	78.3
+119210	H3N2 subtype	serotype	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.89	retained	0.97	human	155667	150172	86.3
+102793	H5N1 subtype	serotype	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.2	excluded: score below threshold	0.84	wild_bird	30803	21930	10.3
+119213	H6N2 subtype	serotype	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.14	excluded: score below threshold	0.55	wild_bird	5687	5136	0
+333278	H7N9 subtype	serotype	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.44	excluded: score below threshold	0.77	poultry	8582	6730	18.6
+102796	H9N2 subtype	serotype	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.14	excluded: score below threshold	0.84	poultry	21756	17706	0.7
+11320	Influenza A virus	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.81	retained	0.98	human	1673461	1613752	59.1
+641501	Influenza A virus (A/California/04/2009(H1N1))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.92	retained	0.98	human	27	19	100
+130760	Influenza A virus (A/Hong Kong/1073/99(H9N2))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.44	excluded: score below threshold	0.83	poultry	24	6	100
+335341	Influenza A virus (A/New York/392/2004(H3N2))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.94	retained	0.98	human	16	16	100
+370519	Influenza A virus (A/New York/599/1996(H3N2))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.92	retained	0.98	human	8	8	100
+211044	Influenza A virus (A/Puerto Rico/8/1934(H1N1))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.9	retained	0.97	human	185	103	84.5
+1332244	Influenza A virus (A/Shanghai/02/2013(H7N9))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.77	retained	0.88	wild_bird	16	16	100
+93838	Influenza A virus (A/goose/Guangdong/1/1996(H5N1))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.28	excluded: score below threshold	0.83	wild_bird	17	2	0
+370213	Influenza A virus (A/mallard/Maryland/881/2002(H6N2))	no rank	Orthomyxoviridae	Alphainfluenzavirus	Alphainfluenzavirus influenzae	0.16	excluded: score below threshold	0.62	wild_bird	8	8	0
+197911	Alphainfluenzavirus	genus	Orthomyxoviridae	Alphainfluenzavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2955465	Betainfluenzavirus influenzae	species	Orthomyxoviridae	Betainfluenzavirus	Betainfluenzavirus influenzae	0.91	retained	0.98	human	222161	219167	100
+11520	Influenza B virus	no rank	Orthomyxoviridae	Betainfluenzavirus	Betainfluenzavirus influenzae	0.93	retained	0.98	human	221711	218717	100
+197912	Betainfluenzavirus	genus	Orthomyxoviridae	Betainfluenzavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2955935	Gammainfluenzavirus influenzae	species	Orthomyxoviridae	Gammainfluenzavirus	Gammainfluenzavirus influenzae	0.85	retained	0.96	human	2225	1561	96.2
+11552	Influenza C virus	no rank	Orthomyxoviridae	Gammainfluenzavirus	Gammainfluenzavirus influenzae	0.87	retained	0.97	human	2225	1561	96.2
+11553	Influenza C virus (C/Ann Arbor/1/50)	no rank	Orthomyxoviridae	Gammainfluenzavirus	Gammainfluenzavirus influenzae	0.9	retained	0.95	human	18	1	100
+197913	Gammainfluenzavirus	genus	Orthomyxoviridae	Gammainfluenzavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11308	Orthomyxoviridae	family	Orthomyxoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+337043	Alphapapillomavirus 4	species	Papillomaviridae	Alphapapillomavirus	Alphapapillomavirus 4	0.92	retained	0.92	human	48	5	100
+333750	Alphapapillomavirus	genus	Papillomaviridae	Alphapapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+337051	Betapapillomavirus 1	species	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 1	0.8	retained	0.95	human	171	61	86.9
+31546	Human papillomavirus type 14D	no rank	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 1	0.93	retained	0.95	human	2	1	100
+10605	human papillomavirus 14	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 1	0.94	retained	0.97	human	5	1	100
+37956	human papillomavirus 24	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 1	0.95	retained	0.97	human	5	1	100
+10594	human papillomavirus 47	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 1	0.89	retained	0.95	human	3	2	50
+333924	Betapapillomavirus 2	species	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.83	retained	0.94	human	236	155	92.3
+518628	Human papillomavirus 104	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.94	retained	0.95	human	2	0	NA
+427343	Human papillomavirus 107	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.82	retained	0.83	human	2	1	0
+518629	Human papillomavirus 110	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.92	retained	0.87	human	1	0	NA
+518630	Human papillomavirus 111	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.89	retained	0.82	human	2	1	100
+765052	Human papillomavirus 120	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.85	retained	0.89	human	24	20	100
+765054	Human papillomavirus 122	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.92	retained	0.92	human	1	1	100
+1070418	Human papillomavirus 145	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.9	retained	0.94	human	1	1	100
+10606	Human papillomavirus 15	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.94	retained	0.97	human	5	2	100
+10607	Human papillomavirus 17	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.95	retained	0.98	human	9	6	100
+37954	Human papillomavirus 22	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.93	retained	0.94	human	3	0	NA
+37958	Human papillomavirus 37	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.94	retained	0.95	human	5	3	100
+37959	Human papillomavirus 38	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 2	0.94	retained	0.97	human	129	85	100
+334207	Betapapillomavirus 3	species	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 3	0.82	retained	0.91	human	36	22	77.3
+10616	human papillomavirus 49	serotype	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 3	0.95	retained	0.97	human	5	1	100
+334208	Betapapillomavirus 4	species	Papillomaviridae	Betapapillomavirus	Betapapillomavirus 4	0.93	retained	0.95	human	4	2	100
+333922	Betapapillomavirus	genus	Papillomaviridae	Betapapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+658422	Canis familiaris papillomavirus 5	serotype	Papillomaviridae	Chipapillomavirus	Chipapillomavirus 1	0.05	excluded: score below threshold	0.04	companion_animal	1	1	0
+1177758	Chipapillomavirus 1	species	Papillomaviridae	Chipapillomavirus	Chipapillomavirus 1	0.09	excluded: score below threshold	0.05	companion_animal	21	19	0
+934800	Chipapillomavirus	genus	Papillomaviridae	Chipapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+333926	Gammapapillomavirus 1	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 1	0.93	retained	0.96	human	15	10	100
+10617	Human papillomavirus 4	serotype	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 1	0.95	retained	0.98	human	8	4	100
+28312	Human papillomavirus 65	serotype	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 1	0.93	retained	0.97	human	2	1	100
+1175852	Gammapapillomavirus 10	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 10	0.9	retained	0.95	human	14	14	100
+909332	Human papillomavirus 133	serotype	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 10	0.92	retained	0.94	human	1	1	100
+1513257	Gammapapillomavirus 12	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 12	0.87	retained	0.94	human	25	25	100
+909331	Human papillomavirus 132	serotype	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 12	0.91	retained	0.93	human	2	2	100
+942038	Human papillomavirus 148	serotype	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 12	0.91	retained	0.9	human	1	1	100
+1513258	Gammapapillomavirus 13	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 13	0.85	retained	0.93	human	6	6	83.3
+1961679	Gammapapillomavirus 22	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 22	0.87	retained	0.93	human	17	17	100
+1961681	Gammapapillomavirus 24	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 24	0.85	retained	0.94	human	15	15	100
+333931	Gammapapillomavirus 5	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 5	0.93	retained	0.95	human	3	1	100
+1175849	Gammapapillomavirus 7	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 7	0.89	retained	0.95	human	20	18	100
+1070412	Human papillomavirus 139	serotype	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus 7	0.91	retained	0.91	human	1	1	100
+2049444	Gammapapillomavirus sp.	species	Papillomaviridae	Gammapapillomavirus	Gammapapillomavirus sp.	0.79	excluded: sp. bin	0.91	human	24	24	95.8
+1647924	Human papillomavirus KC5	species	Papillomaviridae	Gammapapillomavirus	Human papillomavirus KC5	0.91	retained	0.9	human	2	2	100
+325455	Gammapapillomavirus	genus	Papillomaviridae	Gammapapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+735504	unclassified Gammapapillomavirus	no rank	Papillomaviridae	Gammapapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10589	Human papillomavirus type 41	serotype	Papillomaviridae	Nupapillomavirus	Nupapillomavirus 1	0.95	retained	0.97	human	2	0	NA
+334205	Nupapillomavirus 1	species	Papillomaviridae	Nupapillomavirus	Nupapillomavirus 1	0.94	retained	0.9	human	2	0	NA
+475861	Nupapillomavirus	genus	Papillomaviridae	Nupapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+453461	Bos taurus papillomavirus 10	serotype	Papillomaviridae	Xipapillomavirus	Xipapillomavirus 1	0.06	excluded: score below threshold	0.04	livestock	21	16	0
+10561	Xipapillomavirus 1	species	Papillomaviridae	Xipapillomavirus	Xipapillomavirus 1	0.1	excluded: score below threshold	0.07	livestock	125	96	0
+333921	Xipapillomavirus	genus	Papillomaviridae	Xipapillomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2169595	Firstpapillomavirinae	subfamily	Papillomaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+151340	Papillomaviridae	family	Papillomaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3051373	Metaavulavirus tennessense	species	Paramyxoviridae	Metaavulavirus	Metaavulavirus tennessense	0.06	excluded: score below threshold	0.12	wild_bird	4	4	0
+2560317	avian paramyxovirus 7	no rank	Paramyxoviridae	Metaavulavirus	Metaavulavirus tennessense	0.06	excluded: score below threshold	0.15	wild_bird	4	4	0
+2560174	Metaavulavirus	genus	Paramyxoviridae	Metaavulavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+139270	Newcastle disease virus B1	no rank	Paramyxoviridae	Orthoavulavirus	Orthoavulavirus javaense	0.04	excluded: score below threshold	0.4	poultry	2	0	NA
+3051375	Orthoavulavirus javaense	species	Paramyxoviridae	Orthoavulavirus	Orthoavulavirus javaense	0.08	excluded: score below threshold	0.48	poultry	16993	13247	0.1
+2560319	avian paramyxovirus 1	no rank	Paramyxoviridae	Orthoavulavirus	Orthoavulavirus javaense	0.08	excluded: score below threshold	0.57	poultry	16908	13166	0.1
+2560194	Orthoavulavirus	genus	Paramyxoviridae	Orthoavulavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2560526	Human orthorubulavirus 4	no rank	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus hominis	0.92	retained	0.97	human	652	596	100
+11224	Human parainfluenza virus 4a	no rank	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus hominis	0.92	retained	0.96	human	187	152	100
+11226	Human parainfluenza virus 4b	no rank	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus hominis	0.92	retained	0.97	human	76	55	100
+3052556	Orthorubulavirus hominis	species	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus hominis	0.89	retained	0.97	human	652	596	100
+2560525	Human orthorubulavirus 2	no rank	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus laryngotracheitidis	0.88	retained	0.97	human	743	714	99.3
+3052557	Orthorubulavirus laryngotracheitidis	species	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus laryngotracheitidis	0.87	retained	0.96	human	747	718	99.3
+3052558	Orthorubulavirus mammalis	species	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus mammalis	0.39	excluded: score below threshold	0.61	unknown	182	153	11.1
+2905673	parainfluenza virus 5	no rank	Paramyxoviridae	Orthorubulavirus	Orthorubulavirus mammalis	0.54	excluded: score below threshold	0.7	unknown	81	74	20.3
+2560195	Orthorubulavirus	genus	Paramyxoviridae	Orthorubulavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+12730	Human respirovirus 1	no rank	Paramyxoviridae	Respirovirus	Respirovirus laryngotracheitidis	0.88	retained	0.98	human	1296	1038	99.9
+3049952	Respirovirus laryngotracheitidis	species	Paramyxoviridae	Respirovirus	Respirovirus laryngotracheitidis	0.87	retained	0.96	human	1303	1045	99.9
+11216	Human respirovirus 3	no rank	Paramyxoviridae	Respirovirus	Respirovirus pneumoniae	0.89	retained	0.98	human	4325	4207	99.7
+2974724	Pangolin parainfluenza 3 virus	no rank	Paramyxoviridae	Respirovirus	Respirovirus pneumoniae	0.31	excluded: score below threshold	0.37	other_mammal	1	1	0
+3049953	Respirovirus pneumoniae	species	Paramyxoviridae	Respirovirus	Respirovirus pneumoniae	0.87	retained	0.97	human	4332	4214	99.7
+929831	Simian Agent 10	no rank	Paramyxoviridae	Respirovirus	Respirovirus pneumoniae	0.52	excluded: score below threshold	0.48	nonhuman_primate	2	2	0
+186938	Respirovirus	genus	Paramyxoviridae	Respirovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2560069	Avulavirinae	subfamily	Paramyxoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3152209	Feraresvirinae	subfamily	Paramyxoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11158	Paramyxoviridae	family	Paramyxoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2560080	Rubulavirinae	subfamily	Paramyxoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3059782	Blattambidensovirus incertum1	species	Parvoviridae	Blattambidensovirus	Blattambidensovirus incertum1	0.08	excluded: score below threshold	0.04	invertebrate	4	0	NA
+1907771	Parus major densovirus	no rank	Parvoviridae	Blattambidensovirus	Blattambidensovirus incertum1	0.08	excluded: score below threshold	0.03	wild_bird	3	0	NA
+2733224	Blattambidensovirus	genus	Parvoviridae	Blattambidensovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1511891	Dependoparvovirus primate1	species	Parvoviridae	Dependoparvovirus	Dependoparvovirus primate1	0.85	retained	0.91	human	157	132	97
+10804	adeno-associated virus 2	no rank	Parvoviridae	Dependoparvovirus	Dependoparvovirus primate1	0.87	retained	0.92	human	125	113	100
+10803	Dependoparvovirus	genus	Parvoviridae	Dependoparvovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+40120	Densovirinae	subfamily	Parvoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10780	Parvoviridae	family	Parvoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+40119	Parvovirinae	subfamily	Parvoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3426330	Amaruvirus aka	species	Pecoviridae	Amaruvirus	Amaruvirus aka	0.78	retained	0.51	human	2	2	100
+1525173	Human circovirus VS6600022	no rank	Pecoviridae	Amaruvirus	Amaruvirus aka	0.79	retained	0.55	human	2	2	100
+3153056	Amaruvirus	genus	Pecoviridae	Amaruvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3433542	Yaviravirus kapata	species	Pecoviridae	Yaviravirus	Yaviravirus kapata	0.4	excluded: score below threshold	0.17	unknown	2	2	0
+3153063	Yaviravirus	genus	Pecoviridae	Yaviravirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3152143	Pecoviridae	family	Pecoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1661395	Ampivirus A1	no rank	Picornaviridae	Ampivirus	Ampivirus apilisi	0.16	excluded: score below threshold	0.07	other_vertebrate	2	2	0
+1986960	Ampivirus apilisi	species	Picornaviridae	Ampivirus	Ampivirus apilisi	0.24	excluded: score below threshold	0.07	other_vertebrate	3	2	0
+1986961	Ampivirus	genus	Picornaviridae	Ampivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2734519	Anativirus biphaco	species	Picornaviridae	Anativirus	Anativirus biphaco	0.06	excluded: score below threshold	0.05	poultry	5	5	0
+2870379	anativirus B1	no rank	Picornaviridae	Anativirus	Anativirus biphaco	0.09	excluded: score below threshold	0.07	wild_bird	2	2	0
+2560090	Anativirus	genus	Picornaviridae	Anativirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1766559	Avisivirus Pf-CHK1/AsV	species	Picornaviridae	Avisivirus	Avisivirus Pf-CHK1/AsV	0.07	excluded: score below threshold	0.05	poultry	2	2	0
+1985982	Avisivirus B	no rank	Picornaviridae	Avisivirus	Avisivirus begallu	0.05	excluded: score below threshold	0.05	poultry	2	2	0
+3426556	Avisivirus begallu	species	Picornaviridae	Avisivirus	Avisivirus begallu	0.05	excluded: score below threshold	0.04	poultry	2	2	0
+1534545	avisivirus B1	no rank	Picornaviridae	Avisivirus	Avisivirus begallu	0.05	excluded: score below threshold	0.05	poultry	2	2	0
+1985983	Avisivirus C	no rank	Picornaviridae	Avisivirus	Avisivirus cechici	0.05	excluded: score below threshold	0.05	poultry	2	2	0
+3426557	Avisivirus cechici	species	Picornaviridae	Avisivirus	Avisivirus cechici	0.05	excluded: score below threshold	0.05	poultry	2	2	0
+1534546	avisivirus C1	no rank	Picornaviridae	Avisivirus	Avisivirus cechici	0.06	excluded: score below threshold	0.05	poultry	2	2	0
+1511771	Avisivirus	genus	Picornaviridae	Avisivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2080833	unclassified Avisivirus	no rank	Picornaviridae	Avisivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1821751	Cardiovirus C	no rank	Picornaviridae	Cardiovirus	Cardiovirus ranori	0.12	excluded: score below threshold	0.08	rodent	13	13	0
+3427728	Cardiovirus ranori	species	Picornaviridae	Cardiovirus	Cardiovirus ranori	0.12	excluded: score below threshold	0.09	rodent	13	13	0
+2034827	cardiovirus C1	no rank	Picornaviridae	Cardiovirus	Cardiovirus ranori	0.11	excluded: score below threshold	0.08	rodent	3	3	0
+2734523	Cardiovirus D	no rank	Picornaviridae	Cardiovirus	Cardiovirus saffoldi	0.93	retained	0.93	human	100	97	100
+3427731	Cardiovirus saffoldi	species	Picornaviridae	Cardiovirus	Cardiovirus saffoldi	0.93	retained	0.93	human	100	97	100
+1425211	Saffold virus 2	no rank	Picornaviridae	Cardiovirus	Cardiovirus saffoldi	0.93	retained	0.93	human	64	62	100
+1821750	Cardiovirus B	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.68	retained	0.49	rodent	804	642	95.2
+3427732	Cardiovirus theileri	species	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.77	retained	0.4	rodent	804	642	95.2
+511755	Human TMEV-like cardiovirus	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.74	retained	0.53	human	20	7	100
+529419	Rat theilovirus 1	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.15	excluded: score below threshold	0.09	rodent	2	2	0
+434309	Saffold virus	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.9	retained	0.9	human	720	602	100
+12124	Theiler's encephalomyelitis virus	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.21	excluded: score below threshold	0.2	rodent	34	10	0
+204729	Theiler's-like virus of rats	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.14	excluded: score below threshold	0.11	rodent	1	1	0
+204711	Theilovirus	no rank	Picornaviridae	Cardiovirus	Cardiovirus theileri	0.78	retained	0.54	rodent	779	622	97.9
+12103	Cardiovirus	genus	Picornaviridae	Cardiovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1582094	Cosavirus JMY-2014	species	Picornaviridae	Cosavirus	Cosavirus JMY-2014	0.91	retained	0.83	human	2	2	100
+1330491	Cosavirus A	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.86	retained	0.83	human	261	184	85.9
+3428094	Cosavirus asiani	species	Picornaviridae	Cosavirus	Cosavirus asiani	0.86	retained	0.85	human	261	184	85.9
+2757783	cosavirus A15	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.89	retained	0.84	human	2	2	100
+2757785	cosavirus A17	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.91	retained	0.81	human	5	5	100
+2757787	cosavirus A19	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.9	retained	0.82	human	1	1	100
+2757770	cosavirus A2	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.9	retained	0.8	human	1	1	100
+2757788	cosavirus A20	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.9	retained	0.81	human	1	1	100
+2757771	cosavirus A3	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.91	retained	0.85	human	3	3	100
+2757772	cosavirus A4	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.9	retained	0.79	human	2	2	100
+2757777	cosavirus A9	no rank	Picornaviridae	Cosavirus	Cosavirus asiani	0.91	retained	0.85	human	5	5	100
+2003649	Cosavirus B	no rank	Picornaviridae	Cosavirus	Cosavirus bepakis	0.92	retained	0.88	human	12	10	100
+3428095	Cosavirus bepakis	species	Picornaviridae	Cosavirus	Cosavirus bepakis	0.92	retained	0.89	human	12	10	100
+586420	Human cosavirus B	no rank	Picornaviridae	Cosavirus	Cosavirus bepakis	0.92	retained	0.89	human	5	5	100
+2003650	Cosavirus D	no rank	Picornaviridae	Cosavirus	Cosavirus depakis	0.9	retained	0.82	human	95	54	100
+3428096	Cosavirus depakis	species	Picornaviridae	Cosavirus	Cosavirus depakis	0.9	retained	0.83	human	95	54	100
+2003651	Cosavirus E	no rank	Picornaviridae	Cosavirus	Cosavirus eaustrali	0.91	retained	0.88	human	22	22	100
+3428097	Cosavirus eaustrali	species	Picornaviridae	Cosavirus	Cosavirus eaustrali	0.92	retained	0.9	human	22	22	100
+1233383	Human cosavirus	species	Picornaviridae	Cosavirus	Human cosavirus	0.91	retained	0.9	human	366	238	100
+586418	Cosavirus	genus	Picornaviridae	Cosavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+586424	unclassified Cosavirus	no rank	Picornaviridae	Cosavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1330068	Cadicivirus A	no rank	Picornaviridae	Dicipivirus	Dicipivirus acadici	0.16	excluded: score below threshold	0.09	companion_animal	20	20	0
+1150861	Canine picodicistrovirus	no rank	Picornaviridae	Dicipivirus	Dicipivirus acadici	0.08	excluded: score below threshold	0.06	companion_animal	19	19	0
+3428295	Dicipivirus acadici	species	Picornaviridae	Dicipivirus	Dicipivirus acadici	0.13	excluded: score below threshold	0.09	companion_animal	20	20	0
+1330067	Dicipivirus	genus	Picornaviridae	Dicipivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+42769	Coxsackievirus A10	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	3492	3325	99.4
+42771	Coxsackievirus A12	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	102	92	100
+42773	Coxsackievirus A14	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	94	43	100
+31704	Coxsackievirus A16	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	10218	8999	99.8
+2152662	Coxsackievirus A16 (strain CVA16-GZ)	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.95	retained	0.97	human	1	1	100
+33757	Coxsackievirus A2	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	1166	1057	99.9
+42784	Coxsackievirus A3	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.95	retained	0.97	human	22	10	100
+42785	Coxsackievirus A4	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	2118	1906	100
+42786	Coxsackievirus A5	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	542	469	99.8
+86107	Coxsackievirus A6	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	14882	14330	99.6
+42787	Coxsackievirus A7	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.95	retained	0.97	human	65	34	100
+42788	Coxsackievirus A8	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.97	human	342	309	100
+156647	Enterovirus 5666/sin/002209	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.9	human	1	0	NA
+138948	Enterovirus A	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.93	retained	0.97	human	51519	45555	99.5
+1530250	Enterovirus A119	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.9	retained	0.76	human	36	18	83.3
+1435148	Enterovirus A120	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.93	retained	0.86	human	14	8	100
+2487724	Enterovirus A121	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.93	retained	0.81	human	2	1	100
+39054	Enterovirus A71	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.98	human	16000	12915	99.8
+306588	Enterovirus A76	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.92	retained	0.87	human	144	97	85.6
+306586	Enterovirus A89	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.92	retained	0.87	human	31	26	100
+297248	Enterovirus A90	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.92	retained	0.93	human	60	38	94.7
+306587	Enterovirus A91	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.93	human	5	2	100
+3428500	Enterovirus alphacoxsackie	species	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.92	retained	0.97	human	51522	45558	99.5
+1006008	Human enterovirus 71 HZ08/Hangzhou/2008	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.96	retained	0.97	human	1	1	100
+2760809	enterovirus A114	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.94	retained	0.89	human	3	3	100
+2870393	enterovirus A122	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.83	retained	0.85	human	45	33	0
+2870394	enterovirus A123	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.82	retained	0.71	human	2	0	NA
+2870395	enterovirus A124	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.79	retained	0.67	human	6	4	0
+1530249	unclassified Enterovirus A	no rank	Picornaviridae	Enterovirus	Enterovirus alphacoxsackie	0.87	retained	0.91	human	6	5	20
+3428501	Enterovirus alpharhino	species	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.93	retained	0.96	human	12201	11585	99.9
+185942	Human rhinovirus A95	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.97	human	8	1	100
+147711	Rhinovirus A	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	12201	11585	99.9
+185935	Rhinovirus A81	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	28	22	100
+573824	rhinovirus A1	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	73	64	93.8
+185892	rhinovirus A10	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	34	25	100
+185946	rhinovirus A100	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.97	human	11	4	100
+1219381	rhinovirus A101	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	244	244	100
+1033850	rhinovirus A103	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	18	18	100
+2777143	rhinovirus A105	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.94	retained	0.96	human	10	10	100
+2777144	rhinovirus A106	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.97	human	7	7	100
+147684	rhinovirus A12	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.97	retained	0.98	human	53	43	100
+185893	rhinovirus A13	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	20	12	100
+185894	rhinovirus A15	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	73	65	100
+147674	rhinovirus A18	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	29	18	100
+185895	rhinovirus A19	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	25	18	100
+2777147	rhinovirus A1B	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	278	272	98.5
+12130	rhinovirus A2	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	60	52	100
+147675	rhinovirus A20	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	38	30	100
+44128	rhinovirus A21	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	34	28	100
+185896	rhinovirus A22	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	43	35	100
+12135	rhinovirus A23	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	60	52	100
+185898	rhinovirus A25	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	45	38	100
+147672	rhinovirus A28	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	41	32	100
+44129	rhinovirus A29	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	71	62	100
+185901	rhinovirus A30	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	35	27	100
+185902	rhinovirus A31	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	36	29	100
+185903	rhinovirus A32	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	19	12	100
+185904	rhinovirus A33	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	16	10	100
+185905	rhinovirus A34	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	40	33	100
+147673	rhinovirus A36	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	23	15	100
+185906	rhinovirus A38	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	28	21	100
+185907	rhinovirus A39	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	64	55	100
+185908	rhinovirus A40	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	30	23	100
+185909	rhinovirus A41	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	12	6	100
+167321	rhinovirus A43	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	14	5	100
+185910	rhinovirus A44	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	20	13	100
+147676	rhinovirus A45	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	27	16	100
+167324	rhinovirus A46	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	32	25	100
+185911	rhinovirus A47	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	42	35	100
+44131	rhinovirus A49	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	88	80	100
+185912	rhinovirus A51	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	29	22	100
+185914	rhinovirus A54	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	28	21	100
+185915	rhinovirus A55	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	16	9	100
+185916	rhinovirus A56	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	25	18	100
+185917	rhinovirus A57	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	12	7	100
+44133	rhinovirus A58	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	40	33	100
+185918	rhinovirus A59	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	28	20	100
+185919	rhinovirus A60	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	25	18	100
+44134	rhinovirus A62	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	13	5	100
+185921	rhinovirus A63	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	27	19	100
+185922	rhinovirus A64	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	14	6	100
+44135	rhinovirus A65	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	15	9	100
+185923	rhinovirus A66	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	23	16	100
+185924	rhinovirus A67	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	47	40	100
+185925	rhinovirus A68	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	27	20	100
+44136	rhinovirus A7	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	18	10	100
+185927	rhinovirus A71	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.97	retained	0.98	human	13	7	100
+185928	rhinovirus A73	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	34	27	100
+185929	rhinovirus A74	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.97	human	8	1	100
+185930	rhinovirus A75	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	21	14	100
+185931	rhinovirus A76	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	15	6	100
+185932	rhinovirus A77	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	20	13	100
+147685	rhinovirus A78	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	72	63	100
+185890	rhinovirus A8	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	16	7	100
+185934	rhinovirus A80	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	31	25	100
+167322	rhinovirus A82	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	38	22	100
+185937	rhinovirus A85	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.95	retained	0.98	human	34	25	100
+185939	rhinovirus A88	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	21	15	100
+185891	rhinovirus A9	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	42	34	100
+185941	rhinovirus A94	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	28	21	100
+185943	rhinovirus A96	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	8	2	100
+185944	rhinovirus A98	no rank	Picornaviridae	Enterovirus	Enterovirus alpharhino	0.96	retained	0.98	human	15	9	100
+12067	Coxsackievirus A9	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	1014	760	100
+82639	Coxsackievirus B2	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	686	484	100
+12072	Coxsackievirus B3	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.97	human	1671	1115	99.6
+12073	Coxsackievirus B4	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.98	human	1443	795	99.9
+12074	Coxsackievirus B5	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	2888	2128	100
+74561	Coxsackievirus B6	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	126	79	94.9
+103914	Echovirus 9 strain Barty	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	1	1	100
+103915	Echovirus 9 strain Hill	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	1	1	100
+46633	Echovirus E1	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	185	148	100
+12078	Echovirus E11	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	3778	2465	99.9
+35293	Echovirus E12	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	167	112	100
+47501	Echovirus E13	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	852	348	100
+47502	Echovirus E14	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	390	316	100
+47503	Echovirus E15	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.97	human	60	48	89.6
+47504	Echovirus E16	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	272	243	100
+47505	Echovirus E17	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	59	45	100
+47506	Echovirus E18	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	820	590	100
+47507	Echovirus E19	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.96	human	394	280	98.9
+35294	Echovirus E2	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	99	70	100
+47508	Echovirus E20	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	199	159	98.7
+47509	Echovirus E21	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	291	266	99.2
+47510	Echovirus E24	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	142	123	96.7
+45101	Echovirus E25	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.96	human	703	510	100
+45999	Echovirus E27	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	45	23	100
+47512	Echovirus E29	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.96	human	165	139	95
+47516	Echovirus E3	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	647	417	98.1
+41846	Echovirus E30	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	5226	3396	100
+47513	Echovirus E31	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	38	25	100
+47514	Echovirus E32	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	57	50	100
+47515	Echovirus E33	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.96	human	241	142	99.3
+35295	Echovirus E4	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	308	258	100
+40280	Echovirus E5	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	166	122	100
+12062	Echovirus E6	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.95	retained	0.97	human	2828	2120	100
+46018	Echovirus E7	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	1001	526	100
+12060	Echovirus E9	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.97	human	1158	948	100
+138949	Enterovirus B	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.97	human	34181	23519	98.2
+325447	Enterovirus B100	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.95	human	13	10	100
+408681	Enterovirus B101	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.96	human	11	8	100
+1248136	Enterovirus B106	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.92	retained	0.93	human	13	7	100
+2487725	Enterovirus B107	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.91	retained	0.89	human	8	5	60
+1442164	Enterovirus B111	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.92	retained	0.84	human	4	2	100
+171720	Enterovirus B69	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.91	human	45	36	100
+200154	Enterovirus B73	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.94	human	34	21	100
+222889	Enterovirus B74	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.91	human	28	18	94.4
+282345	Enterovirus B75	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.92	human	135	96	97.9
+222887	Enterovirus B77	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.9	human	16	14	100
+318563	Enterovirus B80	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.9	retained	0.9	human	54	48	97.9
+318564	Enterovirus B81	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.94	human	13	9	100
+318565	Enterovirus B82	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.91	retained	0.9	human	6	3	66.7
+318566	Enterovirus B83	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.9	human	43	36	100
+318567	Enterovirus B84	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.91	human	14	13	100
+318568	Enterovirus B85	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.94	human	37	36	100
+318569	Enterovirus B86	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.92	human	6	2	100
+318570	Enterovirus B87	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.92	human	5	4	100
+318571	Enterovirus B88	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.88	human	19	13	100
+991902	Enterovirus B93	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.91	human	16	15	100
+325446	Enterovirus B97	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.94	human	34	25	96
+582384	Enterovirus B98	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.92	retained	0.83	human	1	1	100
+123738	Enterovirus Yanbian 96-83csf	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.9	human	1	0	NA
+3428502	Enterovirus betacoxsackie	species	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.93	retained	0.96	human	34191	23528	98.2
+135855	Human echovirus 1 (strain Bryson)	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.96	retained	0.98	human	1	0	NA
+12075	Swine vesicular disease virus	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.09	excluded: score below threshold	0.12	livestock	506	327	0
+12076	Swine vesicular disease virus (STRAIN H/3 '76)	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.09	excluded: score below threshold	0.13	livestock	1	0	NA
+2760811	enterovirus B112	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.86	retained	0.72	human	1	1	0
+2760813	enterovirus B79	no rank	Picornaviridae	Enterovirus	Enterovirus betacoxsackie	0.94	retained	0.92	human	11	8	100
+3428503	Enterovirus betarhino	species	Picornaviridae	Enterovirus	Enterovirus betarhino	0.93	retained	0.96	human	2345	2092	100
+147712	Rhinovirus B	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.94	retained	0.98	human	2345	2092	100
+147678	Rhinovirus B69	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	26	14	100
+2777136	rhinovirus B100	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.97	human	5	5	100
+2777137	rhinovirus B101	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	10	10	100
+2777138	rhinovirus B102	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.97	human	1	1	100
+2777139	rhinovirus B103	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	10	10	100
+12131	rhinovirus B14	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.97	retained	0.98	human	29	17	100
+150904	rhinovirus B17	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.97	retained	0.97	human	10	0	NA
+185900	rhinovirus B27	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	54	45	100
+44130	rhinovirus B3	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.95	retained	0.98	human	41	27	100
+167329	rhinovirus B35	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	22	13	100
+147680	rhinovirus B37	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	32	21	100
+185889	rhinovirus B4	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	27	20	100
+147683	rhinovirus B42	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	23	15	100
+147679	rhinovirus B48	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	30	20	100
+147677	rhinovirus B52	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	32	22	100
+147681	rhinovirus B6	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	129	116	100
+185926	rhinovirus B70	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	38	30	100
+44137	rhinovirus B72	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	18	10	100
+167328	rhinovirus B84	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	19	9	100
+185938	rhinovirus B86	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	17	8	100
+167325	rhinovirus B91	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	15	6	100
+167326	rhinovirus B92	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.98	human	42	35	100
+167327	rhinovirus B93	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.95	retained	0.98	human	28	19	100
+185945	rhinovirus B99	no rank	Picornaviridae	Enterovirus	Enterovirus betarhino	0.96	retained	0.97	human	8	1	100
+3428504	Enterovirus cerhino	species	Picornaviridae	Enterovirus	Enterovirus cerhino	0.93	retained	0.95	human	8807	8401	100
+992230	Human rhinovirus NAT001	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	2	1	100
+655428	Human rhinovirus QCE	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	8	7	100
+463676	Rhinovirus C	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.94	retained	0.98	human	8807	8401	100
+1219416	rhinovirus C1	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	40	38	100
+1219419	rhinovirus C10	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	18	17	100
+1240004	rhinovirus C11	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	79	79	100
+2777132	rhinovirus C13	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	13	13	100
+1418033	rhinovirus C15	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	73	73	100
+1219404	rhinovirus C17	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	61	61	100
+1418043	rhinovirus C19	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.97	human	10	10	100
+1219376	rhinovirus C2	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	48	47	100
+1418062	rhinovirus C20	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	49	49	100
+2045066	rhinovirus C21	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	24	24	100
+2045067	rhinovirus C23	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	18	18	100
+2045070	rhinovirus C27	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.97	human	9	9	100
+1418042	rhinovirus C28	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.97	human	13	13	100
+2045073	rhinovirus C31	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	21	21	100
+1219405	rhinovirus C32	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	17	17	100
+2045074	rhinovirus C33	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.97	human	11	11	100
+1077430	rhinovirus C35	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	9	9	100
+1418041	rhinovirus C36	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	17	17	100
+1219406	rhinovirus C40	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	60	60	100
+2045078	rhinovirus C41	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.97	human	23	23	100
+1219407	rhinovirus C42	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	57	57	100
+1219413	rhinovirus C43	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.97	human	62	62	100
+2045079	rhinovirus C44	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.97	human	16	16	100
+2777133	rhinovirus C46	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	5	5	100
+2035045	rhinovirus C47	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	4	4	100
+1418031	rhinovirus C5	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	18	17	100
+2777135	rhinovirus C50	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	4	4	100
+2777131	rhinovirus C51	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	6	6	100
+2032983	rhinovirus C53	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	13	13	100
+1604833	rhinovirus C54	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	4	4	100
+2555550	rhinovirus C55	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.97	human	4	4	100
+2094116	rhinovirus C56	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	33	33	100
+1219378	rhinovirus C6	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.96	retained	0.98	human	58	57	100
+1219379	rhinovirus C7	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.97	human	28	27	100
+1219380	rhinovirus C8	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.94	retained	0.98	human	29	29	100
+1220265	rhinovirus C9	no rank	Picornaviridae	Enterovirus	Enterovirus cerhino	0.95	retained	0.98	human	17	17	100
+42779	Coxsackievirus A1	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.96	human	370	299	100
+42770	Coxsackievirus A11	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.92	retained	0.9	human	181	152	100
+42772	Coxsackievirus A13	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.96	human	755	647	97.4
+42774	Coxsackievirus A15	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.94	human	19	2	100
+42775	Coxsackievirus A17	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.93	retained	0.92	human	131	88	100
+42776	Coxsackievirus A18	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.94	human	45	2	100
+42778	Coxsackievirus A19	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.95	retained	0.93	human	276	255	99.2
+42782	Coxsackievirus A20	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.96	human	253	184	99.5
+12069	Coxsackievirus A21	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.95	retained	0.97	human	253	210	100
+42783	Coxsackievirus A22	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.9	human	98	61	98.4
+12089	Coxsackievirus A24	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.98	human	2416	1996	99.7
+138950	Enterovirus C	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.97	human	16381	10903	99.6
+2650411	Enterovirus C104	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.93	retained	0.93	human	70	70	100
+2749421	Enterovirus C105	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.93	human	64	62	100
+861519	Enterovirus C109	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.84	human	49	39	100
+2691036	Enterovirus C113	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.94	retained	0.94	human	15	14	100
+1134340	Enterovirus C116	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.91	retained	0.77	human	40	22	100
+325445	Enterovirus C96	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.92	retained	0.89	human	122	90	100
+1295563	Enterovirus C99	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.91	retained	0.85	human	254	223	98.2
+3428505	Enterovirus coxsackiepol	species	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.93	retained	0.96	human	16471	10992	99.6
+12070	Human coxsackievirus A21 Coe	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.96	retained	0.97	human	1	0	NA
+12080	Poliovirus 1	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.96	retained	0.98	human	4353	2148	100
+12083	Poliovirus 2	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.96	retained	0.97	human	3680	2361	100
+12086	Poliovirus 3	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.96	retained	0.98	human	1582	1124	99.9
+2760818	enterovirus C102	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.95	retained	0.93	human	4	2	100
+2760820	enterovirus C118	no rank	Picornaviridae	Enterovirus	Enterovirus coxsackiepol	0.95	retained	0.94	human	5	5	100
+138951	Enterovirus D	no rank	Picornaviridae	Enterovirus	Enterovirus deconjuncti	0.93	retained	0.96	human	7957	7602	99.9
+3428506	Enterovirus deconjuncti	species	Picornaviridae	Enterovirus	Enterovirus deconjuncti	0.93	retained	0.95	human	7958	7603	99.9
+106966	Enterovirus G	no rank	Picornaviridae	Enterovirus	Enterovirus geswini	0.17	excluded: score below threshold	0.22	livestock	1039	997	0.2
+3428509	Enterovirus geswini	species	Picornaviridae	Enterovirus	Enterovirus geswini	0.17	excluded: score below threshold	0.23	livestock	1042	1000	0.2
+1849328	Enterovirus goat/JL14	no rank	Picornaviridae	Enterovirus	Enterovirus geswini	0.2	excluded: score below threshold	0.08	livestock	2	2	0
+12059	Enterovirus	genus	Picornaviridae	Enterovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1766557	Gallivirus Pf-CHK1/GV	species	Picornaviridae	Gallivirus	Gallivirus Pf-CHK1/GV	0.09	excluded: score below threshold	0.07	poultry	2	2	0
+1511776	Gallivirus A	no rank	Picornaviridae	Gallivirus	Gallivirus afowli	0.1	excluded: score below threshold	0.05	poultry	7	7	0
+3428903	Gallivirus afowli	species	Picornaviridae	Gallivirus	Gallivirus afowli	0.08	excluded: score below threshold	0.05	poultry	7	7	0
+2764087	gallivirus A1	no rank	Picornaviridae	Gallivirus	Gallivirus afowli	0.13	excluded: score below threshold	0.06	poultry	3	3	0
+1511775	Gallivirus	genus	Picornaviridae	Gallivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1534549	unclassified Gallivirus	no rank	Picornaviridae	Gallivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+12092	Hepatovirus A	no rank	Picornaviridae	Hepatovirus	Hepatovirus ahepa	0.94	retained	0.98	human	12854	8064	98.8
+3407641	Hepatovirus ahepa	species	Picornaviridae	Hepatovirus	Hepatovirus ahepa	0.94	retained	0.97	human	13016	8226	98.8
+208726	Human hepatitis A virus	no rank	Picornaviridae	Hepatovirus	Hepatovirus ahepa	0.94	retained	0.98	human	536	417	98.8
+12091	Hepatovirus	genus	Picornaviridae	Hepatovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1431460	Hunnivirus A	no rank	Picornaviridae	Hunnivirus	Hunnivirus amagyari	0.16	excluded: score below threshold	0.1	rodent	82	82	0
+3429868	Hunnivirus amagyari	species	Picornaviridae	Hunnivirus	Hunnivirus amagyari	0.17	excluded: score below threshold	0.11	unknown	82	82	0
+1562064	hunnivirus A4	no rank	Picornaviridae	Hunnivirus	Hunnivirus amagyari	0.11	excluded: score below threshold	0.08	rodent	7	7	0
+1431456	Hunnivirus	genus	Picornaviridae	Hunnivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1836608	Canine kobuvirus	species	Picornaviridae	Kobuvirus	Canine kobuvirus	0.16	excluded: score below threshold	0.11	companion_animal	239	238	0
+1300945	Canine kobuvirus 1	no rank	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.3	excluded: score below threshold	0.15	companion_animal	43	30	0
+1281440	Canine kobuvirus CH-1	no rank	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.39	excluded: score below threshold	0.22	companion_animal	1	1	0
+1082189	Canine kobuvirus US-PC0082	no rank	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.3	excluded: score below threshold	0.19	companion_animal	9	9	0
+72149	Kobuvirus aichi	species	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.86	retained	0.9	human	1741	769	63.8
+1224522	Kobuvirus sewage Kathmandu	no rank	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.87	retained	0.7	human	1	0	NA
+1313215	aichivirus A1	no rank	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.91	retained	0.92	human	1273	424	100
+1313216	unclassified Aichivirus A	no rank	Picornaviridae	Kobuvirus	Kobuvirus aichi	0.9	retained	0.83	human	1	0	NA
+1394138	Ferret kobuvirus	no rank	Picornaviridae	Kobuvirus	Kobuvirus bejaponia	0.3	excluded: score below threshold	0.16	companion_animal	2	2	0
+194965	Kobuvirus bejaponia	species	Picornaviridae	Kobuvirus	Kobuvirus bejaponia	0.33	excluded: score below threshold	0.52	livestock	531	504	0.2
+2919880	aichivirus B3	no rank	Picornaviridae	Kobuvirus	Kobuvirus bejaponia	0.64	retained	0.62	unknown	1	1	0
+1452516	Caprine kobuvirus	no rank	Picornaviridae	Kobuvirus	Kobuvirus cebes	0.2	excluded: score below threshold	0.13	livestock	160	157	0
+1298633	Kobuvirus cebes	species	Picornaviridae	Kobuvirus	Kobuvirus cebes	0.21	excluded: score below threshold	0.22	livestock	1800	1792	0
+1156769	Porcine kobuvirus	no rank	Picornaviridae	Kobuvirus	Kobuvirus cebes	0.11	excluded: score below threshold	0.15	livestock	1320	1317	0
+1628834	Porcine kobuvirus JS-01-CHN/2013/China	no rank	Picornaviridae	Kobuvirus	Kobuvirus cebes	0.12	excluded: score below threshold	0.14	livestock	1	1	0
+1074213	Mouse kobuvirus M-5/USA/2010	species	Picornaviridae	Kobuvirus	Mouse kobuvirus M-5/USA/2010	0.26	excluded: score below threshold	0.13	rodent	1	1	0
+194960	Kobuvirus	genus	Picornaviridae	Kobuvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+655314	unclassified Kobuvirus	no rank	Picornaviridae	Kobuvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2170004	Megrivirus A	no rank	Picornaviridae	Megrivirus	Megrivirus aturhepa	0.08	excluded: score below threshold	0.05	poultry	15	14	0
+3430779	Megrivirus aturhepa	species	Picornaviridae	Megrivirus	Megrivirus aturhepa	0.07	excluded: score below threshold	0.04	poultry	19	18	0
+1330070	Melegrivirus A	no rank	Picornaviridae	Megrivirus	Megrivirus aturhepa	0.1	excluded: score below threshold	0.06	poultry	4	4	0
+980964	Turkey hepatitis virus 2993D	no rank	Picornaviridae	Megrivirus	Megrivirus aturhepa	0.06	excluded: score below threshold	0.04	poultry	1	1	0
+2902768	megrivirus A2	no rank	Picornaviridae	Megrivirus	Megrivirus aturhepa	0.1	excluded: score below threshold	0.06	wild_bird	2	2	0
+2902769	megrivirus B3CP-APO	no rank	Picornaviridae	Megrivirus	Megrivirus aturhepa	0.1	excluded: score below threshold	0.07	wild_bird	2	2	0
+2170005	Megrivirus B	no rank	Picornaviridae	Megrivirus	Megrivirus berockdo	0.12	excluded: score below threshold	0.06	poultry	3	3	0
+3430780	Megrivirus berockdo	species	Picornaviridae	Megrivirus	Megrivirus berockdo	0.1	excluded: score below threshold	0.05	poultry	3	3	0
+1399966	megrivirus B1	no rank	Picornaviridae	Megrivirus	Megrivirus berockdo	0.17	excluded: score below threshold	0.09	poultry	2	2	0
+1379161	megrivirus B2	no rank	Picornaviridae	Megrivirus	Megrivirus berockdo	0.12	excluded: score below threshold	0.05	poultry	1	1	0
+2170006	Megrivirus C	no rank	Picornaviridae	Megrivirus	Megrivirus chigalli	0.11	excluded: score below threshold	0.06	poultry	38	37	0
+3430781	Megrivirus chigalli	species	Picornaviridae	Megrivirus	Megrivirus chigalli	0.09	excluded: score below threshold	0.05	poultry	38	37	0
+1477515	megrivirus C1	no rank	Picornaviridae	Megrivirus	Megrivirus chigalli	0.1	excluded: score below threshold	0.06	poultry	26	26	0
+2847848	megrivirus C2	no rank	Picornaviridae	Megrivirus	Megrivirus chigalli	0.1	excluded: score below threshold	0.06	poultry	5	5	0
+1330069	Megrivirus	genus	Picornaviridae	Megrivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1196647	Canine picornavirus	no rank	Picornaviridae	Mischivirus	Mischivirus defoxi	0.07	excluded: score below threshold	0.08	companion_animal	70	27	0
+2560598	Mischivirus D	no rank	Picornaviridae	Mischivirus	Mischivirus defoxi	0.1	excluded: score below threshold	0.07	companion_animal	71	28	0
+3430896	Mischivirus defoxi	species	Picornaviridae	Mischivirus	Mischivirus defoxi	0.09	excluded: score below threshold	0.07	companion_animal	71	28	0
+1511778	Mischivirus	genus	Picornaviridae	Mischivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1481452	Mosavirus A	no rank	Picornaviridae	Mosavirus	Mosavirus acanmo	0.17	excluded: score below threshold	0.08	unknown	5	5	0
+1481453	Mosavirus A2	no rank	Picornaviridae	Mosavirus	Mosavirus acanmo	0.14	excluded: score below threshold	0.06	wild_bird	2	2	0
+3430961	Mosavirus acanmo	species	Picornaviridae	Mosavirus	Mosavirus acanmo	0.17	excluded: score below threshold	0.09	unknown	5	5	0
+1074428	Mouse Mosavirus	no rank	Picornaviridae	Mosavirus	Mosavirus acanmo	0.13	excluded: score below threshold	0.06	rodent	2	2	0
+1481451	Mosavirus	genus	Picornaviridae	Mosavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1906354	Human parechovirus 17	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.95	retained	0.91	human	6	2	100
+1906355	Human parechovirus 18	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.94	retained	0.91	human	1	0	NA
+1906356	Human parechovirus 19	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.94	retained	0.88	human	1	0	NA
+195055	Human parechovirus 3	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.95	retained	0.98	human	1490	1234	100
+362784	Human parechovirus 4	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.94	retained	0.97	human	224	189	98.4
+376148	Human parechovirus 5	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.95	retained	0.96	human	131	110	99.1
+411152	Human parechovirus 6	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.94	retained	0.94	human	161	121	99.2
+533185	Human parechovirus 7	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.96	retained	0.96	human	6	6	100
+602074	Human parechovirus 8	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.95	retained	0.9	human	10	10	100
+1803956	Parechovirus A	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.94	retained	0.97	human	7315	6121	99.6
+3431395	Parechovirus ahumpari	species	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.93	retained	0.94	human	7322	6128	99.6
+12063	parechovirus A1	no rank	Picornaviridae	Parechovirus	Parechovirus ahumpari	0.95	retained	0.97	human	1231	998	99
+138954	Parechovirus	genus	Picornaviridae	Parechovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1511783	Pasivirus A	no rank	Picornaviridae	Pasivirus	Pasivirus agallia	0.12	excluded: score below threshold	0.07	livestock	82	81	0
+1511784	Pasivirus A1	no rank	Picornaviridae	Pasivirus	Pasivirus agallia	0.12	excluded: score below threshold	0.09	livestock	7	7	0
+3431402	Pasivirus agallia	species	Picornaviridae	Pasivirus	Pasivirus agallia	0.11	excluded: score below threshold	0.06	livestock	82	81	0
+1511785	pasivirus A2	no rank	Picornaviridae	Pasivirus	Pasivirus agallia	0.27	excluded: score below threshold	0.18	livestock	37	36	0
+1511782	Pasivirus	genus	Picornaviridae	Pasivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1511803	Passerivirus A	no rank	Picornaviridae	Passerivirus	Passerivirus ahokothi	0.11	excluded: score below threshold	0.05	wild_bird	3	3	0
+871699	Passerivirus A1	no rank	Picornaviridae	Passerivirus	Passerivirus ahokothi	0.11	excluded: score below threshold	0.05	wild_bird	3	3	0
+3431404	Passerivirus ahokothi	species	Picornaviridae	Passerivirus	Passerivirus ahokothi	0.11	excluded: score below threshold	0.05	wild_bird	3	3	0
+1511802	Passerivirus	genus	Picornaviridae	Passerivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1603962	Rabovirus A	no rank	Picornaviridae	Rabovirus	Rabovirus aneyoci	0.11	excluded: score below threshold	0.1	rodent	18	18	0
+3432090	Rabovirus aneyoci	species	Picornaviridae	Rabovirus	Rabovirus aneyoci	0.11	excluded: score below threshold	0.09	rodent	18	18	0
+2773293	rabovirus A1	no rank	Picornaviridae	Rabovirus	Rabovirus aneyoci	0.14	excluded: score below threshold	0.15	unknown	2	2	0
+2560697	Rabovirus D	no rank	Picornaviridae	Rabovirus	Rabovirus dehomo	0.21	excluded: score below threshold	0.17	unknown	2	2	0
+2682606	Rabovirus D1	no rank	Picornaviridae	Rabovirus	Rabovirus dehomo	0.24	excluded: score below threshold	0.15	unknown	2	2	0
+3432093	Rabovirus dehomo	species	Picornaviridae	Rabovirus	Rabovirus dehomo	0.24	excluded: score below threshold	0.12	unknown	2	2	0
+2025077	Rabovirus	genus	Picornaviridae	Rabovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1902501	Rosavirus B	no rank	Picornaviridae	Rosavirus	Rosavirus brorati	0.14	excluded: score below threshold	0.09	rodent	68	68	0
+3432190	Rosavirus brorati	species	Picornaviridae	Rosavirus	Rosavirus brorati	0.16	excluded: score below threshold	0.1	rodent	68	68	0
+2871196	rosavirus B2	no rank	Picornaviridae	Rosavirus	Rosavirus brorati	0.17	excluded: score below threshold	0.09	rodent	2	2	0
+1902502	Rosavirus C	no rank	Picornaviridae	Rosavirus	Rosavirus chewhibe	0.19	excluded: score below threshold	0.1	rodent	15	15	0
+3432191	Rosavirus chewhibe	species	Picornaviridae	Rosavirus	Rosavirus chewhibe	0.19	excluded: score below threshold	0.09	rodent	15	15	0
+2847270	rosavirus C4	no rank	Picornaviridae	Rosavirus	Rosavirus chewhibe	0.21	excluded: score below threshold	0.1	rodent	1	1	0
+1511804	Rosavirus	genus	Picornaviridae	Rosavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1547495	Salivirus FHB	species	Picornaviridae	Salivirus	Salivirus FHB	0.8	retained	0.55	human	1	1	100
+1330524	Salivirus A	no rank	Picornaviridae	Salivirus	Salivirus aklasse	0.83	retained	0.6	human	353	212	99.5
+1330996	Salivirus CH	no rank	Picornaviridae	Salivirus	Salivirus aklasse	0.6	retained	0.54	unknown	1	1	0
+651733	Salivirus NG-J1	no rank	Picornaviridae	Salivirus	Salivirus aklasse	0.82	retained	0.62	human	1	1	100
+3432241	Salivirus aklasse	species	Picornaviridae	Salivirus	Salivirus aklasse	0.85	retained	0.63	human	356	215	99.5
+688449	Salivirus	genus	Picornaviridae	Salivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1330992	unclassified Salivirus	no rank	Picornaviridae	Salivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+686984	Sapelovirus A	no rank	Picornaviridae	Sapelovirus	Sapelovirus anglia	0.07	excluded: score below threshold	0.07	livestock	935	897	0
+3432263	Sapelovirus anglia	species	Picornaviridae	Sapelovirus	Sapelovirus anglia	0.07	excluded: score below threshold	0.06	livestock	936	898	0
+686982	Sapelovirus	genus	Picornaviridae	Sapelovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+390157	Senecavirus A	no rank	Picornaviridae	Senecavirus	Senecavirus valles	0.09	excluded: score below threshold	0.09	livestock	1013	991	0
+3241303	Senecavirus valles	species	Picornaviridae	Senecavirus	Senecavirus valles	0.11	excluded: score below threshold	0.1	livestock	1014	991	0
+586425	Senecavirus	genus	Picornaviridae	Senecavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1281456	Bat picornavirus	no rank	Picornaviridae	Shanbavirus	Shanbavirus aminfuli	0.14	excluded: score below threshold	0.07	bat	71	71	0
+2170191	Shanbavirus A	no rank	Picornaviridae	Shanbavirus	Shanbavirus aminfuli	0.2	excluded: score below threshold	0.06	bat	95	95	0
+3241304	Shanbavirus aminfuli	species	Picornaviridae	Shanbavirus	Shanbavirus aminfuli	0.18	excluded: score below threshold	0.06	bat	95	95	0
+2169640	Shanbavirus	genus	Picornaviridae	Shanbavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1755588	Sicinivirus A	no rank	Picornaviridae	Sicinivirus	Sicinivirus ahiberni	0.17	excluded: score below threshold	0.08	poultry	21	17	0
+3432442	Sicinivirus ahiberni	species	Picornaviridae	Sicinivirus	Sicinivirus ahiberni	0.18	excluded: score below threshold	0.09	poultry	21	17	0
+2773315	sicinivirus A1	no rank	Picornaviridae	Sicinivirus	Sicinivirus ahiberni	0.13	excluded: score below threshold	0.08	poultry	2	2	0
+1755587	Sicinivirus	genus	Picornaviridae	Sicinivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+118140	Teschovirus A	no rank	Picornaviridae	Teschovirus	Teschovirus asilesi	0.05	excluded: score below threshold	0.07	livestock	707	579	0
+3432768	Teschovirus asilesi	species	Picornaviridae	Teschovirus	Teschovirus asilesi	0.05	excluded: score below threshold	0.06	livestock	709	581	0
+118139	Teschovirus	genus	Picornaviridae	Teschovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+70796	Tremovirus A	no rank	Picornaviridae	Tremovirus	Tremovirus aetremori	0.08	excluded: score below threshold	0.06	poultry	105	95	0
+3432977	Tremovirus aetremori	species	Picornaviridae	Tremovirus	Tremovirus aetremori	0.07	excluded: score below threshold	0.05	poultry	105	95	0
+2871093	tremovirus A1	no rank	Picornaviridae	Tremovirus	Tremovirus aetremori	0.07	excluded: score below threshold	0.05	poultry	60	50	0
+689759	Tremovirus	genus	Picornaviridae	Tremovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1534544	Chicken picornavirus 1	species	Picornaviridae	NA	Chicken picornavirus 1	0.06	excluded: score below threshold	0.05	poultry	2	2	0
+1534547	Chicken picornavirus 4	species	Picornaviridae	NA	Chicken picornavirus 4	0.05	excluded: score below threshold	0.04	poultry	3	3	0
+1108810	Feline picornavirus	species	Picornaviridae	NA	Feline picornavirus	0.07	excluded: score below threshold	0.05	companion_animal	16	16	0
+1530251	Picornaviridae sp.	species	Picornaviridae	NA	Picornaviridae sp.	0.37	excluded: sp. bin	0.49	bat	1415	736	1.2
+928289	Pigeon picornavirus B	species	Picornaviridae	NA	Pigeon picornavirus B	0.06	excluded: score below threshold	0.05	poultry	6	6	0
+2946627	Caphthovirinae	subfamily	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946630	Ensavirinae	subfamily	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946633	Heptrevirinae	subfamily	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946635	Kodimesavirinae	subfamily	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946640	Paavivirinae	subfamily	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+12058	Picornaviridae	family	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+478825	unclassified Picornaviridae	no rank	Picornaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+912320	Piscine myocarditis virus AL V-708	no rank	Pistolviridae	Pistolvirus	Pistolvirus ichi	0.04	excluded: score below threshold	0.03	other_vertebrate	8	8	0
+3431696	Pistolvirus ichi	species	Pistolviridae	Pistolvirus	Pistolvirus ichi	0.05	excluded: score below threshold	0.04	other_vertebrate	806	806	0
+3153072	Pistolvirus	genus	Pistolviridae	Pistolvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3152146	Pistolviridae	family	Pistolviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3048148	Metapneumovirus hominis	species	Pneumoviridae	Metapneumovirus	Metapneumovirus hominis	0.89	retained	0.98	human	14975	11486	99.9
+162145	human metapneumovirus	no rank	Pneumoviridae	Metapneumovirus	Metapneumovirus hominis	0.89	retained	0.98	human	14672	11183	99.9
+162387	Metapneumovirus	genus	Pneumoviridae	Metapneumovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3050248	Orthopneumovirus bovis	species	Pneumoviridae	Orthopneumovirus	Orthopneumovirus bovis	0.07	excluded: score below threshold	0.06	livestock	785	554	0
+3136119	bovine respiratory syncytial virus	no rank	Pneumoviridae	Orthopneumovirus	Orthopneumovirus bovis	0.08	excluded: score below threshold	0.09	livestock	375	162	0
+208893	Human respiratory syncytial virus A	no rank	Pneumoviridae	Orthopneumovirus	Orthopneumovirus hominis	0.93	retained	0.98	human	29867	26848	100
+208895	Human respiratory syncytial virus B	no rank	Pneumoviridae	Orthopneumovirus	Orthopneumovirus hominis	0.93	retained	0.98	human	24428	21277	99.9
+3049954	Orthopneumovirus hominis	species	Pneumoviridae	Orthopneumovirus	Orthopneumovirus hominis	0.9	retained	0.98	human	72821	62097	100
+11250	human respiratory syncytial virus	no rank	Pneumoviridae	Orthopneumovirus	Orthopneumovirus hominis	0.92	retained	0.98	human	72697	61974	100
+1868215	Orthopneumovirus	genus	Pneumoviridae	Orthopneumovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11244	Pneumoviridae	family	Pneumoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1891726	Alphapolyomavirus quintihominis	species	Polyomaviridae	Alphapolyomavirus	Alphapolyomavirus quintihominis	0.86	retained	0.9	human	607	547	100
+1891713	Alphapolyomavirus	genus	Polyomaviridae	Alphapolyomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1980633	Betapolyomavirus canis	species	Polyomaviridae	Betapolyomavirus	Betapolyomavirus canis	0.09	excluded: score below threshold	0.05	companion_animal	2	2	0
+1891714	Betapolyomavirus	genus	Polyomaviridae	Betapolyomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2955746	Deltapolyomavirus sextihominis	species	Polyomaviridae	Deltapolyomavirus	Deltapolyomavirus sextihominis	0.89	retained	0.92	human	96	95	100
+746830	Human polyomavirus 6	no rank	Polyomaviridae	Deltapolyomavirus	Deltapolyomavirus sextihominis	0.91	retained	0.93	human	96	95	100
+1891715	Deltapolyomavirus	genus	Polyomaviridae	Deltapolyomavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+151341	Polyomaviridae	family	Polyomaviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3426548	Avipoxvirus canarypox	species	Poxviridae	Avipoxvirus	Avipoxvirus canarypox	0.05	excluded: score below threshold	0.12	wild_bird	77	71	0
+44088	Canarypox virus	no rank	Poxviridae	Avipoxvirus	Avipoxvirus canarypox	0.07	excluded: score below threshold	0.18	wild_bird	77	71	0
+1974596	Shearwaterpox virus	no rank	Poxviridae	Avipoxvirus	Avipoxvirus canarypox	0.04	excluded: score below threshold	0.06	wild_bird	2	2	0
+3426549	Avipoxvirus flamingopox	species	Poxviridae	Avipoxvirus	Avipoxvirus flamingopox	0.04	excluded: score below threshold	0.07	wild_bird	3	3	0
+2059380	Flamingopox virus FGPVKD09	no rank	Poxviridae	Avipoxvirus	Avipoxvirus flamingopox	0.04	excluded: score below threshold	0.06	wild_bird	2	2	0
+10260	Avipoxvirus	genus	Poxviridae	Avipoxvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3431486	Orthopoxvirus taterapox	species	Poxviridae	Orthopoxvirus	Orthopoxvirus taterapox	0.14	excluded: score below threshold	0.24	rodent	11	6	0
+28871	Taterapox virus	no rank	Poxviridae	Orthopoxvirus	Orthopoxvirus taterapox	0.16	excluded: score below threshold	0.31	rodent	11	6	0
+467144	Modified Vaccinia Ankara virus	no rank	Poxviridae	Orthopoxvirus	Orthopoxvirus vaccinia	0.57	excluded: score below threshold	0.21	unknown	15	0	NA
+10245	Orthopoxvirus vaccinia	species	Poxviridae	Orthopoxvirus	Orthopoxvirus vaccinia	0.69	retained	0.64	livestock	968	365	34
+10242	Orthopoxvirus	genus	Poxviridae	Orthopoxvirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10241	Chordopoxvirinae	subfamily	Poxviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10240	Poxviridae	family	Poxviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2571082	Human lung-associated vientovirus FB	no rank	Redondoviridae	Torbevirus	Torbevirus viento	0.83	retained	0.78	human	2	2	100
+3432911	Torbevirus viento	species	Redondoviridae	Torbevirus	Torbevirus viento	0.83	retained	0.76	human	114	63	100
+2732655	Vientovirus	no rank	Redondoviridae	Torbevirus	Torbevirus viento	0.82	retained	0.76	human	110	59	100
+2732653	Torbevirus	genus	Redondoviridae	Torbevirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732652	Redondoviridae	family	Redondoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3426267	Alpharetrovirus avileu	species	Retroviridae	Alpharetrovirus	Alpharetrovirus avileu	0.04	excluded: score below threshold	0.05	poultry	1821	1303	0
+11946	Avian leukemia virus	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avileu	0.03	excluded: score below threshold	0.04	poultry	11	8	0
+11864	Avian leukosis virus	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avileu	0.04	excluded: score below threshold	0.05	poultry	1817	1303	0
+363745	Avian leukosis virus - RSA	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avileu	0.03	excluded: score below threshold	0.04	poultry	1	0	NA
+1401444	Avian leukosis virus ev/J	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avileu	0.03	excluded: score below threshold	0.03	poultry	153	46	0
+3426270	Alpharetrovirus avirousar	species	Retroviridae	Alpharetrovirus	Alpharetrovirus avirousar	0.05	excluded: score below threshold	0.06	poultry	111	10	0
+11886	Rous sarcoma virus	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avirousar	0.06	excluded: score below threshold	0.06	poultry	111	10	0
+11889	Rous sarcoma virus (strain Schmidt-Ruppin)	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avirousar	0.06	excluded: score below threshold	0.07	poultry	2	0	NA
+3426271	Alpharetrovirus avisar10	species	Retroviridae	Alpharetrovirus	Alpharetrovirus avisar10	0.04	excluded: score below threshold	0.05	poultry	2	0	NA
+11878	Avian sarcoma virus CT10	no rank	Retroviridae	Alpharetrovirus	Alpharetrovirus avisar10	0.03	excluded: score below threshold	0.04	poultry	2	0	NA
+153057	Alpharetrovirus	genus	Retroviridae	Alpharetrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3427296	Betaretrovirus ovijaa	species	Retroviridae	Betaretrovirus	Betaretrovirus ovijaa	0.04	excluded: score below threshold	0.06	livestock	304	272	0
+11746	Jaagsiekte sheep retrovirus	no rank	Retroviridae	Betaretrovirus	Betaretrovirus ovijaa	0.04	excluded: score below threshold	0.05	livestock	304	272	0
+140052	Betaretrovirus	genus	Retroviridae	Betaretrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3428959	Gammaretrovirus murleu	species	Retroviridae	Gammaretrovirus	Gammaretrovirus murleu	0.17	excluded: score below threshold	0.15	rodent	574	322	17.1
+11801	Moloney murine leukemia virus	no rank	Retroviridae	Gammaretrovirus	Gammaretrovirus murleu	0.09	excluded: score below threshold	0.05	rodent	39	3	0
+11786	Murine leukemia virus	no rank	Retroviridae	Gammaretrovirus	Gammaretrovirus murleu	0.15	excluded: score below threshold	0.12	rodent	574	322	17.1
+11834	RD114 retrovirus	species	Retroviridae	Gammaretrovirus	RD114 retrovirus	0.18	excluded: score below threshold	0.13	companion_animal	13	5	20
+153135	Gammaretrovirus	genus	Retroviridae	Gammaretrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+353769	unclassified Gammaretrovirus	no rank	Retroviridae	Gammaretrovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11676	Human immunodeficiency virus 1	no rank	Retroviridae	Lentivirus	Lentivirus humimdef1	0.96	retained	0.98	human	1362835	1358298	99.9
+3418650	Lentivirus humimdef1	species	Retroviridae	Lentivirus	Lentivirus humimdef1	0.94	retained	0.96	human	1362835	1358298	99.9
+11646	Lentivirus	genus	Retroviridae	Lentivirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+348296	Atlantic salmon swim bladder sarcoma virus	species	Retroviridae	NA	Atlantic salmon swim bladder sarcoma virus	0.02	excluded: score below threshold	0.02	other_vertebrate	2	2	0
+93465	Avian endogenous retrovirus EAV-HP	species	Retroviridae	NA	Avian endogenous retrovirus EAV-HP	0.04	excluded: score below threshold	0.03	poultry	15	15	0
+206036	Avian retroviruses	clade	Retroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+327045	Orthoretrovirinae	subfamily	Retroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11632	Retroviridae	family	Retroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+35276	unclassified Retroviridae	no rank	Retroviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1980915	Novirhabdovirus hirame	species	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus hirame	0.03	excluded: score below threshold	0.03	other_vertebrate	14	12	0
+1980916	Novirhabdovirus piscine	species	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus piscine	0.04	excluded: score below threshold	0.05	other_vertebrate	1907	1719	0
+1313165	Paralichthys olivaceus rhabdovirus	no rank	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus piscine	0.02	excluded: score below threshold	0.03	other_vertebrate	1	1	0
+11287	Viral hemorrhagic septicemia virus	no rank	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus piscine	0.04	excluded: score below threshold	0.05	other_vertebrate	1900	1716	0
+11290	Infectious hematopoietic necrosis virus	no rank	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus salmonid	0.03	excluded: score below threshold	0.03	other_vertebrate	1046	854	0
+1980917	Novirhabdovirus salmonid	species	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus salmonid	0.03	excluded: score below threshold	0.03	other_vertebrate	1046	854	0
+1980918	Novirhabdovirus snakehead	species	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus snakehead	0.03	excluded: score below threshold	0.04	other_vertebrate	11	11	0
+103603	Snakehead rhabdovirus	no rank	Rhabdoviridae	Novirhabdovirus	Novirhabdovirus snakehead	0.03	excluded: score below threshold	0.04	other_vertebrate	11	11	0
+186778	Novirhabdovirus	genus	Rhabdoviridae	Novirhabdovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2842415	Gammarhabdovirinae	subfamily	Rhabdoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11270	Rhabdoviridae	family	Rhabdoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10927	Bovine rotavirus	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.41	excluded: score below threshold	0.35	livestock	1359	750	0
+35333	Bovine rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.41	excluded: score below threshold	0.44	livestock	3280	2177	0
+195480	Bovine rotavirus A unknown G-type	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.33	excluded: score below threshold	0.32	livestock	1378	761	0
+195476	Bovine rotavirus G6	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.36	excluded: score below threshold	0.42	livestock	62	3	0
+557241	Canine rotavirus A79-10/G3P[3]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.18	excluded: score below threshold	0.18	companion_animal	11	11	0
+204932	Caprine rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.31	excluded: score below threshold	0.22	livestock	35	33	0
+31590	Equine rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.26	excluded: score below threshold	0.13	livestock	1116	1084	0
+10941	Human rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.93	retained	0.98	human	51391	47450	99.8
+408599	Human rotavirus G9P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	114	92	100
+557247	Human rotavirus HCR3A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+557245	Human rotavirus Ro1845	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.97	human	12	11	100
+28326	Lamb rotavirus	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.31	excluded: score below threshold	0.24	livestock	52	46	0
+49892	Lapine rotavirus	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.29	excluded: score below threshold	0.18	livestock	39	25	0
+10967	Porcine rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.21	excluded: score below threshold	0.2	livestock	3768	3567	0
+28875	Rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.89	retained	0.98	human	138472	128902	85.8
+666966	Rotavirus A AU32xUK reassortant (UKg9AU32)	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.73	retained	0.57	human	54	11	0
+666967	Rotavirus A DS-1xUK reassortant (UKg9DS-1)	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.7	retained	0.6	livestock	54	11	0
+672377	Rotavirus A EC2184/ECU/G11P[6]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.96	human	11	11	100
+1182925	Rotavirus A Hu/BEL/BE2001/2009/G9P[6]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1148771	Rotavirus A Hu/CI-81/2011/KOR	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1835655	Rotavirus A RVA/Cow-tc/THA/61A/1989/G10P[5]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.47	excluded: score below threshold	0.67	livestock	11	11	0
+1835658	Rotavirus A RVA/Cow-tc/THA/A44/1989/G10P[11]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.49	excluded: score below threshold	0.72	livestock	11	11	0
+1835659	Rotavirus A RVA/Cow-tc/THA/A5-10/1988/G8P[1]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.55	excluded: score below threshold	0.74	livestock	11	11	0
+1835656	Rotavirus A RVA/Cow-tc/USA/B223/1983/G10P[11]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.41	excluded: score below threshold	0.67	livestock	12	11	0
+1307163	Rotavirus A RVA/Human-wt/ITA/AV28/2010/G9P8	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1307165	Rotavirus A RVA/Human-wt/ITA/JES11/2010/G9P8	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1973203	Rotavirus A RVA/Human-wt/JPN/CH1020/2016/G2P[4]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1973200	Rotavirus A RVA/Human-wt/JPN/IS1078/2015/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1973205	Rotavirus A RVA/Human-wt/JPN/K-21-16/2016/G2P[4]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1973206	Rotavirus A RVA/Human-wt/JPN/MI1132/2016/G2P[4]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1933901	Rotavirus A RVA/Human-wt/NPL/07N1760/2007/G26P[19]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1882333	Rotavirus A RVA/Human-wt/THA/PCB-656/2014/G8P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1882330	Rotavirus A RVA/Human-wt/THA/SKT-107/2013/G8P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1954145	Rotavirus A RVA/Human-wt/VNM/SP193/2013/G1P[4]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1193399	Rotavirus A RVA/Human/NCA/OL/2010/G4P[6]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.93	retained	0.98	human	11	11	100
+1307169	Rotavirus A RVA/Pig-wt/ITA/3BS/2009/G9P[23]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.4	excluded: score below threshold	0.59	livestock	11	11	0
+1307170	Rotavirus A RVA/Pig-wt/ITA/7RE/2009/G9P[23]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.41	excluded: score below threshold	0.6	livestock	11	11	0
+641316	Rotavirus A human/Bethesda/CH5470/1991/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641317	Rotavirus A human/Bethesda/CH5475/1991/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641319	Rotavirus A human/Bethesda/CH5483/1991/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641324	Rotavirus A human/Bethesda/DC129/1976/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+641328	Rotavirus A human/Bethesda/DC135/1979/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+757017	Rotavirus A human/Bethesda/DC1359/1980/G4P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+641336	Rotavirus A human/Bethesda/DC1563/1974/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641338	Rotavirus A human/Bethesda/DC168/1976/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+641348	Rotavirus A human/Bethesda/DC2171/1976/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641350	Rotavirus A human/Bethesda/DC2238/1976/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+757019	Rotavirus A human/Bethesda/DC4320/1988/G4P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641363	Rotavirus A human/Bethesda/DC5751/1991/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+641312	Rotavirus A human/Bethesda/G3P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	572	572	100
+1004944	Rotavirus A human/Vanderbilt/VU05-06-72/2005/G12P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1004799	Rotavirus A human/Victoria/CK00007/2004/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1004815	Rotavirus A human/Victoria/CK00026/2005/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1004816	Rotavirus A human/Victoria/CK00027/2005/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+1004820	Rotavirus A human/Victoria/CK00032/2006/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1004826	Rotavirus A human/Victoria/CK00039/2006/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1004828	Rotavirus A human/Victoria/CK00041/2006/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.95	retained	0.98	human	11	11	100
+1004829	Rotavirus A human/Victoria/CK00043/2006/G1P[8]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+161240	Rotavirus A isolates	clade	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.91	retained	0.98	human	561	493	82.2
+1795042	Rotavirus A pheasant-wt/HUN/216/2015/G23P[37]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.49	excluded: score below threshold	0.64	wild_bird	11	11	0
+757426	Rotavirus A pig/India/RU172/G12P[7]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.26	excluded: score below threshold	0.38	livestock	6	6	0
+1055980	Rotavirus A reassortants	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.82	retained	0.77	human	377	110	0
+638299	Rotavirus A strain 116E/AG	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.97	human	11	11	100
+1537146	Rotavirus A/Rat-wt/GER/KS-11-573/2011/G3P[3]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.61	retained	0.63	rodent	11	11	0
+72132	Rotavirus G1	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.93	retained	0.98	human	1830	1612	100
+263595	Rotavirus G10	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.85	retained	0.94	human	147	128	55.5
+263596	Rotavirus G10P11	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.77	retained	0.89	human	37	33	0
+391897	Rotavirus G11	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.91	retained	0.96	human	32	30	86.7
+215680	Rotavirus G12	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.97	human	312	213	100
+73034	Rotavirus G2	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.92	retained	0.97	human	448	264	98.9
+1842895	Rotavirus G28	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.79	retained	0.61	unknown	43	42	100
+73036	Rotavirus G3	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.9	retained	0.95	human	1543	1361	96.5
+35336	Rotavirus G4	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.9	retained	0.96	human	301	166	84.3
+71031	Rotavirus G8	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.91	retained	0.95	human	297	263	90.5
+42567	Rotavirus G9	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.87	retained	0.96	human	952	617	92.7
+1460005	Rotavirus RVA/Human-wt/USA/12US1134/2012/G3P[9]	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.94	retained	0.98	human	11	11	100
+3432193	Rotavirus alphagastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.87	retained	0.97	human	141493	131911	85.9
+375192	unclassified Rotavirus A	no rank	Sedoreoviridae	Rotavirus	Rotavirus alphagastroenteritidis	0.81	retained	0.96	human	241	222	36.9
+10942	Human rotavirus B	no rank	Sedoreoviridae	Rotavirus	Rotavirus betagastroenteritidis	0.94	retained	0.94	human	413	350	100
+28876	Rotavirus B	no rank	Sedoreoviridae	Rotavirus	Rotavirus betagastroenteritidis	0.62	retained	0.92	livestock	2208	2067	21.1
+3432195	Rotavirus betagastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus betagastroenteritidis	0.67	retained	0.91	livestock	2208	2067	21.1
+335100	Rotavirus D	no rank	Sedoreoviridae	Rotavirus	Rotavirus deltagastroenteritidis	0.16	excluded: score below threshold	0.13	poultry	245	244	0
+884200	Rotavirus D chicken/05V0049/DEU/2005	no rank	Sedoreoviridae	Rotavirus	Rotavirus deltagastroenteritidis	0.12	excluded: score below threshold	0.14	poultry	22	22	0
+3432196	Rotavirus deltagastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus deltagastroenteritidis	0.23	excluded: score below threshold	0.29	poultry	245	244	0
+183407	Rotavirus G	no rank	Sedoreoviridae	Rotavirus	Rotavirus gammagastroenteritidis	0.42	excluded: score below threshold	0.3	wild_bird	200	200	0
+994995	Rotavirus G chicken/03V0567/DEU/2003	no rank	Sedoreoviridae	Rotavirus	Rotavirus gammagastroenteritidis	0.14	excluded: score below threshold	0.11	poultry	22	22	0
+3432197	Rotavirus gammagastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus gammagastroenteritidis	0.26	excluded: score below threshold	0.15	poultry	200	200	0
+1637496	Rotavirus I	no rank	Sedoreoviridae	Rotavirus	Rotavirus iotagastroenteritidis	0.45	excluded: score below threshold	0.2	companion_animal	125	125	0
+3432198	Rotavirus iotagastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus iotagastroenteritidis	0.33	excluded: score below threshold	0.26	companion_animal	125	125	0
+183405	Rotavirus F	no rank	Sedoreoviridae	Rotavirus	Rotavirus phigastroenteritidis	0.18	excluded: score below threshold	0.13	poultry	167	166	0
+994994	Rotavirus F chicken/03V0568/DEU/2003	no rank	Sedoreoviridae	Rotavirus	Rotavirus phigastroenteritidis	0.16	excluded: score below threshold	0.21	poultry	22	22	0
+3432202	Rotavirus phigastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus phigastroenteritidis	0.2	excluded: score below threshold	0.22	poultry	167	166	0
+31588	Bovine rotavirus C	no rank	Sedoreoviridae	Rotavirus	Rotavirus tritogastroenteritidis	0.38	excluded: score below threshold	0.54	livestock	135	113	0
+10943	Human rotavirus C	no rank	Sedoreoviridae	Rotavirus	Rotavirus tritogastroenteritidis	0.92	retained	0.96	human	904	720	95.1
+10913	Porcine rotavirus	no rank	Sedoreoviridae	Rotavirus	Rotavirus tritogastroenteritidis	0.18	excluded: score below threshold	0.25	livestock	1209	1042	0
+10968	Porcine rotavirus C	no rank	Sedoreoviridae	Rotavirus	Rotavirus tritogastroenteritidis	0.2	excluded: score below threshold	0.36	livestock	1315	1252	0
+36427	Rotavirus C	no rank	Sedoreoviridae	Rotavirus	Rotavirus tritogastroenteritidis	0.57	excluded: score below threshold	0.93	human	5832	5349	16.7
+3432203	Rotavirus tritogastroenteritidis	species	Sedoreoviridae	Rotavirus	Rotavirus tritogastroenteritidis	0.47	excluded: score below threshold	0.64	livestock	5852	5369	16.7
+10912	Rotavirus	genus	Sedoreoviridae	Rotavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946186	Sedoreoviridae	family	Sedoreoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+870588	Snake melon asteroid mosaic virus	no rank	Solemoviridae	Sobemovirus	Sobemovirus SMAMV	0.04	excluded: score below threshold	0.02	plant_fungi	3	3	0
+2956468	Sobemovirus SMAMV	species	Solemoviridae	Sobemovirus	Sobemovirus SMAMV	0.03	excluded: score below threshold	0.02	plant_fungi	3	3	0
+12137	Sobemovirus	genus	Solemoviridae	Sobemovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2169577	Solemoviridae	family	Solemoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+185782	Aquareovirus ctenopharyngodontis	species	Spinareoviridae	Aquareovirus	Aquareovirus ctenopharyngodontis	0.03	excluded: score below threshold	0.03	other_vertebrate	542	493	0
+128987	Grass carp reovirus	no rank	Spinareoviridae	Aquareovirus	Aquareovirus ctenopharyngodontis	0.02	excluded: score below threshold	0.03	other_vertebrate	518	491	0
+56094	Aquareovirus salmonis	species	Spinareoviridae	Aquareovirus	Aquareovirus salmonis	0.03	excluded: score below threshold	0.03	other_vertebrate	38	10	0
+173082	Chum salmon reovirus CS	no rank	Spinareoviridae	Aquareovirus	Aquareovirus salmonis	0.04	excluded: score below threshold	0.03	other_vertebrate	22	0	NA
+10979	Aquareovirus	genus	Spinareoviridae	Aquareovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+38170	Avian orthoreovirus	no rank	Spinareoviridae	Orthoreovirus	Orthoreovirus avis	0.06	excluded: score below threshold	0.08	poultry	6632	5952	0
+3431493	Orthoreovirus avis	species	Spinareoviridae	Orthoreovirus	Orthoreovirus avis	0.06	excluded: score below threshold	0.07	poultry	6641	5961	0
+351073	Mammalian orthoreovirus	no rank	Spinareoviridae	Orthoreovirus	Orthoreovirus mammalis	0.33	excluded: score below threshold	0.66	unknown	2379	1946	6.9
+538123	Mammalian orthoreovirus 3	no rank	Spinareoviridae	Orthoreovirus	Orthoreovirus mammalis	0.34	excluded: score below threshold	0.65	unknown	480	350	9.4
+10886	Mammalian orthoreovirus 3 Dearing	no rank	Spinareoviridae	Orthoreovirus	Orthoreovirus mammalis	0.69	retained	0.65	unknown	29	22	100
+3422298	Orthoreovirus mammalis	species	Spinareoviridae	Orthoreovirus	Orthoreovirus mammalis	0.38	excluded: score below threshold	0.62	unknown	2535	2022	6.7
+3431498	Orthoreovirus piscis	species	Spinareoviridae	Orthoreovirus	Orthoreovirus piscis	0.05	excluded: score below threshold	0.04	other_vertebrate	4628	4562	0
+1157337	Piscine orthoreovirus	no rank	Spinareoviridae	Orthoreovirus	Orthoreovirus piscis	0.05	excluded: score below threshold	0.04	other_vertebrate	4627	4561	0
+10882	Orthoreovirus	genus	Spinareoviridae	Orthoreovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2946187	Spinareoviridae	family	Spinareoviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1611837	Chinook salmon bafinivirus	no rank	Tobaniviridae	Oncotshavirus	Oncotshavirus oncorhynchi	0.05	excluded: score below threshold	0.03	other_vertebrate	7	7	0
+1986113	Chinook salmon nidovirus 1	no rank	Tobaniviridae	Oncotshavirus	Oncotshavirus oncorhynchi	0.04	excluded: score below threshold	0.03	other_vertebrate	7	7	0
+3433808	Oncotshavirus oncorhynchi	species	Tobaniviridae	Oncotshavirus	Oncotshavirus oncorhynchi	0.06	excluded: score below threshold	0.03	other_vertebrate	7	7	0
+2508211	Oncotshavirus	genus	Tobaniviridae	Oncotshavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2509510	Salnivirus	subgenus	Tobaniviridae	Oncotshavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1837217	Goat torovirus	species	Tobaniviridae	Torovirus	Goat torovirus	0.08	excluded: score below threshold	0.07	livestock	6	6	0
+74501	Bovine torovirus	no rank	Tobaniviridae	Torovirus	Torovirus bovis	0.15	excluded: score below threshold	0.32	livestock	286	211	0.9
+46473	Breda virus	no rank	Tobaniviridae	Torovirus	Torovirus bovis	0.36	excluded: score below threshold	0.43	livestock	5	1	0
+3433792	Torovirus bovis	species	Tobaniviridae	Torovirus	Torovirus bovis	0.13	excluded: score below threshold	0.24	livestock	287	212	0.9
+237020	Porcine torovirus	no rank	Tobaniviridae	Torovirus	Torovirus suis	0.07	excluded: score below threshold	0.07	livestock	353	309	0
+3433794	Torovirus suis	species	Tobaniviridae	Torovirus	Torovirus suis	0.09	excluded: score below threshold	0.09	livestock	354	310	0
+2509508	Renitovirus	subgenus	Tobaniviridae	Torovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11155	Torovirus	genus	Tobaniviridae	Torovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1837216	unclassified Torovirus	no rank	Tobaniviridae	Torovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2508210	Piscanivirinae	subfamily	Tobaniviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2508209	Tobaniviridae	family	Tobaniviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+694017	Torovirinae	subfamily	Tobaniviridae	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1884450	Husa-like virus KS-2016a	species	NA	Husavirus	Husa-like virus KS-2016a	0.16	excluded: score below threshold	0.07	livestock	7	7	0
+1813615	Picornavirales Bu-1	no rank	NA	Husavirus	Husa-like virus KS-2016a	0.17	excluded: score below threshold	0.1	livestock	4	4	0
+1930509	Husavirus sp.	species	NA	Husavirus	Husavirus sp.	0.8	excluded: sp. bin	0.6	human	16	14	92.9
+2219049	Husavirus	genus	NA	Husavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2628399	unclassified Husavirus	no rank	NA	Husavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3430604	Mahrahovirus faecivivens	species	NA	Mahrahovirus	Mahrahovirus faecivivens	0.25	excluded: score below threshold	0.13	bacteria_archaea	1	1	0
+2842845	Mahrahovirus	genus	NA	Mahrahovirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+1105380	Posavirus 1	species	NA	Posavirus	Posavirus 1	0.17	excluded: score below threshold	0.09	livestock	37	37	0
+1663127	Posavirus 3	species	NA	Posavirus	Posavirus 3	0.16	excluded: score below threshold	0.09	livestock	6	6	0
+2219055	Posavirus	genus	NA	Posavirus	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2184393	Apodemus agrarius picornavirus	species	NA	NA	Apodemus agrarius picornavirus	0.09	excluded: score below threshold	0.07	rodent	2	2	0
+2109373	Chicken stool associated circular virus 1	species	NA	NA	Chicken stool associated circular virus 1	0.09	excluded: score below threshold	0.05	poultry	1	1	0
+2109374	Chicken stool associated circular virus 2	species	NA	NA	Chicken stool associated circular virus 2	0.08	excluded: score below threshold	0.06	poultry	2	2	0
+1930302	Chicken stool-associated circular virus	species	NA	NA	Chicken stool-associated circular virus	0.07	excluded: score below threshold	0.06	poultry	2	2	0
+2805939	Circular ssDNA virus sp.	species	NA	NA	Circular ssDNA virus sp.	0.48	excluded: sp. bin	0.55	unknown	51	51	33.3
+2748378	Cressdnaviricota sp.	species	NA	NA	Cressdnaviricota sp.	0.28	excluded: sp. bin	0.39	unknown	1994	685	1.6
+1088890	Halastavi arva RNA virus	species	NA	NA	Halastavi arva RNA virus	0.22	excluded: score below threshold	0.13	unknown	2	0	NA
+1820160	Human feces pecovirus	species	NA	NA	Human feces pecovirus	0.65	retained	0.48	human	5	5	100
+1813613	Picornavirales Bu-3	species	NA	NA	Picornavirales Bu-3	0.19	excluded: score below threshold	0.16	unknown	2	2	0
+1795648	Picornavirales Tottori-HG1	species	NA	NA	Picornavirales Tottori-HG1	0.19	excluded: score below threshold	0.12	livestock	3	3	0
+1955153	Picornavirales sp.	species	NA	NA	Picornavirales sp.	0.44	excluded: sp. bin	0.74	unknown	1476	509	0
+1930510	Posavirus sp.	species	NA	NA	Posavirus sp.	0.2	excluded: sp. bin	0.15	livestock	70	70	0
+1930508	Rasavirus sp.	species	NA	NA	Rasavirus sp.	0.18	excluded: sp. bin	0.12	rodent	11	11	0
+1981916	Salmovirus WFRC1	species	NA	NA	Salmovirus WFRC1	0.16	excluded: score below threshold	0.04	other_vertebrate	2	0	NA
+2029771	Tioga picorna-like virus 1	species	NA	NA	Tioga picorna-like virus 1	0.1	excluded: score below threshold	0.04	other_vertebrate	2	2	0
+2732461	Alsuviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732545	Amarillovirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732423	Arfiviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2499398	Arnidovirineae	suborder	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2499411	Articulavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732409	Artverviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732526	Asfuvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732005	Bamfordvirae	kingdom	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3421323	Betatotivirineae	suborder	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732515	Blubervirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3412723	Cardeaviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732527	Chitovirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732458	Chrymotiviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732536	Cirlivirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3412625	Commensaviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2499399	Cornidovirineae	suborder	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732415	Cossaviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732416	Cressdnaviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2731341	Duplodnaviria	realm	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732405	Duplornaviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732462	Flasuviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2731342	Floreoviria	realm	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732539	Geplafuvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732540	Ghabrivirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2497570	Haploviricotina	subphylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732543	Hepelivirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+548681	Herpesvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2731363	Herviviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2731360	Heunggongvirae	kingdom	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2497577	Insthoviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732406	Kitrinoviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732407	Lenarviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2842243	Leviviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732464	Magsaviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2497574	Monjiviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+11157	Mononegavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2497569	Negarnaviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+76804	Nidovirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732546	Nodamuvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732007	Nucleocytoviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2169561	Ortervirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732396	Orthornavirae	kingdom	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732421	Papovaviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732397	Pararnavirae	kingdom	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2731361	Peploviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3412727	Pharingeaviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732534	Piccovirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+464095	Picornavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732506	Pisoniviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732408	Pisuviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732525	Pokkesviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3412694	Polisuviricotina	subphylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2497571	Polyploviricotina	subphylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732008	Preplasmiviricota	phylum	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732422	Quintoviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732547	Recrevirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732541	Reovirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732424	Repensiviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732459	Resentoviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732514	Revtraviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2559587	Riboviria	realm	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3151844	Ringavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2942679	Rohanvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732559	Rowavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+3420546	Sanitavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732532	Sepolyvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732092	Shotokuvirae	kingdom	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732553	Sobelivirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732551	Stellavirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732507	Stelpaviricetes	class	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2499403	Tornidovirineae	suborder	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732004	Varidnaviria	realm	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+10239	Viruses	acellular root	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2732533	Zurhausenvirales	order	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2748377	unclassified Cressdnaviricota	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2204151	unclassified DNA viruses	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+675074	unclassified Picornavirales	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+2585030	unclassified Riboviria	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+35342	unclassified ssDNA viruses	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+35278	unclassified ssRNA positive-strand viruses	clade	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+439490	unclassified ssRNA viruses	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA
+12429	unclassified viruses	no rank	NA	NA	NA	NA	not scored: above species	NA	NA	NA	NA	NA

@@ -41,6 +41,8 @@ qpcr_amp_col_types <- readr::cols(
   Omit = "l"
 )
 
+#' Tidy the column names and split the well position into row and column;
+#' shared by both QuantStudio readers.
 clean_qpcr_common <- function(x) {
   x |>
     janitor::clean_names() |>
@@ -104,11 +106,19 @@ read_kraken_reports <- function(files, minimizers, id = "file", num_threads = 1)
   if (is.null(names(files))) names(files) <- files
   if (is.null(id)) id <- rlang::zap()
   files |>
-    purrr::map(\(x) readr::read_tsv(x,
-      col_names = cns, col_types = cts,
-      comment = "#", trim_ws = FALSE,
-      progress = FALSE, num_threads = num_threads
-    )) |>
+    purrr::map(\(x) {
+      # Skip the leading "#" header lines by counting them, because
+      # `comment = "#"` would also cut taxon names that contain a "#", such as
+      # "Rickettsia rickettsii str. Hlp#2".
+      header <- readr::read_lines(x, n_max = 100)
+      d <- readr::read_tsv(x,
+        col_names = cns, col_types = cts,
+        skip = sum(dplyr::cumall(startsWith(header, "#"))), quote = "",
+        trim_ws = FALSE, progress = FALSE, num_threads = num_threads
+      )
+      stopifnot(nrow(readr::problems(d)) == 0)
+      d
+    }) |>
     purrr::list_rbind(names_to = id) |>
     dplyr::mutate(
       rank_level = scientific_name |>
@@ -120,26 +130,23 @@ read_kraken_reports <- function(files, minimizers, id = "file", num_threads = 1)
 }
 
 #' Add a `taxonomy` column to a Kraken report giving the full lineage
-#' path (e.g. "R__root;D__Bacteria;K__...;").
+#' path, such as
+#' `R__root;R1__cellular organisms;D__Bacteria;K__Pseudomonadati;P__Pseudomonadota;`
+#' for the phylum Pseudomonadota. The code before each name is Kraken2's code
+#' for the taxon's rank: a letter for a standard rank (`D` for domain, `P` for
+#' phylum), or a letter and a number for a rank between two standard ranks
+#' (`R1` for a taxon
+#' one step below the root).
 kraken_add_taxonomy <- function(x) {
   stopifnot(all(c("rank_code", "scientific_name", "rank_level") %in% names(x)))
-  lvls <- x$rank_level
-  get_clade_idx <- function(i) {
-    next_non_child <- match(TRUE,
-      seq_along(lvls) > i & lvls <= lvls[i],
-      nomatch = length(lvls) + 1
-    )
-    seq.int(i, next_non_child - 1)
-  }
-  x <- tibble::add_column(x, taxonomy = "")
-  for (i in seq.int(nrow(x))) {
-    node_string <- stringr::str_c(
-      x[[i, "rank_code"]], "__", x[[i, "scientific_name"]], ";"
-    )
-    clade_idx <- get_clade_idx(i)
-    x[clade_idx, "taxonomy"] <- stringr::str_c(
-      x[clade_idx, ][["taxonomy"]], node_string
-    )
-  }
-  x
+  node <- stringr::str_c(x$rank_code, "__", x$scientific_name, ";")
+  lvl <- x$rank_level
+  # In the report's depth-first order, a row's ancestor at depth d is the last
+  # row at depth d at or above it. For each depth, `idx` points to that row
+  # (0 before any row at that depth); rows shallower than d get "".
+  entries <- purrr::map(0:max(lvl), \(d) {
+    idx <- cummax(ifelse(lvl == d, seq_along(lvl), 0L))
+    ifelse(lvl >= d, node[dplyr::na_if(idx, 0L)], "")
+  })
+  tibble::add_column(x, taxonomy = purrr::exec(stringr::str_c, !!!entries))
 }

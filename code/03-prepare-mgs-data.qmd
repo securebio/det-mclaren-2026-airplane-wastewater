@@ -5,213 +5,445 @@ date: today
 format:
   html:
     toc: true
-    fig-format: svg
-    fig-dpi: 300
-    fig-width: 8
-    fig-asp: 0.618
 ---
 
-This script reads the raw outputs of the NAO Viral MGS Analysis Pipeline
-under `data-raw/mgs/` and builds two `phyloseq` objects in `data/`:
+For the revision, an updated version of the metagenomic sequencing (MGS) pipeline was rerun on two sequencing deliveries: NAO-240212Esv, which holds the 41 libraries of the original submission, and BCL-PR-2025-08-11-a, which was sequenced later and from which the revision uses 174 libraries, for 215 libraries in all. This script turns the pipeline's results for both deliveries into the tables that the revision's analyses read. It reads the results from `data-raw/mgs/mclaren2026.1/`, which holds either the unpacked Zenodo archive of the results (see the main `README.md`) or the files that `00-download-mgs.sh` downloads, and writes seven tables to `data/`.
 
-- `data/kraken-phyloseq.rds` — Kraken2 clade abundances. Each feature
-  is a `(taxid, ribosomal)` pair so ribosomal vs. non-ribosomal reads
-  are kept as separate features.
-- `data/hv-phyloseq.rds` — Human-virus clade counts from the
-  pipeline's HV workflow.
+Four tables hold counts for each library.
 
-Both objects carry sample metadata via the BMC library manifest
-(joined to the processed-sample log).
+- `data/library-stats.tsv`: the number of read pairs sequenced from each library, the number that the pipeline subsampled for Kraken2, and the number of the subsampled read pairs that passed quality control and so reached Kraken2.
+- `data/kraken.tsv.gz`: Kraken2 counts of read pairs per taxon, separately for ribosomal and non-ribosomal read pairs, which give each library's overall taxonomic composition.
+- `data/vv-clade-counts.tsv.gz`: the pipeline's counts of vertebrate-infecting virus (VV) reads per virus taxon, with and without duplicate reads.
+- `data/vv-cluster-sizes.tsv.gz`: the sizes of the clusters of duplicate VV reads, per virus taxon.
 
-The Kraken2 standard-DB inspect file is large (~3 GB) and is hosted
-publicly by the Kraken2 maintainers; this script downloads it on first
-run if `data-raw/public/kraken-standard_20240605-inspect.txt` is
-missing. See `data-raw/public/DOWNLOAD.md` for the source URL.
+The other three tables describe the taxa that appear in the count tables. The Kraken2 counts and the VV counts come from different reference databases, so each has its own taxonomy table.
+
+- `data/kraken-taxonomy.tsv.gz`: the name, rank and lineage of each taxon in `kraken.tsv.gz`.
+- `data/vv-taxonomy.tsv.gz`: the name, rank and lineage of each virus taxon in `vv-clade-counts.tsv.gz`.
+- `data/vv-infection-status.tsv.gz`: the host-infection annotations of each virus taxon in `vv-clade-counts.tsv.gz`.
+
+## Background on the pipeline's outputs
+
+The pipeline's unit of input is one pair of FASTQ files, which in these deliveries holds one library's reads from one lane. The pipeline calls this unit a "sample"; this script calls it a pipeline sample, to distinguish it from a wastewater sample. Each NAO-240212Esv library was sequenced on one lane and each BCL-PR-2025-08-11-a library on two, so each NAO-240212Esv library corresponds to one pipeline sample and each BCL-PR library corresponds to two. The pipeline's DOWNSTREAM stage gathers each library's pipeline samples into one "group", identified by a random hash uniquely associated with a set of pipeline samples. The deep VV profiling counts are reported per group. Other metrics, including total reads and shallow taxonomic taxonomic profiling (ribosomal and kraken2 classification) counts, are reported per pipeline sample, so we sum those to obtain library-level results.
 
 ```{r setup}
 #| output: false
 library(tidyverse)
 library(fs)
 library(here)
-library(speedyseq)
 options(warn = 1)  # print warnings as they occur
 
 source(here("code", "_helpers.R"))
+
+# The directory that the Zenodo archive unpacks into and that
+# `00-download-mgs.sh` downloads into; it holds one subdirectory per
+# delivery, plus `index/` for the virus database
+mgs_dir <- here("data-raw", "mgs", "mclaren2026.1")
+deliveries <- c("NAO-240212Esv", "BCL-PR-2025-08-11-a")
 ```
 
-## Sample metadata
+## Libraries and their output files
+
+Each delivery's `groups.tsv` has one row per pipeline sample, giving the pipeline sample's library (in the column `sample_library`) and group (in the column `group`). Library IDs and group hashes are each unique across deliveries. The next chunk reads these files to find each library's group ID and keeps the groups whose library is in the library table. The downloaded `groups.tsv` of the BCL-PR delivery also lists 18 libraries from samples outside the experiment window, which this step excludes; the archived `groups.tsv` already leaves them out.
 
 ```{r}
-meta_processed <- here("data", "processed-samples-metadata.rds") |>
-  read_rds()
-
-meta_libraries <- here("data", "libraries.tsv") |>
+libraries <- here("data", "libraries.tsv") |>
   read_tsv(show_col_types = FALSE)
+
+# From groups.tsv files, create a table with one row per group, mapping group
+# to delivery and library ID.
+# The `sample_library` column has the form "<lab>~<library ID>~<sequencing
+# platform>", which we parse the library ID from.
+groups_all <- deliveries |>
+  set_names() |>
+  map(\(d) read_tsv(path(mgs_dir, d, "groups.tsv"), show_col_types = FALSE)) |>
+  list_rbind(names_to = "delivery_id") |>
+  distinct(delivery_id, group, library_id = str_split_i(sample_library, "~", 2))
+
+# The subset of groups in the library table
+groups <- groups_all |>
+  semi_join(libraries, by = c("delivery_id", "library_id"))
 ```
 
-## Pipeline outputs
+DOWNSTREAM writes one file per group for each type of output, named `<group ID>_<output type>`, for example `<group ID>_read_counts.tsv.gz`. Each file also gives the group ID in a column named `group`. The next chunk defines two helpers that the later sections use to read one type of output for every kept group.
 
 ```{r}
-mgs_path <- here("data-raw", "mgs")
+# Paths of one output type's files, one per kept group, in the order of
+# `groups`. `suffix` is the output type, such as "read_counts.tsv.gz".
+group_files <- function(suffix) {
+  files <- path(
+    mgs_dir, groups$delivery_id, "results_downstream",
+    str_c(groups$group, "_", suffix)
+  )
+  stopifnot(all(file_exists(files)))
+  files
+}
 
-stats <- path(mgs_path, "results", "qc", "qc_basic_stats.tsv.gz") |>
-  read_tsv(show_col_types = FALSE) |>
-  mutate(stage = str_replace(stage, "raw_concat", "raw")) |>
-  arrange(sample)
+# Read one output type for every kept group into one table, identifying each
+# row's library by `library_id` in place of its `group` hash.
+read_outputs <- function(suffix) {
+  group_files(suffix) |>
+    map(\(f) read_tsv(f, show_col_types = FALSE)) |>
+    list_rbind() |>
+    inner_join(groups, by = "group", relationship = "many-to-one") |>
+    select(-group, -delivery_id) |>
+    relocate(library_id)
+}
+```
 
-stats_wide <- stats |>
-  select(sample, stage, n_read_pairs) |>
-  pivot_wider(
-    names_from = stage, values_from = n_read_pairs,
-    names_prefix = "n_read_pairs_"
+## Read counts and Kraken2 counts
+
+The read-count files and the Kraken2 files have rows per pipeline sample, so the next chunk sums them over each library's pipeline samples. The read-count files give the number of read pairs sequenced. The Kraken2 files give, for each taxon and separately for ribosomal and non-ribosomal read pairs, the taxon's clade count: the number of profiled read pairs that Kraken2 assigned to the taxon or to any taxon below it.
+
+```{r}
+# Read pairs sequenced per library
+read_counts <- read_outputs("read_counts.tsv.gz") |>
+  summarize(.by = library_id, total_reads = sum(n_read_pairs))
+
+# Kraken2 clade counts per library, taxon and ribosomal status
+kraken <- read_outputs("kraken.tsv.gz") |>
+  summarize(
+    .by = c(library_id, ribosomal, taxid),
+    reads_clade = sum(n_reads_clade)
   )
 ```
 
-## Build per-(submission-sample) metadata
+## VV clade counts
 
-The pipeline combines libraries with the same submission_sample_id, so
-metadata at the analysis level is keyed by `submission_sample_id` (here
-renamed to `sample`).
+The pipeline finds VV reads by aligning reads against VV genomes only, so its VV count files, which it names `clade_counts`, count only VV reads; reads from other viruses, such as phages, appear only in the Kraken2 counts. For each virus taxon, the VV count files give the number of the library's VV reads assigned to that taxon. The files have a row only for the taxa whose clade has at least one read in the library.
+
+Note: The clade counts a row for the root of the taxonomy (taxid 1), which sits above viruses (taxid 10239). The root's direct counts are zero and its clade counts are the same as that of viruses.
+
+Each file counts reads in six ways, in six columns named `reads_<scope>_<kind>`. The scope is either `direct`, for the reads assigned to the taxon itself, or `clade`, for the reads assigned to the taxon or to any taxon below it. There are three kinds:
+
+- `total` counts every read, duplicates included.
+- `dedup` counts one read per duplicate cluster, the exemplar, under the exemplar's taxon.
+- `total_by_exemplar` counts every read, but under the taxon of the exemplar of the read's cluster rather than under the read's own taxon. The two taxa can differ because the pipeline clusters reads by sequence, and the reads of one cluster can be assigned to different taxa. Dividing `dedup` by `total_by_exemplar` gives the fraction of a taxon's reads that remain after deduplication, with both counts covering the same clusters.
+
+These files are already per library (don't need to be summed across pipeline samples); the chunk below just remaps them to use library ID in place of group hash.
 
 ```{r}
-meta <- meta_libraries |>
-  select(-library_id, -index_sequences, -provider_prep_batch) |>
-  distinct() |>
-  mutate(.after = library_preparation_method,
-    ribo_depleted = str_detect(library_preparation_method, "rRNA Depletion")
-  ) |>
+clade_counts <- read_outputs("clade_counts.tsv.gz")
+write_tsv(clade_counts, here("data", "vv-clade-counts.tsv.gz"))
+```
+
+## Duplicate cluster sizes
+
+The VV count table gives the number of duplicate clusters assigned directly to each taxon (the `reads_direct_dedup` count); however, to estimate what a library's deduplicated counts would be at a lower sequencing depth, we also need to know the size (number of reads) of each cluster. Here we produce a table which has, for each library and virus taxon, the number of clusters of each size, where a cluster's size is its number of reads and a cluster's taxon is the taxon of its exemplar.
+
+The sizes come from the pipeline's duplicate-marked hits files, which have one row per VV read. The column `sim_dup_exemplar` gives the ID of the exemplar of the read's cluster, so a read is an exemplar if this column equals the read's own ID, `seq_id`. The column `sim_dup_group_size` gives, on an exemplar's row, the number of reads in the exemplar's cluster. The column `aligner_taxid_lca` gives the taxon that the read was assigned to. The pipeline's files are large, because they also hold each read's sequence and alignments; the archived files keep only the four columns named above. For both, the next chunk filters each file with awk and reads into R only the exemplars' rows and only the taxon and cluster size.
+
+Reading the hits files takes most of this script's running time, so knitr caches the next chunk's results in `03-prepare-mgs-data_cache/` and reuses them on later renders. knitr reruns the chunk when the chunk's code or the hits files change. Delete the cache directory to force a rerun.
+
+```{r cluster-sizes}
+#| cache: true
+#| cache.extra: !expr fs::file_info(group_files("duplicate_marked_hits.tsv.gz"))[c("path", "size", "modification_time")]
+# Count the duplicate clusters of each size, by taxon, in one library's
+# duplicate-marked hits file.
+read_clusters <- function(file) {
+  # The awk program: on the header line, record each column's position by
+  # name; on every other line, if the read is its own exemplar, print the
+  # read's taxon and the size of its cluster.
+  awk <- str_c(
+    "'NR == 1 { for (i = 1; i <= NF; i++) c[$i] = i; next } ",
+    "$c[\"seq_id\"] == $c[\"sim_dup_exemplar\"] ",
+    "{ print $c[\"aligner_taxid_lca\"] \"\\t\" $c[\"sim_dup_group_size\"] }'"
+  )
+  # Decompress the file and filter it with awk, so that R reads only awk's
+  # output: one row per cluster
+  pipe(str_glue("gzip -dc '{file}' | awk -F'\\t' {awk}")) |>
+    read_tsv(col_names = c("taxid", "cluster_size"), col_types = "ii") |>
+    count(taxid, cluster_size, name = "n_clusters")
+}
+
+# `group_files()` returns the files in the order of `groups`, so each file's
+# clusters land on the row of the file's own library.
+cluster_sizes <- groups |>
   mutate(
-    sample_type = fct_relevel(sample_type, "sludge", "influent", "airplane")
+    clusters = map(
+      group_files("duplicate_marked_hits.tsv.gz"), read_clusters,
+      .progress = TRUE
+    )
   ) |>
-  rename(sample = submission_sample_id) |>
-  left_join(stats_wide, by = "sample")
+  unnest(clusters) |>
+  select(-group, -delivery_id)
 ```
 
-## Taxonomy workflow
+The cluster sizes should reproduce two of the pipeline's own counts, for every library and taxon. The number of a taxon's clusters should equal the taxon's `reads_direct_dedup` count, and the total number of reads in those clusters should equal the taxon's `reads_direct_total_by_exemplar` count. The next chunk checks both and then writes the table.
 
 ```{r}
-kraken <- path(mgs_path, "results", "taxonomy", "kraken_reports_merged.tsv.gz") |>
-  read_tsv(col_types = "nnnnnciccl")
+# The two counts as computed from the cluster sizes
+from_clusters <- cluster_sizes |>
+  summarize(
+    .by = c(library_id, taxid),
+    reads_direct_dedup = sum(n_clusters),
+    reads_direct_total_by_exemplar = sum(cluster_size * n_clusters)
+  ) |>
+  arrange(library_id, taxid)
+# The same two counts as the pipeline reports them, for the taxa that have at
+# least one cluster
+from_pipeline <- clade_counts |>
+  filter(reads_direct_dedup > 0) |>
+  select(
+    library_id, taxid, reads_direct_dedup,
+    reads_direct_total_by_exemplar
+  ) |>
+  arrange(library_id, taxid)
+stopifnot(isTRUE(
+  all.equal(from_clusters, from_pipeline, check.attributes = FALSE)
+))
+
+write_tsv(cluster_sizes, here("data", "vv-cluster-sizes.tsv.gz"))
 ```
 
-Get the Kraken2 standard-DB taxonomy via `kraken2-inspect` output. Cache
-the subset to `_output/` so this slow step runs once per repo clone.
+## Library statistics
+
+This section writes three counts of read pairs for each library. The column names say "reads", but every count is of read pairs.
+
+- `total_reads`: the read pairs sequenced.
+- `subsample_reads`: the read pairs that the pipeline subsampled for shallow taxonomic profiling.
+- `subsample_reads_cleaned`: the subsampled read pairs that passed fastp, which are passed as input to ribosomal and Kraken2 profiling.
+
+The two subsample counts come from the pipeline's quality-control summaries of the subsample, which the pipeline computes before fastp (the `qc_basic_stats_raw` files) and after it (the `qc_basic_stats_cleaned` files).
+
+The pipeline draws one subsample of about 1 million read pairs per pipeline sample (unless the pipeline sample has fewer than 1 million read pairs), so `subsample_reads` is about 1 million for an NAO-240212Esv library (one lane) and about 2 million for a BCL-PR library (two lanes).
+
+After computing the counts, the next chunk checks that `subsample_reads_cleaned` equals the number of read pairs in the library's Kraken2 counts: the clade count of the root (taxid 1) plus the count of "unclassified" (taxid 0).
 
 ```{r}
-inspect_path <- here("data-raw", "public", "kraken-standard_20240605-inspect.txt")
-if (!file.exists(inspect_path)) {
-  message("Downloading kraken2-inspect output (~3 GB)...")
+# Read pairs in each library's subsample, from one of the pipeline's two QC
+# summary files. `stage` is "raw" for the counts before fastp and "cleaned"
+# for the counts after it, and `name` names the column of counts.
+read_subsample_counts <- function(stage, name) {
+  read_outputs(str_c("qc_basic_stats_", stage, ".tsv.gz")) |>
+    summarize(.by = library_id, "{name}" := sum(n_read_pairs))
+}
+
+# Read pairs that Kraken2 received per library, from the Kraken2 counts
+kraken_totals <- kraken |>
+  filter(taxid %in% c(0, 1)) |>
+  summarize(.by = c(library_id), reads_kraken = sum(reads_clade))
+
+# One row per library in the library table
+library_stats <- libraries |>
+  select(library_id) |>
+  left_join(read_counts, by = "library_id") |>
+  left_join(
+    read_subsample_counts("raw", "subsample_reads"),
+    by = "library_id"
+  ) |>
+  left_join(
+    read_subsample_counts("cleaned", "subsample_reads_cleaned"),
+    by = "library_id"
+  )
+stopifnot(
+  nrow(library_stats) == nrow(libraries),
+  # Every library has all three counts
+  !anyNA(library_stats),
+  all(library_stats$total_reads >= library_stats$subsample_reads),
+  all(library_stats$subsample_reads >= library_stats$subsample_reads_cleaned),
+  # Kraken2 received exactly the read pairs that passed fastp
+  identical(
+    library_stats |>
+      left_join(kraken_totals, by = "library_id") |>
+      pull(reads_kraken),
+    library_stats$subsample_reads_cleaned
+  )
+)
+
+write_tsv(library_stats, here("data", "library-stats.tsv"))
+```
+
+The table below summarizes the three counts per library in each delivery.
+
+```{r}
+libraries |>
+  left_join(library_stats, by = "library_id") |>
+  pivot_longer(
+    c(total_reads, subsample_reads, subsample_reads_cleaned),
+    names_to = "count", values_to = "reads"
+  ) |>
+  summarize(
+    .by = c(delivery_id, count),
+    libraries = n(), min = min(reads), median = median(reads)
+  )
+```
+
+## Kraken2 taxonomy
+
+This section builds the taxonomy table for the Kraken2 counts and then writes both the taxonomy table and the Kraken2 count table.
+
+The Kraken2 files identify taxa only by taxid. The taxa's names, ranks and lineages come from the inspect file of the Kraken2 database that the pipeline used, the PlusPF database built on 2026-06-26. The inspect file lists the database's taxa, each after its parent, and indents each taxon's name by its depth in the taxonomy. The next chunk downloads the inspect file if `data-raw/public/kraken-pluspf_20260626-inspect.txt` is missing (see `data-raw/public/DOWNLOAD.md`), then parses it to obtain full taxonomy paths as strings for each taxid (such as `R__root;R1__cellular organisms;D__Bacteria;K__Pseudomonadati;P__Pseudomonadota;` for the phylum Pseudomonadota. Before building the lineages, the rank of Viruses is changed to domain (`D`). The PlusPF database follows NCBI's current taxonomy, in which Viruses is no longer a domain (superkingdom) but an "acellular root", which Kraken2 codes as `R1`. The database of the original submission, the Kraken2 Standard database built on 2024-06-05, still ranked Viruses as a domain. The chunk recodes Viruses as a domain, so that the revision's tables, like the submission's, have four domains: Bacteria, Archaea, Eukaryota and Viruses.
+
+```{r}
+inspect_path <- here("data-raw", "public", "kraken-pluspf_20260626-inspect.txt")
+if (!file_exists(inspect_path)) {
   download.file(
-    "https://genome-idx.s3.amazonaws.com/kraken/standard_20240605/inspect.txt",
+    "https://genome-idx.s3.amazonaws.com/kraken/pluspf_20260626/inspect.txt",
     inspect_path
   )
 }
-
-cache_path <- here("_output", "kraken_inspect_subset.rds")
-if (!file.exists(cache_path)) {
-  message("Parsing inspect.txt (slow; cached after first run)...")
-  kraken_inspect <- inspect_path |>
-    read_kraken_reports(minimizers = FALSE) |>
-    select(-file) |>
-    kraken_add_taxonomy()
-  kraken_inspect_subset <- kraken_inspect |>
-    filter(taxid %in% kraken$taxid)
-  rm(kraken_inspect)
-  dir_create(path_dir(cache_path))
-  write_rds(kraken_inspect_subset, cache_path)
-} else {
-  kraken_inspect_subset <- read_rds(cache_path)
-}
-```
-
-Build a wide taxonomy table restricted to the standard Linnaean ranks.
-
-```{r}
-rns <- c("root", "domain", "kingdom", "phylum", "class",
-         "order", "family", "genus", "species")
-names(rns) <- rns |> map_chr(\(x) str_sub(x, 1, 1) |> str_to_upper())
-rns_map <- set_names(names(rns), rns)
-
-tax <- kraken_inspect_subset |>
-  filter(str_detect(rank_code, "[0-9]", negate = TRUE)) |>
-  select(taxid, rank_code, taxonomy) |>
+# One row per database taxon that has reads in either delivery, with its
+# lineage string in `taxonomy`. `minimizers = FALSE` tells
+# `read_kraken_reports()` that the file is an inspect file, which lacks a
+# Kraken2 report's two minimizer columns, and `id = NULL` omits the column
+# that would give the file's name.
+inspect <- inspect_path |>
+  read_kraken_reports(minimizers = FALSE, id = NULL) |>
   mutate(
-    taxonomy = taxonomy |>
-      str_remove(";$") |>
-      str_split(";") |>
-      map(\(x) str_split_fixed(x, "__", 2) |>
-        as_tibble(.name_repair = \(x) c("path_rank", "path_name"))
-      )
+    rank_code = if_else(
+      scientific_name == "Viruses" & rank_code == "R1", "D", rank_code
+    )
   ) |>
+  kraken_add_taxonomy() |>
+  filter(taxid %in% kraken$taxid)
+# Viruses (taxid 10239) has the domain's rank code
+stopifnot(inspect$rank_code[inspect$taxid == 10239] == "D")
+```
+
+As in the submission, the taxonomy table and the Kraken2 count table keep only the taxa at the eight standard ranks (domain, kingdom, phylum, class, order, family, genus and species), plus the root and "unclassified". The counts are clade counts, so leaving out the taxa at other ranks, such as subfamilies and strains, removes no read pairs.
+
+The taxonomy table has one row per taxon, with the taxon's name and rank and eight lineage columns, one per standard rank. Each lineage column gives the name of the taxon's ancestor at that rank, or the taxon's own name at the taxon's own rank, and is missing if the lineage has no taxon at that rank.
+
+```{r}
+# Kraken2's one-letter rank codes for the ranks that the tables keep
+kraken_ranks <- c(
+  R = "root", D = "domain", K = "kingdom", P = "phylum", C = "class",
+  O = "order", F = "family", G = "genus", S = "species", U = "unclassified"
+)
+# The eight standard ranks, which become the lineage columns
+lineage_ranks <- kraken_ranks[c("D", "K", "P", "C", "O", "F", "G", "S")]
+
+# One row per taxon and one column per standard rank, made by splitting each
+# lineage string into its "<rank code>__<name>" entries and keeping the
+# entries at the standard ranks
+kraken_lineage <- inspect |>
+  select(taxid, taxonomy) |>
+  mutate(taxonomy = str_split(str_remove(taxonomy, ";$"), ";")) |>
   unnest(taxonomy) |>
-  filter(str_detect(path_rank, "[0-9]", negate = TRUE)) |>
-  pivot_wider(names_from = path_rank, values_from = path_name) |>
-  # Change rank names from single-letter abbreviation to full name; and ensure
-  # ranks are in the correct order; needed because Kingdom only appears for
-  # eukaryotes and so can end up last
-  select(rank = rank_code, any_of(rns_map), taxid) |>
-  mutate(rank = fct_recode(rank, !!!rns_map)) |>
-  # Add row for unclassified
-  add_row(.before = 1, taxid = 0L, rank = "unclassified")
-```
-
-### Assemble phyloseq object
-
-```{r}
-otu_split <- kraken |>
-  arrange(taxid, ribosomal) |>
-  transmute(
-    .feature = str_glue("{taxid}_{ribosomal}"),
-    sample,
-    .abundance = n_reads_clade
+  separate_wider_delim(
+    taxonomy, "__",
+    names = c("lineage_rank", "lineage_name"), too_many = "merge"
   ) |>
-  pivot_wider(names_from = sample, values_from = .abundance, values_fill = 0) |>
-  speedyseq::otu_table(taxa_are_rows = TRUE)
+  filter(lineage_rank %in% names(lineage_ranks)) |>
+  mutate(lineage_rank = lineage_ranks[lineage_rank]) |>
+  pivot_wider(names_from = lineage_rank, values_from = lineage_name)
 
-tax_split <- tax |>
-  crossing(ribosomal = c(FALSE, TRUE)) |>
-  unnest(ribosomal) |>
-  mutate(.before = 1, feature = str_glue("{taxid}_{ribosomal}")) |>
-  relocate(rank, .after = last_col()) |>
-  # We convert taxid to string before passing to tax_table, otherwise tax_table
-  # will add whitespace padding to small numbers during its own conversion
-  mutate(across(taxid, as.character)) |>
-  tax_table()
+# The taxonomy table. "unclassified" (taxid 0) is not a database taxon, so it
+# is not in the inspect file and is added here.
+kraken_taxonomy <- inspect |>
+  select(taxid, name = scientific_name, rank = rank_code) |>
+  add_row(taxid = 0L, name = "unclassified", rank = "U") |>
+  filter(rank %in% names(kraken_ranks)) |>
+  mutate(rank = unname(kraken_ranks[rank])) |>
+  left_join(kraken_lineage, by = "taxid") |>
+  select(taxid, name, rank, any_of(unname(lineage_ranks)))
+stopifnot(
+  !anyDuplicated(kraken_taxonomy$taxid),
+  # The lineage columns identify ancestors by name, so names must be unique
+  !anyDuplicated(kraken_taxonomy$name)
+)
 
-ps <- phyloseq(meta |> sample_data(), otu_split, tax_split)
-rm(otu_split)
-
-# Per-sample total reads = sum of reads at the unclassified + root nodes
-# (taxids 0 and 1), summed across ribosomal and non-ribosomal features.
-ss <- ps |>
-  filter_tax_table(taxid %in% c("0", "1")) |>
-  sample_sums()
-
-ps <- ps |>
-  mutate_sample_data(
-    sample_sum = unname(ss)
-  )
-
-write_rds(ps, here("data", "kraken-phyloseq.rds"))
+write_tsv(kraken_taxonomy, here("data", "kraken-taxonomy.tsv.gz"))
+# The count table, restricted to the taxa in the taxonomy table
+kraken |>
+  semi_join(kraken_taxonomy, by = "taxid") |>
+  write_tsv(here("data", "kraken.tsv.gz"))
 ```
 
-## HV workflow
+## VV taxonomy
+
+The mgs-workflow index's virus taxonomy database is in `data-raw/mgs/mclaren2026.1/index/`. The database covers every virus taxon in the NCBI Taxonomy, not only VV taxa, but this section keeps only the taxa in the VV count table. This database is a table with one row per taxon, with columns for its taxid, name, rank, and the taxids of its immediate parent node and the nodes for it's standard ranks from species through phylum, as well as columns with infection-status codes for various host groups. The pipeline's documentation (`docs/annotation.md` in the pipeline's repository) gives the exact rules.
+
+This section writes two tables, `data/vv-taxonomy.tsv.gz` and `data/vv-infection-status.tsv.gz`. Both have one row for each taxon in the VV count table except the root (taxid 1), which the database lacks. These are the taxa whose clade has at least one VV read (a `reads_clade_total` above zero) in at least one library. So they include each taxon that reads were assigned to and also all of that taxon's ancestors, because an ancestor's clade count includes the reads of the taxa below it. `vv-taxonomy.tsv.gz` gives each taxon's name and rank from the database, then the name of the taxon's ancestor at each of eight ranks, from realm to species (the taxon's own name at its own rank). These eight columns replace the database's lineage columns, which give taxids, and only for phylum to species. `vv-infection-status.tsv.gz` gives the database's infection-status codes for the same taxa, keyed by taxid.
+
+The database's lineage columns cannot fill the realm and kingdom columns, because they stop at phylum. So the next chunk instead finds all of each taxon's ancestors by following parent links (`parent_taxid`) upward until it reaches Viruses (taxid 10239), the top of the virus taxonomy, and keeps the ancestors at the eight ranks. The chunk first checks that the parent links are complete. The database's lineage columns are still used, in this section's last chunk, to check the lineages found for phylum to species.
 
 ```{r}
-hv_clade_counts <- path(mgs_path, "results", "hv", "hv_clade_counts.tsv.gz") |>
+virus_db <- path(mgs_dir, "index", "total-virus-db-annotated.tsv.gz") |>
   read_tsv(show_col_types = FALSE)
 
-hv_tax <- hv_clade_counts |>
-  select(taxid, rank, name) |>
-  distinct() |>
-  tax_table()
+# The taxa with reads. The VV count table includes a row for the root
+# (taxid 1), which the database lacks, so the root is left out.
+seen <- clade_counts |>
+  filter(reads_clade_total > 0, taxid != 1) |>
+  distinct(taxid)
+stopifnot(
+  # Every taxon with reads is in the database
+  all(seen$taxid %in% virus_db$taxid),
+  # Every parent is in the database, except the root
+  all(virus_db$parent_taxid %in% c(1, virus_db$taxid)),
+  # Viruses is the only taxon whose parent is the root
+  identical(virus_db$taxid[virus_db$parent_taxid == 1], 10239)
+)
 
-hv_otu <- hv_clade_counts |>
-  select(taxid, sample, n_reads_clade) |>
-  pivot_wider(names_from = sample, values_from = n_reads_clade, values_fill = 0) |>
-  speedyseq::otu_table(taxa_are_rows = TRUE)
+# Build `virus_lineage`: one row for each pairing of a taxon with reads
+# (`taxid`) and either itself or one of its ancestors (`ancestor`). Start by
+# pairing each taxon with itself. On each pass, `frontier` holds the pairs
+# added on the previous pass, and the pass replaces each pair's ancestor with
+# that ancestor's parent. The loop ends when every lineage has reached
+# Viruses, whose parent, the root, is not added.
+parents <- select(virus_db, ancestor = taxid, parent_taxid)
+virus_lineage <- tibble(taxid = seen$taxid, ancestor = seen$taxid)
+frontier <- virus_lineage
+repeat {
+  frontier <- frontier |>
+    inner_join(parents, by = "ancestor") |>
+    filter(parent_taxid != 1) |>
+    transmute(taxid, ancestor = parent_taxid)
+  if (nrow(frontier) == 0) break
+  virus_lineage <- bind_rows(virus_lineage, frontier)
+}
 
-hv_ps <- phyloseq(meta |> sample_data(), hv_otu, hv_tax)
+# The ranks that become lineage columns
+virus_ranks <- c(
+  "realm", "kingdom", "phylum", "class", "order", "family", "genus",
+  "species"
+)
+# One row per taxon, with two columns for each of these ranks: the ancestor's
+# taxid in `<rank>_taxid` and the ancestor's name in `<rank>`
+lineage_wide <- virus_lineage |>
+  inner_join(
+    select(virus_db, ancestor = taxid, ancestor_name = name, rank),
+    by = "ancestor"
+  ) |>
+  filter(rank %in% virus_ranks) |>
+  pivot_wider(
+    names_from = rank, values_from = c(ancestor, ancestor_name),
+    names_glue = "{rank}_{.value}"
+  ) |>
+  rename_with(\(x) str_replace(x, "_ancestor$", "_taxid")) |>
+  rename_with(\(x) str_remove(x, "_ancestor_name$"))
 
-write_rds(hv_ps, here("data", "hv-phyloseq.rds"))
+# The taxonomy table for the taxa with reads: the database's name and rank,
+# then the name of the taxon's ancestor at each rank in place of the
+# database's lineage columns
+virus_taxonomy <- virus_db |>
+  semi_join(seen, by = "taxid") |>
+  select(taxid, name, rank) |>
+  left_join(select(lineage_wide, taxid, all_of(virus_ranks)), by = "taxid")
+
+# The database's infection-status codes for the taxa with reads
+virus_infection_status <- virus_db |>
+  semi_join(seen, by = "taxid") |>
+  select(taxid, starts_with("infection_status_"))
+```
+
+The database has lineage columns of its own, named `taxid_<rank>`, for six of the eight ranks (phylum to species). The next chunk checks that these columns agree with the lineages found above and then writes the taxonomy table and the infection-status table.
+
+```{r}
+# Each taxon's lineage taxids from the database (`taxid_<rank>`) beside
+# those found above (`<rank>_taxid`)
+check <- virus_db |>
+  semi_join(seen, by = "taxid") |>
+  select(taxid, starts_with("taxid_")) |>
+  left_join(select(lineage_wide, taxid, ends_with("_taxid")), by = "taxid")
+for (r in c("phylum", "class", "order", "family", "genus", "species")) {
+  stopifnot(identical(
+    check[[str_c("taxid_", r)]], as.numeric(check[[str_c(r, "_taxid")]])
+  ))
+}
+
+write_tsv(virus_taxonomy, here("data", "vv-taxonomy.tsv.gz"))
+write_tsv(virus_infection_status, here("data", "vv-infection-status.tsv.gz"))
 ```

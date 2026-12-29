@@ -1,0 +1,289 @@
+taxid	tax_name	rank	reason
+10239	Viruses	acellular root	above species
+10240	Poxviridae	family	above species
+10241	Chordopoxvirinae	subfamily	above species
+10242	Orthopoxvirus	genus	above species
+10260	Avipoxvirus	genus	above species
+10293	Alphaherpesvirinae	subfamily	above species
+10294	Simplexvirus	genus	above species
+10319	Varicellovirus	genus	above species
+10357	Betaherpesvirinae	subfamily	above species
+10358	Cytomegalovirus	genus	above species
+10374	Gammaherpesvirinae	subfamily	above species
+10375	Lymphocryptovirus	genus	above species
+10404	Hepadnaviridae	family	above species
+10405	Orthohepadnavirus	genus	above species
+10437	Avihepadnavirus	genus	above species
+10508	Adenoviridae	family	above species
+10509	Mastadenovirus	genus	above species
+10780	Parvoviridae	family	above species
+10803	Dependoparvovirus	genus	above species
+10882	Orthoreovirus	genus	above species
+10912	Rotavirus	genus	above species
+10979	Aquareovirus	genus	above species
+10993	Birnaviridae	family	above species
+11050	Flaviviridae	family	above species
+11118	Coronaviridae	family	above species
+11155	Torovirus	genus	above species
+11157	Mononegavirales	order	above species
+11158	Paramyxoviridae	family	above species
+11244	Pneumoviridae	family	above species
+11270	Rhabdoviridae	family	above species
+11308	Orthomyxoviridae	family	above species
+11632	Retroviridae	family	above species
+11646	Lentivirus	genus	above species
+11974	Caliciviridae	family	above species
+12058	Picornaviridae	family	above species
+12059	Enterovirus	genus	above species
+12091	Hepatovirus	genus	above species
+12103	Cardiovirus	genus	above species
+12137	Sobemovirus	genus	above species
+12283	Nodaviridae	family	above species
+12429	unclassified viruses	no rank	above species
+35276	unclassified Retroviridae	no rank	above species
+35278	unclassified ssRNA positive-strand viruses	clade	above species
+35342	unclassified ssDNA viruses	no rank	above species
+39724	Circoviridae	family	above species
+39733	Astroviridae	family	above species
+39743	Asfivirus	genus	above species
+39750	Aquabirnavirus	genus	above species
+39751	Avibirnavirus	genus	above species
+40119	Parvovirinae	subfamily	above species
+40120	Densovirinae	subfamily	above species
+40272	Roseolovirus	genus	above species
+76803	Arteriviridae	family	above species
+76804	Nidovirales	order	above species
+95337	Vesivirus	genus	above species
+95341	Sapovirus	genus	above species
+118139	Teschovirus	genus	above species
+137992	Asfarviridae	family	above species
+138954	Parechovirus	genus	above species
+140052	Betaretrovirus	genus	above species
+142786	Norovirus	genus	above species
+143919	Betanodavirus	genus	above species
+143920	Alphanodavirus	genus	above species
+144051	Cripavirus	genus	above species
+151340	Papillomaviridae	family	above species
+151341	Polyomaviridae	family	above species
+153057	Alpharetrovirus	genus	above species
+153135	Gammaretrovirus	genus	above species
+162387	Metapneumovirus	genus	above species
+182093	unclassified Vesivirus	no rank	above species
+186778	Novirhabdovirus	genus	above species
+186938	Respirovirus	genus	above species
+194960	Kobuvirus	genus	above species
+197911	Alphainfluenzavirus	genus	above species
+197912	Betainfluenzavirus	genus	above species
+197913	Gammainfluenzavirus	genus	above species
+206036	Avian retroviruses	clade	above species
+232795	Dicistroviridae	family	above species
+249588	Mamastrovirus	genus	above species
+249589	Avastrovirus	genus	above species
+325455	Gammapapillomavirus	genus	above species
+327045	Orthoretrovirinae	subfamily	above species
+333750	Alphapapillomavirus	genus	above species
+333921	Xipapillomavirus	genus	above species
+333922	Betapapillomavirus	genus	above species
+336633	unclassified Cripavirus	no rank	above species
+336635	unclassified Dicistroviridae	no rank	above species
+336962	unclassified Avastrovirus	no rank	above species
+344417	unclassified Aquabirnavirus	no rank	above species
+352926	unclassified Astroviridae	no rank	above species
+353769	unclassified Gammaretrovirus	no rank	above species
+439490	unclassified ssRNA viruses	no rank	above species
+464095	Picornavirales	order	above species
+475861	Nupapillomavirus	genus	above species
+478825	unclassified Picornaviridae	no rank	above species
+526119	unclassified Mamastrovirus	no rank	above species
+548681	Herpesvirales	order	above species
+548688	Percavirus	genus	above species
+564643	Blosnavirus	genus	above species
+586418	Cosavirus	genus	above species
+586424	unclassified Cosavirus	no rank	above species
+586425	Senecavirus	genus	above species
+642248	unclassified Circoviridae	no rank	above species
+655314	unclassified Kobuvirus	no rank	above species
+675074	unclassified Picornavirales	no rank	above species
+686982	Sapelovirus	genus	above species
+687329	Anelloviridae	family	above species
+687331	Alphatorquevirus	genus	above species
+688449	Salivirus	genus	above species
+689759	Tremovirus	genus	above species
+693996	Alphacoronavirus	genus	above species
+694002	Betacoronavirus	genus	above species
+694013	Gammacoronavirus	genus	above species
+694017	Torovirinae	subfamily	above species
+699189	Iflaviridae	family	above species
+735504	unclassified Gammapapillomavirus	no rank	above species
+742914	Cyclovirus	genus	above species
+934800	Chipapillomavirus	genus	above species
+1009842	unclassified Hepeviridae	no rank	above species
+1111709	unclassified Iflaviridae	no rank	above species
+1159901	Deltacoronavirus	genus	above species
+1307799	Pegivirus	genus	above species
+1330067	Dicipivirus	genus	above species
+1330069	Megrivirus	genus	above species
+1330992	unclassified Salivirus	no rank	above species
+1431456	Hunnivirus	genus	above species
+1433214	unclassified Gammacoronavirus	no rank	above species
+1481451	Mosavirus	genus	above species
+1511771	Avisivirus	genus	above species
+1511775	Gallivirus	genus	above species
+1511778	Mischivirus	genus	above species
+1511782	Pasivirus	genus	above species
+1511802	Passerivirus	genus	above species
+1511804	Rosavirus	genus	above species
+1534549	unclassified Gallivirus	no rank	above species
+1542744	Gemycircularvirus	genus	above species
+1755587	Sicinivirus	genus	above species
+1837216	unclassified Torovirus	no rank	above species
+1868215	Orthopneumovirus	genus	above species
+1891713	Alphapolyomavirus	genus	above species
+1891714	Betapolyomavirus	genus	above species
+1891715	Deltapolyomavirus	genus	above species
+1910928	Genomoviridae	family	above species
+1910929	unclassified Gemycircularvirus	no rank	above species
+1941235	unclassified Genomoviridae	no rank	above species
+1941236	Gemykibivirus	genus	above species
+1985366	Gemygorvirus	genus	above species
+1985367	Gemykrogvirus	genus	above species
+1986961	Ampivirus	genus	above species
+2025077	Rabovirus	genus	above species
+2080833	unclassified Avisivirus	no rank	above species
+2169561	Ortervirales	order	above species
+2169577	Solemoviridae	family	above species
+2169595	Firstpapillomavirinae	subfamily	above species
+2169640	Shanbavirus	genus	above species
+2204151	unclassified DNA viruses	no rank	above species
+2219049	Husavirus	genus	above species
+2219055	Posavirus	genus	above species
+2497569	Negarnaviricota	phylum	above species
+2497570	Haploviricotina	subphylum	above species
+2497571	Polyploviricotina	subphylum	above species
+2497574	Monjiviricetes	class	above species
+2497577	Insthoviricetes	class	above species
+2499398	Arnidovirineae	suborder	above species
+2499399	Cornidovirineae	suborder	above species
+2499403	Tornidovirineae	suborder	above species
+2499411	Articulavirales	order	above species
+2499607	Variarterivirinae	subfamily	above species
+2499674	Betaarterivirus	genus	above species
+2501931	Orthocoronavirinae	subfamily	above species
+2508209	Tobaniviridae	family	above species
+2508210	Piscanivirinae	subfamily	above species
+2508211	Oncotshavirus	genus	above species
+2509474	Buldecovirus	subgenus	above species
+2509480	Duvinacovirus	subgenus	above species
+2509481	Embecovirus	subgenus	above species
+2509487	Igacovirus	subgenus	above species
+2509492	Luchacovirus	subgenus	above species
+2509496	Minacovirus	subgenus	above species
+2509505	Pedacovirus	subgenus	above species
+2509508	Renitovirus	subgenus	above species
+2509510	Salnivirus	subgenus	above species
+2509511	Sarbecovirus	subgenus	above species
+2509512	Setracovirus	subgenus	above species
+2509514	Tegacovirus	subgenus	above species
+2559587	Riboviria	realm	above species
+2560069	Avulavirinae	subfamily	above species
+2560080	Rubulavirinae	subfamily	above species
+2560090	Anativirus	genus	above species
+2560174	Metaavulavirus	genus	above species
+2560194	Orthoavulavirus	genus	above species
+2560195	Orthorubulavirus	genus	above species
+2560219	Salovirus	genus	above species
+2585030	unclassified Riboviria	no rank	above species
+2628399	unclassified Husavirus	no rank	above species
+2724758	unclassified Luchacovirus	no rank	above species
+2730119	unclassified Orthocoronavirinae	no rank	above species
+2731341	Duplodnaviria	realm	above species
+2731342	Floreoviria	realm	above species
+2731360	Heunggongvirae	kingdom	above species
+2731361	Peploviricota	phylum	above species
+2731363	Herviviricetes	class	above species
+2732004	Varidnaviria	realm	above species
+2732005	Bamfordvirae	kingdom	above species
+2732007	Nucleocytoviricota	phylum	above species
+2732008	Preplasmiviricota	phylum	above species
+2732092	Shotokuvirae	kingdom	above species
+2732396	Orthornavirae	kingdom	above species
+2732397	Pararnavirae	kingdom	above species
+2732405	Duplornaviricota	phylum	above species
+2732406	Kitrinoviricota	phylum	above species
+2732407	Lenarviricota	phylum	above species
+2732408	Pisuviricota	phylum	above species
+2732409	Artverviricota	phylum	above species
+2732415	Cossaviricota	phylum	above species
+2732416	Cressdnaviricota	phylum	above species
+2732421	Papovaviricetes	class	above species
+2732422	Quintoviricetes	class	above species
+2732423	Arfiviricetes	class	above species
+2732424	Repensiviricetes	class	above species
+2732458	Chrymotiviricetes	class	above species
+2732459	Resentoviricetes	class	above species
+2732461	Alsuviricetes	class	above species
+2732462	Flasuviricetes	class	above species
+2732464	Magsaviricetes	class	above species
+2732506	Pisoniviricetes	class	above species
+2732507	Stelpaviricetes	class	above species
+2732514	Revtraviricetes	class	above species
+2732515	Blubervirales	order	above species
+2732525	Pokkesviricetes	class	above species
+2732526	Asfuvirales	order	above species
+2732527	Chitovirales	order	above species
+2732532	Sepolyvirales	order	above species
+2732533	Zurhausenvirales	order	above species
+2732534	Piccovirales	order	above species
+2732536	Cirlivirales	order	above species
+2732539	Geplafuvirales	order	above species
+2732540	Ghabrivirales	order	above species
+2732541	Reovirales	order	above species
+2732543	Hepelivirales	order	above species
+2732545	Amarillovirales	order	above species
+2732546	Nodamuvirales	order	above species
+2732547	Recrevirales	order	above species
+2732551	Stellavirales	order	above species
+2732553	Sobelivirales	order	above species
+2732559	Rowavirales	order	above species
+2732652	Redondoviridae	family	above species
+2732653	Torbevirus	genus	above species
+2733224	Blattambidensovirus	genus	above species
+2733290	Metahepadnavirus	genus	above species
+2748377	unclassified Cressdnaviricota	no rank	above species
+2842243	Leviviricetes	class	above species
+2842415	Gammarhabdovirinae	subfamily	above species
+2842845	Mahrahovirus	genus	above species
+2942679	Rohanvirales	order	above species
+2946186	Sedoreoviridae	family	above species
+2946187	Spinareoviridae	family	above species
+2946627	Caphthovirinae	subfamily	above species
+2946630	Ensavirinae	subfamily	above species
+2946633	Heptrevirinae	subfamily	above species
+2946635	Kodimesavirinae	subfamily	above species
+2946639	Orthohepevirinae	subfamily	above species
+2946640	Paavivirinae	subfamily	above species
+2948857	Paslahepevirus	genus	above species
+2948883	Rocahepevirus	genus	above species
+3044472	Orthoherpesviridae	family	above species
+3044782	Orthoflavivirus	genus	above species
+3079366	Hepeviridae	family	above species
+3151844	Ringavirales	order	above species
+3152106	Adamaviridae	family	above species
+3152118	Endolinaviridae	family	above species
+3152143	Pecoviridae	family	above species
+3152146	Pistolviridae	family	above species
+3152209	Feraresvirinae	subfamily	above species
+3152476	Dolmedivirus	genus	above species
+3152695	Hudisavirus	genus	above species
+3153056	Amaruvirus	genus	above species
+3153063	Yaviravirus	genus	above species
+3153072	Pistolvirus	genus	above species
+3412625	Commensaviricota	phylum	above species
+3412694	Polisuviricotina	subphylum	above species
+3412723	Cardeaviricetes	class	above species
+3412727	Pharingeaviricetes	class	above species
+3420546	Sanitavirales	order	above species
+3421323	Betatotivirineae	suborder	above species
+3700683	Hepaciviridae	family	above species
+3700964	Euflavivirus	subgenus	above species
+3718166	unclassified Hudisavirus	no rank	above species

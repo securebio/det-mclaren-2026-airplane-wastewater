@@ -1,0 +1,3 @@
+delivery_id	libprep_lab	seq_lab	library_prep_kit	rrna_depletion_kit	instrument_model	flow_cell	read_layout
+NAO-240212Esv	MIT BMC	MIT BMC	NEBNext Ultra II Directional RNA Library Prep Kit	NEBNext rRNA Depletion Kit (Bacteria)	NovaSeq 6000	S4	2x150
+BCL-PR-2025-08-11-a	MIT BMC	BCL	NEBNext Ultra II Directional RNA Library Prep Kit	NEBNext rRNA Depletion Kit (Bacteria)	NovaSeq X Plus	25B	2x150

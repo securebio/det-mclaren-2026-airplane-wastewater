@@ -1,0 +1,1521 @@
+## Ribosomal composition and depletion {#sec-ribodepletion}
+
+```{r}
+#| label: ribodepletion-reductions
+
+# The factor by which ribodepletion reduced the ratio of each class of rRNA to
+# the other reads in each sample type, from a linear regression of the log
+# ratio on ribodepletion, fitted to the sample type's samples in the
+# pilot. `rrna_ratio_df`, from the `ribodepletion-calcs` chunk of the main
+# text, has one row per sample, ribodepletion condition and class of rRNA
+# (`rrna`). The coefficient is the log of the fold change in the ratio, and
+# the reduction factor is the reciprocal of the fold change. Taking the
+# reciprocal reverses the order of the interval's bounds, so the reduction
+# factor's lower bound is the reciprocal of the fold change's upper bound.
+rrna_reductions <- rrna_ratio_df |>
+  nest(.by = c(rrna, sample_type)) |>
+  mutate(
+    fit = map(data, \(x) lm(data = x, log(ratio) ~ ribodepleted)),
+    fit = map(fit, \(x) broom::tidy(x, conf.int = TRUE))
+  ) |>
+  select(-data) |>
+  unnest(fit) |>
+  filter(term == "ribodepletedTRUE") |>
+  transmute(
+    rrna,
+    sample_type,
+    estimate = 1 / exp(estimate),
+    lower = 1 / exp(conf.high),
+    upper = 1 / exp(conf.low),
+  ) |>
+  arrange(rrna, sample_type)
+# The estimates as a matrix with a row per class of rRNA and a column per
+# sample type, and rounded to two significant figures for the text
+rrna_reduction_estimate <- rrna_reductions |>
+  pivot_wider(id_cols = rrna, names_from = sample_type, values_from = estimate) |>
+  column_to_rownames("rrna") |>
+  as.matrix()
+rrna_reduction_text <- signif(rrna_reduction_estimate, 2)
+# For each class, the estimate for airplane over the estimate for influent is
+# the ratio that the main text's regression with an interaction estimates
+stopifnot(near(
+  rrna_reduction_estimate[rrna_efficiency_ratio$rrna, "airplane"] /
+    rrna_reduction_estimate[rrna_efficiency_ratio$rrna, "influent"],
+  rrna_efficiency_ratio$estimate
+))
+
+# The text says that the efficiency for bacterial rRNA does not differ
+# detectably, so stop the render unless the interval of the ratio of
+# reductions includes one (the main text's chunk checks the same for all
+# rRNA)
+rrna_efficiency_ratio_bacterial <- filter(rrna_efficiency_ratio, rrna == "bacterial")
+stopifnot(
+  nrow(rrna_efficiency_ratio_bacterial) == 1,
+  rrna_efficiency_ratio_bacterial$lower < 1,
+  rrna_efficiency_ratio_bacterial$upper > 1
+)
+```
+
+In the pilot round, we sequenced each sample with and without ribodepletion.
+For each sample and depletion condition, we calculated the ratio of ribosomal to non-ribosomal reads among the reads profiled with Kraken2.
+Before depletion, the geometric mean of this ratio was `r format_signif2(rrna_nondepleted_fold)` times as high in influent as in airplane wastewater (95% confidence interval `r format_signif2(rrna_nondepleted_ci[1])` to `r format_signif2(rrna_nondepleted_ci[2])`).
+Using only non-depleted samples, we calculated a Welch confidence interval for the difference in mean log ratios between influent and airplane samples and exponentiated the endpoints.
+
+For all ribosomal RNA (rRNA), we defined depletion efficiency as the factor by which depletion reduced the ratio of ribosomal to non-ribosomal reads.
+Because the depletion kit targets bacterial rRNA, we also estimated depletion efficiency for the ribosomal reads that Kraken2 assigned to Bacteria.
+For this estimate, we measured the fold reduction in the ratio of bacterial ribosomal reads to all other profiled reads, including ribosomal reads without a bacterial assignment.
+Across the three sample types (airplane, influent, and sludge), the estimated reductions ranged from `r min(rrna_reduction_text["all", ])`- to `r max(rrna_reduction_text["all", ])`-fold for all rRNA and from `r min(rrna_reduction_text["bacterial", ])`- to `r max(rrna_reduction_text["bacterial", ])`-fold for bacterial rRNA (@tbl-ribodepletion).
+Neither measure showed a detectable difference in depletion efficiency between airplane and influent samples.
+
+```{r}
+#| label: tbl-ribodepletion
+#| tbl-cap: "**Estimated ribodepletion efficiency for all rRNA and for bacterial rRNA.** Efficiency is the fold reduction in the ratio of ribosomal to non-ribosomal reads (all rRNA) or of bacterial ribosomal reads to all other reads (bacterial rRNA). For samples with replicate ribodepleted libraries, we averaged the two libraries' read fractions separately for all rRNA and bacterial rRNA before calculating the ratios. Within each sample type, we fitted a linear regression of the log ratio on depletion status, with one observation per sample and condition. For the last column, we fitted a joint model for airplane and influent samples with effects for depletion status, sample type, and their interaction. The exponentiated interaction coefficient gives the efficiency in airplane samples divided by the efficiency in influent samples. Parentheses give 95% confidence intervals."
+
+# One row per class of rRNA: the efficiency in each sample type
+# (`rrna_reductions`), and the ratio of the efficiencies in airplane and
+# influent samples (`rrna_efficiency_ratio`, from the main text), each as an
+# estimate with its interval
+bind_rows(
+  mutate(rrna_reductions, column = as.character(sample_type)),
+  mutate(rrna_efficiency_ratio, column = "ratio")
+) |>
+  mutate(
+    across(c(estimate, lower, upper), \(x) map_chr(x, format_signif2)),
+    value = str_glue("{estimate} ({lower}, {upper})"),
+    rrna = c(all = "All rRNA", bacterial = "Bacterial rRNA")[rrna]
+  ) |>
+  pivot_wider(id_cols = rrna, names_from = column, values_from = value) |>
+  select(rrna, airplane, influent, sludge, ratio) |>
+  gt() |>
+  cols_label(
+    rrna = "",
+    airplane = "Airplane",
+    influent = "Influent",
+    sludge = "Sludge",
+    ratio = "Airplane / influent"
+  ) |>
+  gt_base_styling()
+```
+
+```{r}
+#| label: comp-rrna-calcs
+
+# One row per library of the pilot and domain (`category`), with the
+# domain's fraction of the library's ribosomal reads (`frac`) and the
+# library's metadata. The ribosomal reads by domain are from
+# `kraken_domain_counts`, of the `comp-calcs` chunk of the main text.
+comp_rrna_libraries <- kraken_domain_counts |>
+  filter(ribosomal) |>
+  rename(category = domain) |>
+  inner_join(
+    filter(libraries, delivery_id == "NAO-240212Esv"),
+    by = "library_id", relationship = "many-to-one"
+  ) |>
+  mutate(.by = library_id,
+    frac = reads / sum(reads)
+  ) |>
+  mutate(
+    ribo_depleted_plot = ifelse(ribodepleted,
+      "Depleted",
+      "Non-depleted"
+    ) |> fct_relevel("Non-depleted")
+  )
+# One row per bar of the figure and domain. A bar averages the libraries made
+# from the same extraction aliquot with the same depletion status, so that
+# each date has one bar per sample source and depletion status. The text
+# calls a bar a sample.
+comp_rrna_bars <- comp_rrna_libraries |>
+  summarize(
+    .by = c(
+      extraction_aliquot_id, ribodepleted, ribo_depleted_plot, category,
+      collection_date, sample_type, sample_source_plot
+    ),
+    frac = mean(frac)
+  )
+
+# The numbers that the text below reports.
+# Without depletion: the smallest bacterial fraction and the largest
+# unclassified fraction in any sample
+comp_rrna_nondepleted <- filter(comp_rrna_bars, !ribodepleted)
+comp_rrna_nondepleted_bacteria_min <- comp_rrna_nondepleted |>
+  filter(category == "Bacteria") |>
+  pull(frac) |>
+  min()
+comp_rrna_nondepleted_unclassified_max <- comp_rrna_nondepleted |>
+  filter(category == "Unclassified") |>
+  pull(frac) |>
+  max()
+# With depletion: the mean of each domain's fraction over a sample type's
+# samples, as a matrix with a row per sample type and a column per domain
+# (`comp_means()` is from the `comp-means` chunk of the main text), and the
+# range of the unclassified fraction over all samples
+comp_rrna_depleted <- filter(comp_rrna_bars, ribodepleted)
+comp_rrna_depleted_mean <- comp_means(comp_rrna_depleted)
+comp_rrna_depleted_unclassified <- comp_rrna_depleted |>
+  filter(category == "Unclassified") |>
+  pull(frac) |>
+  range()
+# The same numbers as percentages, which is how the text reports them: rounded
+# to two significant figures, except that the largest unclassified fraction
+# without depletion is rounded up to one decimal place, because the text gives
+# it as an upper bound ("at most")
+comp_rrna_depleted_pct <- signif(100 * comp_rrna_depleted_mean, 2)
+comp_rrna_depleted_unclassified_pct <- signif(
+  100 * comp_rrna_depleted_unclassified, 2
+)
+comp_rrna_nondepleted_unclassified_pct <- ceiling(
+  1000 * comp_rrna_nondepleted_unclassified_max
+) / 10
+
+# The text says in typed words which domain is the largest in every depleted
+# sample of a sample type, so stop the render if that no longer holds
+comp_rrna_depleted_largest <- comp_rrna_depleted |>
+  slice_max(frac, n = 1, by = extraction_aliquot_id)
+stopifnot(
+  nrow(comp_rrna_depleted_largest) == n_distinct(comp_rrna_depleted$extraction_aliquot_id),
+  with(
+    comp_rrna_depleted_largest,
+    category == if_else(sample_type == "airplane", "Bacteria", "Eukaryota")
+  )
+)
+fig_comp_rrna_caption <- str_glue(
+  "**Taxonomic composition of ribosomal reads in pilot samples before and after depletion.** ",
+  "Each bar shows the fractions of ribosomal reads by domain, averaged over replicate libraries where present. ",
+  "SortMeRNA identified ribosomal reads. Kraken2 assigned no domain to at most {comp_rrna_nondepleted_unclassified_pct}% of ribosomal reads before depletion and {comp_rrna_depleted_unclassified_pct[1]}% to {comp_rrna_depleted_unclassified_pct[2]}% after depletion (\"Unclassified\"). ",
+  "@fig-comp shows the composition of all profiled reads in depleted libraries over the full sampling period."
+)
+```
+
+Before depletion, bacterial reads made up at least `r floor(100 * comp_rrna_nondepleted_bacteria_min)`% of ribosomal reads in every pilot sample (@fig-comp-rrna).
+After depletion, eukaryotic reads were the largest group in every municipal sample, averaging `r comp_rrna_depleted_pct["influent", "Eukaryota"]`% of the remaining ribosomal reads in influent and `r comp_rrna_depleted_pct["sludge", "Eukaryota"]`% in sludge.
+In every airplane sample, bacterial reads remained the largest group, averaging `r comp_rrna_depleted_pct["airplane", "Bacteria"]`% of the remaining ribosomal reads.
+
+```{r}
+#| label: fig-comp-rrna
+#| fig-cap: !expr fig_comp_rrna_caption
+#| fig-asp: 0.8
+
+# The domains in the colors that @fig-comp, panel A gives them, and in the
+# order that it stacks them from the bottom of a bar (`colors_comp_domain` is
+# from the `comp-samples` chunk of the main text). In that panel these colors
+# mark non-ribosomal reads; here every read is ribosomal.
+colors_comp_rrna <- colors_comp_domain[
+  c("Viruses", "Bacteria", "Eukaryota", "Archaea", "Unclassified")
+]
+# A domain outside these would become NA in the factor below
+stopifnot(setequal(comp_rrna_bars$category, names(colors_comp_rrna)))
+# `comp_rrna_bars` is from the `comp-rrna-calcs` chunk
+comp_rrna_bars |>
+  mutate(category = factor(category, names(colors_comp_rrna))) |>
+  ggplot(aes(
+    x = factor(collection_date), y = frac,
+    fill = category
+  )) +
+  labs(
+    x = "Collection date",
+    fill = "Domain",
+    y = "Fraction of ribosomal reads"
+  ) +
+  facet_grid(ribo_depleted_plot~sample_source_plot) +
+  scale_fill_manual(values = colors_comp_rrna) +
+  # Reversed, so that the keys are in the order of the stack from the top
+  guides(fill = guide_legend(reverse = TRUE)) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)
+  ) +
+  # `reverse` stacks the domains from the bottom in the order of
+  # `colors_comp_rrna`
+  geom_col(position = position_stack(reverse = TRUE))
+```
+
+## Fold changes with and without the human-source restriction {#sec-restriction}
+
+```{r}
+#| label: restriction-fold
+
+# The regressions for relative abundance behind @fig-model-hv-and-ref and
+# @fig-detection, fitted again to each genus's unrestricted count: every read
+# that the pipeline assigns to the genus or to a taxon within it
+# (`vv_clade_counts`), where the main text counts only human-virus reads.
+# Neither count is deduplicated. The libraries, the
+# denominator, the model and the checks are those of the main text's
+# `fold-regression` chunk.
+
+# The genera fitted: those of @fig-detection with a fold-change estimate
+# (`genus_results`, from the `genus-fold` chunk of the main text), which
+# include the genera of @fig-hv. A genus that has its estimate there for
+# distinct reads alone has no estimate for relative abundance from the
+# restricted counts, but may have one from the unrestricted counts.
+restriction_genera <- genus_results |>
+  filter(block == genus_blocks[1]) |>
+  select(taxid, genus)
+stopifnot(focal_hv_genera %in% restriction_genera$genus)
+
+# One row per genus and library: the data of the main text's fits for relative
+# abundance (`fold_data` for the genera of @fig-hv and `genus_extra_data` for
+# the others), whose count is the restricted one, with the unrestricted count
+# added. The join to `restriction_genera` drops a genus that the main text
+# fitted without getting an estimate for either quantity.
+restriction_data <- bind_rows(
+  filter(fold_data, taxon_type_detail == "Human virus"),
+  genus_extra_data
+) |>
+  filter(quantity == "relative_abundance") |>
+  select(
+    taxid, library_id, collected_sample_id, sample_type,
+    count_restricted = count, denominator, airplane, influent, sewer_system
+  ) |>
+  inner_join(
+    restriction_genera,
+    by = "taxid", relationship = "many-to-one", unmatched = c("drop", "error")
+  ) |>
+  left_join(
+    select(vv_clade_counts, library_id, taxid, reads_clade_total, reads_direct_total),
+    by = c("library_id", "taxid"), relationship = "one-to-one"
+  ) |>
+  mutate(
+    count = replace_na(reads_clade_total, 0),
+    # The reads assigned to the genus itself and not to a taxon within it
+    count_genus_itself = replace_na(reads_direct_total, 0)
+  )
+# The restriction only removes reads
+stopifnot(restriction_data$count >= restriction_data$count_restricted)
+
+# One row per genus. The model is fitted and profiled without stopping the
+# render, as the main text's `genus-fold` chunk does for the restricted counts
+# (`fit_fold_without_stopping()`, from that chunk). Where the fit or the
+# profile fails, or one of them does not pass a check, `problem` says which,
+# and the genus has no estimate from its unrestricted count.
+restriction_fits <- restriction_data |>
+  nest(.by = c(taxid, genus)) |>
+  mutate(fit = map(data, fit_fold_without_stopping)) |>
+  select(-data) |>
+  unnest(fit)
+
+# The fold increases from both counts as odds ratios, with their labels in the
+# figure: one row per genus, count and interval width, for the estimates that
+# exist. Those from the restricted counts are the main text's
+# (`genus_fold_intervals`, from its `genus-fold` chunk).
+restriction_counts <- c(
+  restricted = "Human-virus reads",
+  unrestricted = "All reads of the genus"
+)
+restriction_intervals <- bind_rows(.id = "counts",
+  restricted = genus_fold_intervals |>
+    filter(quantity == "relative_abundance") |>
+    select(taxid, genus, .width, value, .lower, .upper),
+  unrestricted = restriction_fits |>
+    filter(is.na(problem)) |>
+    select(taxid, genus, log_odds_ratio, intervals) |>
+    unnest(intervals) |>
+    mutate(value = exp(log_odds_ratio), across(c(.lower, .upper), exp)) |>
+    select(taxid, genus, .width, value, .lower, .upper)
+) |>
+  mutate(counts = factor(counts, names(restriction_counts)))
+
+# The numbers that the text below reports.
+# The estimates with their 95% intervals: one row per genus and count
+restriction_intervals_95 <- restriction_intervals |> filter(.width == 0.95)
+# One row per genus with an estimate from either count: the two estimates
+# and, where the genus has both, how far apart they are
+restriction_estimates <- restriction_intervals_95 |>
+  select(genus, counts, value) |>
+  pivot_wider(names_from = counts, values_from = value) |>
+  mutate(difference = abs(restricted / unrestricted - 1))
+# The genera with both estimates, which the text compares
+restriction_both <- filter(restriction_estimates, !is.na(difference))
+# Those whose estimates differ by less than 5%, and the largest of their
+# differences as a percentage, rounded up
+restriction_similar <- filter(restriction_both, difference < 0.05)
+restriction_similar_max_pct <- ceiling(100 * max(restriction_similar$difference))
+restriction_changed <- restriction_both |>
+  anti_join(restriction_similar, by = "genus") |>
+  pull(genus)
+# One column of a table that has a row per genus and group, as a matrix with a
+# row per genus and a column per group, which the text looks its numbers up in
+genus_matrix <- function(x, group, value) {
+  x |>
+    select(genus, {{ group }}, {{ value }}) |>
+    pivot_wider(names_from = {{ group }}, values_from = {{ value }}) |>
+    column_to_rownames("genus") |>
+    as.matrix()
+}
+# The estimates as the text gives them, by genus and count: alone, and with
+# their 95% intervals. `format_signif2()`, from the main text's `functions`
+# chunk, writes one number to two significant figures without an exponent,
+# which R would otherwise print the smallest of these with.
+restriction_estimates_text <- restriction_intervals_95 |>
+  mutate(
+    across(c(value, .lower, .upper), \(x) map_chr(x, format_signif2)),
+    with_interval = str_glue("{value} (95% interval {.lower} to {.upper})")
+  )
+restriction_fold <- genus_matrix(restriction_estimates_text, counts, value)
+restriction_fold_ci <- genus_matrix(restriction_estimates_text, counts, with_interval)
+# The first estimate that the text gives, with "confidence interval" spelled
+# out; the later ones shorten it to "interval"
+restriction_fold_ci_first <- str_replace(
+  restriction_fold_ci["Alphacoronavirus", "restricted"],
+  "95% interval", "95% confidence interval"
+)
+# One row per genus and sample type, over the libraries of the regressions:
+# the reads with and without the restriction, the percentage that the
+# restriction removes, and the reads assigned to the genus itself
+restriction_removed <- restriction_data |>
+  summarize(
+    .by = c(genus, sample_type),
+    across(c(count, count_restricted, count_genus_itself), sum)
+  ) |>
+  mutate(removed_pct = signif(100 * (1 - count_restricted / count), 2))
+# The percentages by genus and sample type
+restriction_removed_pct <- genus_matrix(restriction_removed, sample_type, removed_pct)
+# The percentage of each sample type's Alphacoronavirus reads, without the
+# restriction, that are assigned to Alphacoronavirus ratti, the species of
+# Lucheng Rn rat coronavirus
+alphacov_ratti_taxid <- vv_taxonomy |>
+  filter(rank == "species", name == "Alphacoronavirus ratti") |>
+  pull(taxid)
+stopifnot(length(alphacov_ratti_taxid) == 1)
+alphacov_ratti_pct <- restriction_data |>
+  filter(genus == "Alphacoronavirus") |>
+  select(library_id, sample_type, count) |>
+  left_join(
+    vv_clade_counts |>
+      filter(taxid == alphacov_ratti_taxid) |>
+      select(library_id, count_ratti = reads_clade_total),
+    by = "library_id", relationship = "one-to-one"
+  ) |>
+  summarize(
+    .by = sample_type,
+    pct = round(100 * sum(replace_na(count_ratti, 0)) / sum(count))
+  ) |>
+  deframe()
+
+# The 95% interval of one genus from one count, as a table of one row
+interval_95_of <- function(genus_name, counts_name) {
+  filter(restriction_intervals_95, genus == genus_name, counts == counts_name)
+}
+# The text names these genera and says the following in typed words, so stop
+# the render if any of it no longer holds
+stopifnot(
+  # Cardiovirus is the one genus with an estimate from the unrestricted count
+  # alone, and no genus has an estimate from the restricted count alone
+  identical(filter(restriction_estimates, is.na(restricted))$genus, "Cardiovirus"),
+  !anyNA(restriction_estimates$unrestricted),
+  # Gammainfluenzavirus is the one fitted genus without an estimate from
+  # either count, and the restriction removes none of its reads
+  identical(
+    setdiff(restriction_genera$genus, restriction_estimates$genus),
+    "Gammainfluenzavirus"
+  ),
+  with(
+    filter(restriction_data, genus == "Gammainfluenzavirus"),
+    count == count_restricted
+  ),
+  # The two estimates differ most for Alphacoronavirus
+  slice_max(restriction_both, difference)$genus == "Alphacoronavirus",
+  # The genera whose estimates differ by 5% or more
+  setequal(
+    restriction_changed,
+    c("Alphacoronavirus", "Orthoreovirus", "Salivirus", "Rotavirus", "Cosavirus")
+  ),
+  # Without the restriction, the intervals of Alphacoronavirus and of
+  # Orthoreovirus include one
+  with(interval_95_of("Alphacoronavirus", "unrestricted"), .lower < 1 & 1 < .upper),
+  with(interval_95_of("Orthoreovirus", "unrestricted"), .lower < 1 & 1 < .upper),
+  # With the restriction, the interval of Orthoreovirus is below one
+  interval_95_of("Orthoreovirus", "restricted")$.upper < 1,
+  # The estimates of the other three are lower with the restriction
+  with(
+    filter(restriction_estimates, genus %in% c("Salivirus", "Rotavirus", "Cosavirus")),
+    restricted < unrestricted
+  ),
+  # Every Salivirus or Cosavirus read that the restriction removes is assigned
+  # to the genus itself
+  with(
+    filter(restriction_removed, genus %in% c("Salivirus", "Cosavirus")),
+    count - count_restricted == count_genus_itself
+  )
+)
+```
+
+The pipeline assigns reads to viruses that infect any vertebrate, so the reads assigned to a genus can include reads of viruses that infect other animals.
+In the main text, we therefore restricted each genus's counts to human-virus reads ([Methods](#sec-methods)).
+Only species and the taxa within them received human-source scores, so the restriction also leaves out the reads that the pipeline assigned to a genus without placing them in a species.
+To show what this restriction does to the relative-abundance estimates of @fig-model-hv-and-ref and @fig-detection, we fitted the same model to each genus's unrestricted count, which is every read assigned to the genus or to a virus within it (@fig-restriction).
+We compared the two estimates for the `r nrow(restriction_both)` genera that have a relative-abundance estimate in @fig-detection, which include the human-virus genera of @fig-model-hv-and-ref.
+
+For `r nrow(restriction_similar)` of the `r nrow(restriction_both)` genera, the point estimate of the fold change with the restriction was within `r restriction_similar_max_pct`% of the point estimate without it.
+The restriction mattered most for _Alphacoronavirus_, whose estimated fold change was `r restriction_fold_ci_first` with the restriction and `r restriction_fold_ci["Alphacoronavirus", "unrestricted"]` without it, an interval that includes one.
+The restriction removed `r restriction_removed_pct["Alphacoronavirus", "influent"]`% of the genus's reads in influent samples and `r restriction_removed_pct["Alphacoronavirus", "airplane"]`% in airplane samples.
+Without the restriction, `r alphacov_ratti_pct[["influent"]]`% of the genus's reads in influent samples and `r alphacov_ratti_pct[["airplane"]]`% in airplane samples were assigned to _Alphacoronavirus ratti_, the species of Lucheng Rn rat coronavirus.
+For _Orthoreovirus_, the restriction removed `r restriction_removed_pct["Orthoreovirus", "airplane"]`% of the genus's reads in airplane samples and `r restriction_removed_pct["Orthoreovirus", "influent"]`% in influent samples.
+Its estimate was `r restriction_fold_ci["Orthoreovirus", "restricted"]` with the restriction and `r restriction_fold_ci["Orthoreovirus", "unrestricted"]` without it, so its interval includes one only without the restriction.
+For _Salivirus_, _Rotavirus_, and _Cosavirus_, the estimate was lower with the restriction (`r restriction_fold["Salivirus", "restricted"]` against `r restriction_fold["Salivirus", "unrestricted"]`, `r restriction_fold["Rotavirus", "restricted"]` against `r restriction_fold["Rotavirus", "unrestricted"]`, and `r restriction_fold["Cosavirus", "restricted"]` against `r restriction_fold["Cosavirus", "unrestricted"]`).
+The restriction removed `r restriction_removed_pct["Salivirus", "airplane"]`% of the _Salivirus_ reads in airplane samples and `r restriction_removed_pct["Salivirus", "influent"]`% in influent samples, and `r restriction_removed_pct["Cosavirus", "airplane"]`% and `r restriction_removed_pct["Cosavirus", "influent"]`% of the _Cosavirus_ reads.
+For both genera, all of the removed reads were assigned to the genus itself and not to a species within it, so the restriction leaves them out whether or not they came from human viruses.
+
+Two further genera have an estimate in @fig-detection for distinct reads but not for relative abundance.
+For _Cardiovirus_, the model gave an estimate for relative abundance without the restriction, of `r restriction_fold_ci["Cardiovirus", "unrestricted"]`.
+The restriction removed `r restriction_removed_pct["Cardiovirus", "airplane"]`% of the genus's reads in airplane samples and `r restriction_removed_pct["Cardiovirus", "influent"]`% in influent samples.
+For _Gammainfluenzavirus_, the restriction removed no reads, so the two counts are the same and the model gave no estimate from either.
+
+```{r}
+#| label: fig-restriction
+#| fig-cap: "**Fold changes in relative abundance of genera of human viruses, estimated with and without the human-source restriction.** Each estimate is the fold change between a typical airplane sample and a typical influent sample, from the model of @fig-model-hv-and-ref, for the genera with a fold-change estimate in @fig-detection. The model was fitted to the human-virus reads in the genus, as in those figures, and to all reads assigned to the genus or any taxon within it. The x-axis (log scale) shows 50%, 80%, and 95% profile-likelihood confidence intervals. _Cardiovirus_ has an estimate only from all reads of the genus, and _Gammainfluenzavirus_, which has no estimate from either count, is not shown. The genera are ordered by their estimate with the restriction, or without it for _Cardiovirus_, largest first, and the genera of @fig-hv are named in bold."
+#| fig-asp: 0.85
+
+# The colors and legend labels of the intervals, as `fold_shades` of the main
+# text has them for its two quantities: one row per count and interval width
+restriction_shades <- expand_grid(
+  counts = factor(names(restriction_counts), names(restriction_counts)),
+  .width = fold_interval_widths
+) |>
+  mutate(
+    color = c(
+      rev(RColorBrewer::brewer.pal(3, "Blues")),
+      rev(RColorBrewer::brewer.pal(3, "Greens"))
+    ),
+    label = str_c(100 * .width, "%", if_else(
+      .width == max(.width),
+      str_c(" intervals: ", restriction_counts[as.character(counts)]), ""
+    ))
+  )
+# The genera from the smallest estimate to the largest, which ggplot2 draws
+# from the bottom of the y-axis: by the estimate with the restriction or, for
+# a genus without one, by the estimate without it
+restriction_genus_order <- restriction_estimates |>
+  arrange(coalesce(restricted, unrestricted)) |>
+  pull(genus)
+# One row per genus with an estimate, count and interval width. A genus
+# without an estimate from one count keeps that count's rows, with missing
+# values, which `geom_interval()` leaves undrawn. Without those rows, the
+# genus's other interval would be drawn alone on the grid line and not at the
+# height of its count in the other rows.
+expand_grid(genus = restriction_genus_order, restriction_shades) |>
+  left_join(
+    restriction_intervals,
+    by = c("genus", "counts", ".width"), relationship = "one-to-one",
+    unmatched = "error"
+  ) |>
+  mutate(genus = factor(genus, restriction_genus_order)) |>
+  # Draw the widest interval first, so that the narrower ones lie on top
+  arrange(desc(.width)) |>
+  ggplot(aes(y = genus)) +
+  theme_hgrid() +
+  geom_vline(xintercept = 1, color = "grey", linetype = "dashed") +
+  geom_interval(
+    aes(
+      x = value, xmin = .lower, xmax = .upper,
+      color = color, group = fct_rev(counts)
+    ),
+    position = position_dodge(width = 0.7), na.rm = TRUE
+  ) +
+  scale_color_identity(
+    guide = guide_legend(nrow = 2, byrow = TRUE),
+    breaks = restriction_shades$color, labels = restriction_shades$label
+  ) +
+  scale_x_log10(breaks = 10^seq(-6, 4, by = 2), labels = scales::label_log()) +
+  # The genus names in italics, and those of the genera of @fig-hv also in
+  # bold (`label_genera()`, from the `fig-detection` chunk of the main text)
+  scale_y_discrete(labels = label_genera) +
+  labs(x = "Estimated fold change", y = "Genus", color = NULL) +
+  theme(legend.position = "top", legend.text = element_text(size = 10))
+```
+
+## Fold changes in the two sequencing rounds {#sec-rounds}
+
+```{r}
+#| label: rounds-fold
+
+# The libraries that both rounds of MGS made from the same samples: the
+# ribodepleted libraries of the airplane and influent samples from the pilot
+# round's dates (`mgs_dates`). Every library of the second round is
+# ribodepleted. `pilot` is 1 for a library of the pilot round and 0 for one of
+# the second round, and `second` is the reverse.
+rounds_libraries <- libraries |>
+  filter(
+    collection_date %in% mgs_dates, ribodepleted,
+    sample_type %in% c("airplane", "influent")
+  ) |>
+  mutate(
+    sequencing_round = factor(sequencing_rounds[delivery_id], sequencing_rounds),
+    pilot = as.numeric(sequencing_round == "Pilot round"),
+    second = 1 - pilot,
+    sample_type = fct_relevel(fct_drop(sample_type), "influent")
+  )
+# One row per sample and round
+rounds_samples <- rounds_libraries |>
+  summarize(
+    .by = c(collected_sample_id, sample_type, sequencing_round),
+    extractions = list(unique(processed_sample_id))
+  )
+stopifnot(
+  # Every sample has a library in both rounds, made from the same extraction
+  # in both
+  count(rounds_samples, collected_sample_id)$n == 2,
+  summarize(
+    rounds_samples, .by = collected_sample_id,
+    n = n_distinct(unlist(extractions))
+  )$n == 1,
+  # Every library reaches the common depth and is in the table of expected
+  # distinct reads
+  rounds_libraries$total_reads >= fold_depth,
+  rounds_libraries$library_id %in% hv_clade_counts_at_depth$library_id
+)
+# The number of samples of each type, for the text
+rounds_n <- rounds_samples |>
+  distinct(collected_sample_id, sample_type) |>
+  count(sample_type) |>
+  deframe()
+
+# The data of the fits, as `fold_data` of the main text's `fold-regression`
+# chunk has them: one row per quantity, focal genus and library. For relative
+# abundance, `count` is the genus's reads and `denominator` the library's
+# reads. For distinct reads, `count` is the rounded number of distinct reads
+# expected at the common depth, and `denominator` is that depth.
+rounds_relative_abundance <- hv_library_counts(focal_hv_taxa, rounds_libraries) |>
+  rename(genus = name)
+rounds_data <- bind_rows(.id = "quantity",
+  relative_abundance = rounds_relative_abundance,
+  distinct_reads = rounds_relative_abundance |>
+    add_distinct_counts() |>
+    mutate(denominator = fold_depth)
+) |>
+  mutate(quantity = factor(quantity, names(fold_quantities))) |>
+  add_model_terms()
+
+# The model of the main text (`fold_formula`) with two added terms: the round
+# and its interaction with the sample type. A sample's term is shared by its
+# libraries of both rounds. The sample-type coefficient is the log fold
+# change in the round that the model is written against, so the model is
+# fitted twice, once against each round: with `pilot` the coefficient is the
+# second round's log fold change, and with `second` it is the pilot round's.
+# The two are the same model, with the same fit.
+rounds_formulas <- list(
+  "Second round" = cbind(count, denominator - count) ~ sample_type * pilot +
+    sewer_system + (0 + airplane | collected_sample_id) +
+    (0 + influent | collected_sample_id) + (1 | library_id),
+  "Pilot round" = cbind(count, denominator - count) ~ sample_type * second +
+    sewer_system + (0 + airplane | collected_sample_id) +
+    (0 + influent | collected_sample_id) + (1 | library_id)
+)
+# Fit the model as the main text does (`fit_fold()`), without one warning
+# that `lme4::refit()` gives for this model: "longer object length is not a
+# multiple of shorter object length". In lme4 2.0-1, `refit()` checks whether
+# the estimates are at a bound, and gives that check the upper bounds of the
+# three SDs alone, which R recycles over the SDs and the coefficients. The
+# main text's model has three coefficients and this one has five, so R warns
+# only here. The bounds are all infinite, so recycling them changes nothing.
+fit_rounds <- function(x, formula) {
+  withCallingHandlers(
+    fit_fold(x, formula),
+    warning = \(w) {
+      if (str_detect(conditionMessage(w), "longer object length")) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
+}
+# One row per genus, quantity and round, with the round's fold change on the
+# log scale (`log_odds_ratio`) and its profile-likelihood intervals, as
+# `fold_fits` of the main text has them
+rounds_fits <- rounds_data |>
+  nest(.by = c(taxid, genus, quantity)) |>
+  cross_join(tibble(sequencing_round = factor(sequencing_rounds, sequencing_rounds))) |>
+  mutate(
+    fit = map2(data, sequencing_round, \(x, y) {
+      fit_rounds(x, rounds_formulas[[as.character(y)]])
+    }),
+    deviance = map_dbl(fit, deviance),
+    log_odds_ratio = map_dbl(fit, \(x) lme4::fixef(x)[["sample_typeairplane"]]),
+    intervals = map(fit, profile_fold)
+  )
+stopifnot(
+  # The checks of the main text's `fold-regression` chunk
+  map_lgl(rounds_fits$fit, fit_passes_checks),
+  map2_lgl(rounds_fits$intervals, rounds_fits$log_odds_ratio, intervals_pass_checks),
+  # The two fits of a genus and quantity are the same model
+  rounds_fits |>
+    summarize(.by = c(genus, quantity), difference = diff(deviance)) |>
+    with(abs(difference) < 1e-3)
+)
+# Each round's fold change with its 95% interval: one row per genus, quantity
+# and round
+rounds_fold <- rounds_fits |>
+  select(genus, quantity, sequencing_round, log_odds_ratio, intervals) |>
+  unnest(intervals) |>
+  filter(.width == 0.95) |>
+  mutate(value = exp(log_odds_ratio), across(c(.lower, .upper), exp))
+# The fold change in distinct reads as a fraction of the fold change in
+# relative abundance: one row per genus and round
+rounds_fraction <- rounds_fold |>
+  select(genus, sequencing_round, quantity, value) |>
+  pivot_wider(names_from = quantity, values_from = value) |>
+  mutate(fraction = distinct_reads / relative_abundance)
+
+# One row per genus, with a column per round: the fold change in relative
+# abundance, the fold change in distinct reads, and the fraction
+rounds_relative_wide <- rounds_fraction |>
+  select(genus, sequencing_round, relative_abundance) |>
+  pivot_wider(names_from = sequencing_round, values_from = relative_abundance)
+rounds_distinct_wide <- rounds_fraction |>
+  select(genus, sequencing_round, distinct_reads) |>
+  pivot_wider(names_from = sequencing_round, values_from = distinct_reads)
+rounds_fraction_wide <- rounds_fraction |>
+  select(genus, sequencing_round, fraction) |>
+  pivot_wider(names_from = sequencing_round, values_from = fraction)
+# The text says the following of every genus, so stop the render if any of it
+# no longer holds
+stopifnot(
+  # The fold change is smaller in distinct reads than in relative abundance,
+  # in both rounds
+  rounds_fraction$fraction < 1,
+  # The fraction is larger in the pilot round, by enough that the figure's
+  # arrows, which stop just right of the second round's point, point left
+  rounds_fraction_wide$`Pilot round` > 1.06 * rounds_fraction_wide$`Second round`,
+  # The fold change in distinct reads is larger in the pilot round, which the
+  # main text also says
+  rounds_distinct_wide$`Pilot round` > rounds_distinct_wide$`Second round`,
+  # In relative abundance, the two rounds' fold changes are within a factor of
+  # two of each other for most genera
+  with(
+    rounds_relative_wide,
+    sum(abs(log(`Pilot round` / `Second round`)) < log(2)) >= 8
+  )
+)
+
+fig_rounds_caption <- str_glue(
+  "**Fold changes between airplane and influent samples in the two rounds of MGS, on the samples that both rounds sequenced.** ",
+  "(A) The fold change between a typical airplane sample and a typical influent sample in each round, for relative abundance and for distinct reads at the common depth. Points are estimates and lines are 95% profile-likelihood confidence intervals. ",
+  "(B) The fold change in distinct reads divided by the fold change in relative abundance. An arrow points from the pilot round's value to the second round's. ",
+  "The genera are ordered by their fold change in relative abundance in the second round, largest first."
+)
+```
+
+The main text's fold changes are from the second round of metagenomic sequencing (MGS), whose libraries were more duplicated than the pilot round's (@fig-retained).
+Here we compare the two rounds on the samples that both sequenced.
+
+Both rounds sequenced the `r xfun::numbers_to_words(rounds_n[["airplane"]])` airplane and `r xfun::numbers_to_words(rounds_n[["influent"]])` influent samples from the pilot round's four dates, from the same nucleic-acid extraction of each sample.
+We estimated each round's fold change with the model of @fig-model-hv-and-ref, fitted to the libraries from both rounds together.
+The model has two added terms, the sequencing round and its interaction with sample type, so that the fold change can differ between the rounds.
+For distinct reads, we used the same common depth as in the main text.
+
+The fold change in distinct reads was larger in the pilot round than in the second round for every focal genus (@fig-rounds, panel A).
+For relative abundance, the rounds gave similar fold changes for most genera.
+The fold change was smaller for distinct reads than for relative abundance in both rounds, but it shrank less in the pilot round for every genus (@fig-rounds, panel B).
+
+```{r}
+#| label: fig-rounds
+#| fig-cap: !expr fig_rounds_caption
+#| fig-asp: 0.6
+
+# The genera from the smallest fold change in relative abundance in the
+# second round to the largest, which ggplot2 draws from the bottom of the
+# y-axis
+rounds_genus_order <- rounds_fold |>
+  filter(quantity == "relative_abundance", sequencing_round == "Second round") |>
+  arrange(value) |>
+  pull(genus)
+# A color for each round
+colors_round <- set_names(colors_oi[c(7, 6)], sequencing_rounds)
+theme_rounds <- theme_hgrid(font_size = 11)
+
+# Panel A. One facet per quantity, with the pilot round above the second
+# round in each row.
+panel_rounds_fold <- rounds_fold |>
+  mutate(
+    genus = factor(genus, rounds_genus_order),
+    quantity_label = factor(fold_quantities[as.character(quantity)], fold_quantities)
+  ) |>
+  ggplot(aes(
+    y = genus, color = sequencing_round, group = fct_rev(sequencing_round)
+  )) +
+  facet_wrap(vars(quantity_label)) +
+  geom_vline(xintercept = 1, color = "grey", linetype = "dashed") +
+  geom_pointrange(
+    aes(x = value, xmin = .lower, xmax = .upper),
+    position = position_dodge(width = 0.6), size = 0.3, linewidth = 0.5
+  ) +
+  scale_x_log10(breaks = 10^seq(-1, 3, by = 2), labels = scales::label_log()) +
+  scale_color_manual(values = colors_round) +
+  labs(x = "Fold change, airplane over influent", y = NULL, color = NULL) +
+  theme_rounds +
+  theme(axis.text.y = element_text(face = "italic"))
+
+# Panel B. The arrow stops short of the second round's point, so that the
+# point does not cover the arrowhead.
+panel_rounds_fraction <- rounds_fraction |>
+  mutate(genus = factor(genus, rounds_genus_order)) |>
+  ggplot(aes(y = genus)) +
+  geom_segment(
+    data = mutate(rounds_fraction_wide, genus = factor(genus, rounds_genus_order)),
+    aes(x = `Pilot round`, xend = 1.06 * `Second round`, yend = genus),
+    color = "grey50",
+    arrow = arrow(length = unit(0.06, "inches"), type = "closed")
+  ) +
+  geom_point(aes(x = fraction, color = sequencing_round), size = 1.8) +
+  scale_x_log10(
+    breaks = c(0.2, 0.5, 1), limits = c(NA, 1),
+    labels = \(x) format(x, drop0trailing = TRUE, trim = TRUE)
+  ) +
+  # Panel A's legend serves both panels
+  scale_color_manual(values = colors_round, guide = "none") +
+  labs(x = "Distinct reads over\nrelative abundance", y = NULL, color = NULL) +
+  theme_rounds +
+  # The genus names are on panel A
+  theme(axis.text.y = element_blank())
+
+panel_rounds_fold + panel_rounds_fraction +
+  plot_layout(widths = c(2.4, 1), guides = "collect") +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "top")
+```
+
+## Total nucleic-acid quantification {#sec-qubit-methods}
+
+The Qubit HS dsDNA and Qubit HS RNA assays were performed on a dedicated aliquot of each sample's extracted nucleic acid, by one of two procedures, depending on the date.
+From 2023-10-31 to 2023-12-01, we performed Qubit assays immediately after extraction, using 2 µL of undiluted sample from each replicate. (We did not obtain dsDNA measurements on 2023-10-31.) After 2023-12-01, we instead froze the dedicated aliquot immediately and performed the Qubit measurements later, in February 2024; these Qubit measurements were made weekly on a single replicate per sample type per day, using 2 µL of a 1:5 dilution of each sample (except for the RNA assay on 2024-02-22, which used 5 µL).
+
+We estimated total DNA and RNA concentrations (in ng/µL) by adjusting the measurement from the Qubit instrument for the dilution used. Out-of-range measurements were set to the manufacturer's reported detection limit for the given assay volume and likewise adjusted for dilution.
+
+## Excluded libraries of the second round {#sec-excluded-libraries}
+
+```{r}
+#| label: excluded-libraries
+
+# The two second-round libraries whose exclusion this section gives the
+# evidence for, named by what the evidence shows: a large fraction of human
+# reads, and a composition like that of the municipal libraries.
+# `libraries_excluded`, from the `data-import` chunk of the main text, also
+# lists a pilot-round library, which Methods explains by its read count.
+excluded_ids <- c(human = "R24-6706", municipal = "R24-6779")
+stopifnot(
+  setequal(
+    excluded_ids,
+    intersect(libraries_excluded$library_id, second_round$library_id)
+  )
+)
+
+# One row per library of the second round, including the two excluded ones
+# (`second_round`, from the Results section "Sample collection and
+# measurement" of the main text), with the columns that this section uses. `profiled_reads` is the
+# denominator of every fraction, `municipal` is whether the library is from an
+# influent or a sludge sample, and `two_libraries` is whether the library's
+# sample has a second library.
+excluded_round <- second_round |>
+  transmute(
+    library_id, collected_sample_id, collection_date,
+    sample_type, sample_source_plot,
+    profiled_reads = subsample_reads_cleaned,
+    municipal = sample_type != "airplane",
+    excluded = library_id %in% excluded_ids
+  ) |>
+  mutate(.by = collected_sample_id, two_libraries = n() == 2)
+
+# The text gives each excluded library's sample type and collection date in
+# typed words, so stop the render if the metadata no longer agrees: one row
+# per excluded library, in the order of `excluded_ids`
+excluded_metadata <- tibble(library_id = excluded_ids) |>
+  left_join(excluded_round, by = "library_id", relationship = "one-to-one")
+stopifnot(
+  excluded_metadata$sample_type == "airplane",
+  excluded_metadata$collection_date == as.Date(c("2023-12-04", "2023-12-22"))
+)
+
+# The outline that marks each excluded library in this section's figures: an
+# open square or circle around the library's point, in a color that no sample
+# source has
+excluded_outlines <- list(
+  geom_point(
+    data = \(d) filter(d, excluded),
+    aes(shape = library_id), size = 4.5, stroke = 0.8, color = colors_oi[7]
+  ),
+  scale_shape_manual(values = set_names(c(0, 1), excluded_ids)),
+  # Below the legend of the sample sources, where a figure has one
+  guides(shape = guide_legend(order = 2)),
+  labs(shape = "Excluded library")
+)
+```
+
+```{r}
+#| label: excluded-human-calcs
+
+# One row per library of the second round, with the library's non-ribosomal
+# reads that Kraken2 assigned to Homo sapiens or to a taxon within it
+# (`human_reads`) and those reads as a fraction of the library's profiled
+# reads (`frac`). `kraken` and `kraken_taxonomy` are from the `data-import`
+# chunk of the main text.
+human_taxid <- kraken_taxonomy |>
+  filter(rank == "species", name == "Homo sapiens") |>
+  pull(taxid)
+stopifnot(length(human_taxid) == 1)
+excluded_human <- excluded_round |>
+  left_join(
+    kraken |>
+      filter(!ribosomal, taxid == human_taxid) |>
+      select(library_id, human_reads = reads_clade),
+    by = "library_id", relationship = "one-to-one"
+  ) |>
+  mutate(
+    human_reads = replace_na(human_reads, 0),
+    frac = human_reads / profiled_reads
+  )
+# Every library has such reads, so the figure's log scale drops no library
+stopifnot(excluded_human$frac > 0)
+
+# The numbers that the text below reports.
+# The fraction in the excluded library (R24-6706), in the other library of
+# its sample, and the largest fraction in any other library of the round
+human_excluded_id <- excluded_ids[["human"]]
+human_frac_excluded <- excluded_human |>
+  filter(library_id == human_excluded_id) |>
+  pull(frac)
+human_frac_partner <- excluded_human |>
+  filter(
+    collected_sample_id == collected_sample_id[library_id == human_excluded_id],
+    library_id != human_excluded_id
+  ) |>
+  pull(frac)
+human_frac_next <- excluded_human |>
+  filter(library_id != human_excluded_id) |>
+  pull(frac) |>
+  max()
+# The sample has one other library, and the excluded library's fraction is
+# larger than that of any other library
+stopifnot(
+  length(human_frac_partner) == 1,
+  human_frac_excluded > human_frac_next
+)
+# The same numbers as the text gives them: as percentages to two significant
+# figures (`format_signif2()` is from the main text's `functions` chunk),
+# except that the largest fraction in any other library is rounded up to one
+# decimal place, because the text gives it as an upper bound ("at most")
+human_text <- list(
+  excluded_pct = format_signif2(100 * human_frac_excluded),
+  partner_pct = format_signif2(100 * human_frac_partner),
+  next_pct = ceiling(1000 * human_frac_next) / 10
+)
+```
+
+```{r}
+#| label: excluded-pca-calcs
+
+# Two principal component analyses (PCAs) of the second round's libraries,
+# one of read counts by category and one of read counts by genus. In both
+# tables of counts, one row is a library and a part of its composition
+# (`part`, a category or the taxid of a genus), with the library's profiled
+# reads in the part (`reads`).
+
+# Categories: all ribosomal reads as one category, and the non-ribosomal reads
+# by domain, with "Unclassified" for those assigned to no domain
+# (`kraken_domain_counts`, from the `comp-calcs` chunk of the main text).
+pca_category_counts <- kraken_domain_counts |>
+  semi_join(excluded_round, by = "library_id") |>
+  mutate(part = if_else(ribosomal, "Ribosomal", domain)) |>
+  summarize(.by = c(library_id, part), reads = sum(reads))
+stopifnot(
+  # These are the six categories of the main text and of @tbl-comp
+  # (`comp_domain_summed_df`, from the `comp-means` chunk of the main text),
+  # which are those of @fig-comp, panel A, with its three ribosomal
+  # categories summed
+  setequal(pca_category_counts$part, levels(comp_domain_summed_df$category)),
+  n_distinct(pca_category_counts$part) == 6,
+  # The categories hold all of each library's profiled reads
+  pca_category_counts |>
+    summarize(.by = library_id, reads = sum(reads)) |>
+    left_join(excluded_round, by = "library_id", relationship = "one-to-one") |>
+    with(reads == profiled_reads)
+)
+
+# Genera: each library's non-ribosomal reads that Kraken2 assigned to each
+# genus or to a taxon within it, for the genera of all four domains, with a
+# zero where the library has no reads of the genus. The main text has no table
+# of genus counts, so these are from its `kraken` table.
+pca_genus_counts_all <- kraken |>
+  filter(!ribosomal) |>
+  semi_join(excluded_round, by = "library_id") |>
+  inner_join(
+    kraken_taxonomy |> filter(rank == "genus") |> select(taxid),
+    by = "taxid", relationship = "many-to-one"
+  ) |>
+  select(library_id, part = taxid, reads = reads_clade) |>
+  complete(library_id, part, fill = list(reads = 0))
+# The prevalence filter keeps a genus that has at least `pca_min_reads` reads
+# in at least the fraction `pca_min_prevalence` of the libraries. The filter
+# uses every library of the round and does not use the sample sources.
+pca_min_reads <- 10
+pca_min_prevalence <- 0.1
+# One row per genus that the filter keeps
+pca_genera_kept <- pca_genus_counts_all |>
+  summarize(.by = part, prevalence = mean(reads >= pca_min_reads)) |>
+  filter(prevalence >= pca_min_prevalence)
+pca_genus_counts <- pca_genus_counts_all |>
+  semi_join(pca_genera_kept, by = "part")
+# Added to every genus count before the logarithm, because some are zero. No
+# category count is zero, so the categories need no pseudocount.
+pca_pseudocount <- 0.5
+stopifnot(pca_category_counts$reads > 0)
+
+# PCA of the centered log-ratio (CLR) transform of the counts in `counts`
+# plus `pseudocount`. The CLR of a library is the log of each part's count
+# minus the mean of the logs over the library's parts. The PCA centers each
+# part across the libraries and does not scale it. Returns the libraries'
+# scores on the first two components, as one row per library with the columns
+# of `excluded_round`, and the fraction of the variance on each of the two
+# components.
+clr_pca <- function(counts, pseudocount = 0) {
+  # A matrix with a row per library and a column per part
+  count_matrix <- counts |>
+    pivot_wider(names_from = part, values_from = reads) |>
+    column_to_rownames("library_id") |>
+    as.matrix()
+  stopifnot(
+    setequal(rownames(count_matrix), excluded_round$library_id),
+    !anyNA(count_matrix),
+    count_matrix + pseudocount > 0
+  )
+  logs <- log(count_matrix + pseudocount)
+  clr <- logs - rowMeans(logs)
+  pca <- prcomp(clr, center = TRUE, scale. = FALSE)
+  list(
+    scores = as_tibble(pca$x[, c("PC1", "PC2")], rownames = "library_id") |>
+      inner_join(
+        excluded_round,
+        by = "library_id", relationship = "one-to-one", unmatched = "error"
+      ),
+    variance_frac = (pca$sdev^2 / sum(pca$sdev^2))[1:2]
+  )
+}
+pca_category <- clr_pca(pca_category_counts)
+pca_genus <- clr_pca(pca_genus_counts, pca_pseudocount)
+
+# The numbers that the figure's caption reports: the genera that the filter
+# keeps, and the filter's prevalence as a percentage
+pca_text <- list(
+  n_genera_kept = format(nrow(pca_genera_kept), big.mark = ","),
+  min_prevalence_pct = 100 * pca_min_prevalence
+)
+
+# The text says in typed words where R24-6779 falls in each analysis,
+# relative to two groups of libraries: the municipal libraries and the other
+# airplane libraries. The checks below stop the render if a statement no
+# longer holds. The sign of a component is arbitrary, so each check compares
+# a score with the range of a group's scores and not with zero.
+id_municipal <- excluded_ids[["municipal"]]
+pca_municipal_ids <- excluded_round |> filter(municipal) |> pull(library_id)
+pca_airplane_ids <- excluded_round |>
+  filter(!municipal, library_id != id_municipal) |>
+  pull(library_id)
+# A library's score on one component, as a vector named by library
+pca_scores <- function(pca, component) {
+  deframe(select(pca$scores, library_id, all_of(component)))
+}
+# Whether the score `x` is within the range of the scores `group`
+within_range <- function(x, group) min(group) <= x & x <= max(group)
+category_pc1 <- pca_scores(pca_category, "PC1")
+category_pc2 <- pca_scores(pca_category, "PC2")
+genus_pc1 <- pca_scores(pca_genus, "PC1")
+stopifnot(
+  # Categories: R24-6779 is within the range of the municipal libraries on
+  # both components, and outside the range of the other airplane libraries on
+  # the first component, so it falls among the municipal libraries
+  within_range(category_pc1[[id_municipal]], category_pc1[pca_municipal_ids]),
+  within_range(category_pc2[[id_municipal]], category_pc2[pca_municipal_ids]),
+  !within_range(category_pc1[[id_municipal]], category_pc1[pca_airplane_ids]),
+  # Genera, first component: R24-6779 is outside the range of each group and
+  # within the range of the two groups together, so it is between them
+  !within_range(genus_pc1[[id_municipal]], genus_pc1[pca_municipal_ids]),
+  !within_range(genus_pc1[[id_municipal]], genus_pc1[pca_airplane_ids]),
+  within_range(
+    genus_pc1[[id_municipal]],
+    genus_pc1[c(pca_municipal_ids, pca_airplane_ids)]
+  )
+)
+# One row per analysis and sample with two libraries: the distance between
+# the two libraries' scores on the first component (`gap`), and whether the
+# sample is that of R24-6779
+pca_sample_gaps <- bind_rows(
+  .id = "analysis",
+  category = pca_category$scores,
+  genus = pca_genus$scores
+) |>
+  filter(two_libraries) |>
+  summarize(
+    .by = c(analysis, collected_sample_id),
+    gap = abs(diff(PC1)),
+    has_excluded = id_municipal %in% library_id
+  )
+# In each analysis, the sample of R24-6779 has the largest gap
+stopifnot(
+  pca_sample_gaps |>
+    slice_max(gap, n = 1, by = analysis) |>
+    pull(has_excluded)
+)
+
+fig_excluded_pca_caption <- str_glue(
+  "**Principal component analysis (PCA) of the taxonomic composition of the second round's libraries.** ",
+  "Each point is one library, and a gray line joins the two libraries of a sample. ",
+  "The two excluded libraries are outlined. ",
+  "(A) PCA of each library's profiled reads in the six categories of @tbl-comp. ",
+  "(B) PCA of each library's non-ribosomal reads by genus, for the {pca_text$n_genera_kept} genera with at least {pca_min_reads} reads in at least {pca_text$min_prevalence_pct}% of the libraries, after adding a pseudocount of {pca_pseudocount}. ",
+  "Counts were transformed with the centered log-ratio transform, and each category or genus was centered but not scaled."
+)
+```
+
+Two airplane libraries of the second round showed signs of contamination or mislabeling.
+Each differed in composition from the round's other airplane libraries, including the other library of the same sample.
+In the first, a library of the 2023-12-04 sample (R24-6706), `r human_text$excluded_pct`% of the profiled reads were non-ribosomal reads assigned to *Homo sapiens*, against `r human_text$partner_pct`% in the sample's other library and at most `r human_text$next_pct`% in any other library of the round (@fig-excluded-human).
+The second, a library of the 2023-12-22 sample (R24-6779), fell among the municipal libraries in a principal component analysis (PCA) of domain-level composition, and between the municipal and the other airplane libraries in a PCA of genus-level composition (@fig-excluded-pca).
+In both analyses, the two libraries of this sample were farther apart on the first component than the two libraries of any other sample.
+
+```{r}
+#| label: fig-excluded-human
+#| fig-cap: "**Fraction of human reads in each library of the second round.** Each point is one library, and a line joins the two libraries of a sample. The y-axis (log scale) shows the fraction of the library's profiled reads that are non-ribosomal reads assigned to *Homo sapiens*. The two excluded libraries are outlined."
+#| fig-asp: 0.55
+
+# `excluded_human` is from the `excluded-human-calcs` chunk. One panel per
+# sample source, so that a line joins only the libraries of one sample.
+excluded_human |>
+  ggplot(aes(collection_date, frac)) +
+  facet_grid(cols = vars(sample_source_plot)) +
+  theme_hgrid(11) +
+  scale_x_date(
+    breaks = as.Date(c("2023-11-01", "2023-12-01")),
+    labels = label_month_day
+  ) +
+  scale_y_log10(
+    breaks = 10^(-4:0),
+    labels = \(x) str_c(100 * x, "%")
+  ) +
+  expand_limits(y = 1) +
+  scale_color_manual(values = colors_sample_source_plot, guide = "none") +
+  labs(x = "Collection date", y = "Fraction of profiled reads") +
+  geom_line(
+    data = \(d) filter(d, two_libraries),
+    aes(group = collected_sample_id, color = sample_source_plot), alpha = 0.6
+  ) +
+  geom_point(aes(color = sample_source_plot), size = 1.2, alpha = 0.8) +
+  # `excluded_outlines` is from the `excluded-libraries` chunk
+  excluded_outlines +
+  theme(legend.position = "bottom", legend.justification = "center")
+```
+
+```{r}
+#| label: fig-excluded-pca
+#| fig-cap: !expr fig_excluded_pca_caption
+#| fig-asp: 1.1
+
+# One panel: the libraries' scores on the first two components of one PCA
+# (`pca`, as `clr_pca()` of the `excluded-pca-calcs` chunk returns it)
+plot_excluded_pca <- function(pca, title) {
+  axis_title <- function(component) {
+    variance_pct <- format_signif2(100 * pca$variance_frac[component])
+    str_glue("Component {component} ({variance_pct}% of variance)")
+  }
+  pca$scores |>
+    ggplot(aes(PC1, PC2)) +
+    theme_cowplot(11) +
+    # The same scale on both axes, so that distances in the panel are
+    # proportional to distances between the libraries' scores
+    coord_fixed() +
+    scale_color_manual(
+      values = colors_sample_source_plot, guide = guide_legend(order = 1)
+    ) +
+    labs(
+      title = title, x = axis_title(1), y = axis_title(2),
+      color = "Sample source"
+    ) +
+    theme(plot.title = element_text(face = "plain", size = rel(1))) +
+    geom_line(
+      data = \(d) filter(d, two_libraries),
+      aes(group = collected_sample_id), color = "grey50", linewidth = 0.3
+    ) +
+    geom_point(aes(color = sample_source_plot), size = 1.6, alpha = 0.8) +
+    # `excluded_outlines` is from the `excluded-libraries` chunk
+    excluded_outlines
+}
+plot_excluded_pca(pca_category, "Categories") /
+  plot_excluded_pca(pca_genus, "Genera") +
+  plot_layout(guides = "collect") +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+::: {.content-visible when-format="pdf"}
+\clearpage
+:::
+
+## Supplemental tables
+
+```{r}
+#| label: tbl-model-estimates
+#| tbl-cap: "**Estimated fold changes in airplane wastewater versus municipal influent for the human-virus genera and comparison taxa of @fig-model-hv-and-ref.** Each estimate is the odds ratio between a typical airplane sample and a typical influent sample, from a binomial mixed model fitted to each taxon with the lme4 package: for relative abundance and, for the human viruses, for distinct reads at a common depth. The table shows the estimate and 50% and 95% profile-likelihood confidence intervals."
+#| tbl-pos: "H"
+fold_intervals |>
+  filter(.width %in% c(.50, .95)) |>
+  arrange(taxon_type_detail, desc(value_relative_abundance), quantity) |>
+  mutate(
+    across(c(value, .lower, .upper), \(x) signif(x, 2)),
+    interval = str_glue(
+      "({map_chr(.lower, format_signif2)}, {map_chr(.upper, format_signif2)})"
+    ),
+    .width = str_glue("{100*.width}% interval"),
+    Quantity = fold_quantities[as.character(quantity)]
+  ) |>
+  select(
+    taxon_type_detail,
+    Taxon = taxon_name_plot,
+    Quantity,
+    Estimate = value,
+    .width,
+    interval
+  ) |>
+  pivot_wider(names_from = .width, values_from = interval) |>
+  group_by(taxon_type_detail) |>
+  gt() |>
+  fmt_number(n_sigfig = 2) |>
+  # `is_italic_taxon()` is from the `functions` chunk of the main text
+  tab_style(
+    style = cell_text(style = "italic"),
+    locations = cells_body(columns = Taxon, rows = is_italic_taxon(Taxon))
+  ) |>
+  gt_base_styling()
+```
+
+```{r}
+#| label: tbl-comp
+#| tbl-cap: "**Average taxonomic composition by sample source, for the samples shown in @fig-comp.** The table shows the average fractions across samples from each sample source, after averaging the replicate libraries of each sample. The first group of rows gives fractions of the reads profiled with Kraken2 (panel A), and the second gives fractions of the non-ribosomal reads assigned to a viral family (panel B). \"Ribosomal\" includes any reads identified as ribosomal, regardless of how Kraken2 classified them, and so sums the figure's three ribosomal categories. The other categories of the first group count only non-ribosomal reads; \"Unclassified\" reads were not assigned to any of the four domains."
+#| tbl-pos: "H"
+
+# The mean of each category over the collected samples of each sample source,
+# from the tables of the `comp-samples` and `comp-means` chunks. The rows are
+# in the order that the composition figure stacks the categories from the
+# bottom of a bar, and the columns are in the order of its bars.
+bind_rows(
+  .id = "panel",
+  "Fraction of profiled reads" = comp_domain_summed_df,
+  "Fraction of reads assigned to a viral family" = comp_family_df
+) |>
+  summarize(
+    .by = c(panel, sample_source_plot, category),
+    frac = mean(frac)
+  ) |>
+  arrange(panel, category) |>
+  # `names_sort` puts the columns in the order of the factor's levels
+  pivot_wider(
+    names_from = sample_source_plot, values_from = frac, names_sort = TRUE
+  ) |>
+  # The names of the viral families and of the class Leviviricetes in
+  # italics, as in the figure's legend
+  mutate(
+    Category = str_replace(category, "\\w+(viridae|viricetes)$", "*\\0*"),
+    .keep = "unused", .after = panel
+  ) |>
+  group_by(panel) |>
+  gt() |>
+  fmt_number(n_sigfig = 2) |>
+  fmt_markdown(columns = Category) |>
+  gt_base_styling()
+```
+
+```{r}
+#| label: tbl-sampling
+#| tbl-cap: "**Samples and libraries analyzed from the second sequencing round, by sample source.** A sample is one sample source on one collection date. We sequenced one or both processing replicates of each sample, with one library per replicate. The two excluded airplane libraries are not counted, so the two samples they came from count as samples with one library."
+#| tbl-pos: "H"
+
+# `libraries_ts` has the second round's libraries without the excluded ones.
+libraries_ts |>
+  # One row per sample
+  count(sample_source_plot, collection_date, name = "n_libraries") |>
+  summarize(
+    .by = sample_source_plot,
+    first_date = min(collection_date),
+    last_date = max(collection_date),
+    total = n(),
+    two_libraries = sum(n_libraries == 2),
+    libraries = sum(n_libraries)
+  ) |>
+  arrange(sample_source_plot) |>
+  rename(sample_source = sample_source_plot) |>
+  rename_with(\(x) janitor::make_clean_names(x, "sentence")) |>
+  gt() |>
+  # The two counts of samples share one header, which keeps the columns
+  # narrow enough for the table to fit the page.
+  tab_spanner(label = "Samples", columns = c(Total, `Two libraries`)) |>
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_column_spanners()
+  ) |>
+  gt_base_styling()
+```
+
+::: {.content-visible when-format="pdf"}
+\clearpage
+:::
+
+## Supplemental figures
+
+```{r}
+#| label: fig-ref
+#| fig-cap: "**Relative abundances of human-associated taxa (A) and sewer-associated bacteria (B) in airplane and municipal wastewater over the sampling period.** Each point is one sample. Where a sample was sequenced in two replicate libraries, the point is the mean of the two libraries' relative abundances. The y-axis (log scale) shows the fraction of all reads in the random subsample that yielded a non-ribosomal match to the taxon. Ribosomal reads were excluded from the numerator to control for variable ribodepletion efficiency. Open points mark samples with no reads assigned to the taxon, drawn at half the taxon's smallest non-zero value."
+#| fig-asp: 1.2
+#| out-width: "82%"
+#| fig-pos: "H"
+
+# One row per collected sample and taxon. `ref_libraries` is from the
+# `taxon-counts` chunk of the main text, and the libraries of a sample are
+# averaged as in the main text's human-virus figure (@fig-hv).
+ref_df <- ref_libraries |>
+  summarize(
+    .by = c(
+      collected_sample_id, collection_date, sample_type, sample_source_plot,
+      taxid, association, taxon_name_plot
+    ),
+    frac = mean(count / denominator)
+  )
+
+# One panel per group of taxa, with the same y-axis range in both. The lower
+# limit is where `plot_time_series()`, from the `functions` chunk of the main
+# text, draws the zeros of the taxon with the smallest non-zero value.
+ref_y_limits <- c(min(ref_df$frac[ref_df$frac > 0]) / 2, max(ref_df$frac))
+ref_panels <- c(human = "Human-associated taxa", sewer = "Sewer-associated taxa") |>
+  imap(\(title, assoc) {
+    ref_df |>
+      filter(association == assoc) |>
+      plot_time_series(ncol = 1) +
+      expand_limits(y = ref_y_limits) +
+      ggtitle(title)
+  })
+ref_panels$human + (ref_panels$sewer + labs(y = NULL)) +
+  plot_layout(guides = "collect") +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: sample-sd-caption
+
+# `sample_sds`, `sd_alpha` and `sd_n_genera` are from the `sample-sds` chunk
+# of the main text. A sentence naming the fits whose SDs could not be
+# profiled:
+sample_sds_unprofiled <- sample_sds |>
+  filter(is.na(.lower)) |>
+  distinct(genus, quantity) |>
+  mutate(text = str_glue(
+    "*{genus}* in {str_to_lower(fold_quantities[as.character(quantity)])}"
+  ))
+sample_sds_unprofiled_text <- if (nrow(sample_sds_unprofiled) == 0) {
+  ""
+} else {
+  str_glue(
+    "The intervals could not be computed for ",
+    "{knitr::combine_words(sample_sds_unprofiled$text)}. "
+  )
+}
+fig_sample_sd_caption <- str_glue(
+  "**Variation among the collected samples of each sample type, for the {sd_n_genera} focal genera of human viruses.** ",
+  "Points are the standard deviations (SDs) among airplane samples and among influent samples, on the logit scale, from the models of @fig-model-hv-and-ref (relative abundance) and @fig-detection (distinct reads at the common depth). ",
+  "Lines are 95% profile-likelihood confidence intervals. ",
+  "{sample_sds_unprofiled_text}",
+  "The top axis gives each SD as a geometric SD: the factor by which a sample one SD above its sample type's typical (median) sample exceeds the typical sample. ",
+  "An asterisk marks a genus whose two SDs differ (likelihood-ratio test, adjusted *P* value below {sd_alpha}). ",
+  "The genera are ordered by their fold change in relative abundance, largest first."
+)
+```
+
+```{r}
+#| label: fig-sample-sd
+#| fig-cap: !expr fig_sample_sd_caption
+#| fig-asp: 0.6
+#| fig-pos: "H"
+
+# The genera from the smallest fold change in relative abundance to the
+# largest, which ggplot2 draws from the bottom of the y-axis
+sample_sd_genus_order <- fold_estimates |>
+  filter(taxon_type_detail == "Human virus") |>
+  arrange(value) |>
+  pull(taxon_name_plot) |>
+  as.character()
+sample_sd_gsd_breaks <- c(1, 3, 10, 30, 100)
+sample_sds_plot <- sample_sds |>
+  mutate(
+    genus = factor(genus, sample_sd_genus_order),
+    quantity_label = factor(fold_quantities[as.character(quantity)], fold_quantities)
+  )
+sample_sds_plot |>
+  # Airplane above influent in each row
+  ggplot(aes(
+    x = sd, y = genus, color = sample_type, shape = sample_type,
+    group = fct_rev(sample_type)
+  )) +
+  facet_wrap(vars(quantity_label)) +
+  # A fit without intervals has missing limits, which leave its lines undrawn
+  geom_linerange(
+    aes(xmin = .lower, xmax = .upper),
+    position = position_dodge(width = 0.6), linewidth = 0.5, na.rm = TRUE
+  ) +
+  geom_point(position = position_dodge(width = 0.6), size = 1.8) +
+  geom_text(
+    data = sample_sds_plot |> filter(differs) |> distinct(genus, quantity_label),
+    aes(y = genus, x = Inf, label = "*"),
+    inherit.aes = FALSE, size = 5, hjust = 1, vjust = 0.75
+  ) +
+  scale_x_continuous(
+    sec.axis = sec_axis(
+      exp, name = "Geometric SD",
+      breaks = sample_sd_gsd_breaks, labels = sample_sd_gsd_breaks
+    )
+  ) +
+  scale_color_manual(values = colors_sample_type[sample_sd_types], breaks = sample_sd_types) +
+  scale_shape_manual(values = shapes_sample_type[sample_sd_types], breaks = sample_sd_types) +
+  labs(
+    x = "SD among collected samples (logit scale)", y = NULL,
+    color = NULL, shape = NULL
+  ) +
+  theme_hgrid(font_size = 11) +
+  theme(axis.text.y = element_text(face = "italic"), legend.position = "top")
+```
+
+```{r}
+#| label: hv-extended
+
+# The genera of @fig-detection that @fig-hv does not show: those selected in
+# the main text's `genus-detection` chunk, apart from the focal genera
+hv_extended_taxa <- genus_selected |>
+  filter(!genus %in% focal_hv_genera) |>
+  select(taxid, name = genus)
+# One row per collected sample and genus, made as `hv_df` of @fig-hv is: from
+# the library counts of `hv_library_counts()`, with the libraries of a sample
+# averaged
+hv_extended_df <- hv_library_counts(hv_extended_taxa) |>
+  summarize(
+    .by = c(
+      collected_sample_id, collection_date, sample_type, sample_source_plot,
+      taxid, taxon_name_plot
+    ),
+    frac = mean(count / denominator)
+  )
+fig_hv_extended_caption <- str_glue(
+  "**Relative abundances over the sampling period of the {xfun::numbers_to_words(nrow(hv_extended_taxa))} genera of human viruses in @fig-detection that are not shown in @fig-hv.** ",
+  "Each point is one sample. ",
+  "Where a sample was sequenced in two replicate libraries, the point is the mean of the two libraries' relative abundances. ",
+  "The y-axis (log scale) shows relative abundance, defined as the number of human-virus reads in the genus, without removing duplicates, divided by total reads sequenced. ",
+  "Open points mark samples with no human-virus reads in the genus, drawn at half the genus's smallest non-zero value."
+)
+```
+
+```{r}
+#| label: fig-hv-extended
+#| fig-cap: !expr fig_hv_extended_caption
+#| fig-asp: 1.2
+#| out-width: "88%"
+#| fig-pos: "H"
+plot_time_series(hv_extended_df)
+```
+
+```{r}
+#| label: fig-qubit
+#| fig-cap: "**Airplane wastewater yielded more dsDNA but less RNA than municipal wastewater on nearly every collection date.** Samples collected on or after December 4 (indicated by the gray region) were measured with a different protocol which yielded higher concentration estimates; however, the differences between sample sources (panel A, concentration in ng/µL) and the RNA:dsDNA ratios (panel B) remained similar. Panel C shows the distribution of these ratios within each sample source, with one point per processing replicate."
+#| fig-width: 10
+#| fig-asp: 0.8
+#| warning: false
+#| fig-pos: "H"
+
+## Plot showing individual DNA and RNA measurements
+qubit_plot <- qubit |>
+  left_join(meta_processed, by = "processed_sample_id") |>
+  filter(
+    collection_date >= as.Date("2023-10-31"),
+    collection_date <= as.Date("2024-01-01"),
+    sample_source != "NEG"
+  )
+# Collection date denoting the start of the 2024 measurements, for marking batch effect
+date_measure_2024 <- qubit_plot |>
+  filter(measurement_year == "2024") |>
+  pull(collection_date) |>
+  min()
+
+p_traj <- qubit_plot |>
+  ggplot(aes(collection_date, conc_sample_oor, color = sample_source_plot)) +
+  theme(panel.spacing.x = unit(5, "mm")) +
+  facet_wrap(~assay) +
+  scale_color_manual(values = colors_sample_source_plot) +
+  scale_x_date(labels = label_month_day) +
+  scale_y_log10() +
+  labs(
+    x = "Collection date",
+    # y = "Concentration (ng/μL)",
+    # Standard R pdf device has issue with unicode μ, so use R expression instead
+    y = expression("Concentration (ng/"*mu*"L)"),
+    color = "Sample source",
+  ) +
+  annotate("rect",
+    xmin = date_measure_2024 - 1,
+    xmax = as.Date(Inf),
+    ymin = 0,
+    ymax = Inf,
+    fill = "grey95"
+  ) +
+  geom_point()
+
+## Plots showing ratio of RNA to DNA.
+qubit_wide <- qubit_plot |>
+  select(processed_sample_id, measurement_year, na_type, conc_sample_oor) |>
+  pivot_wider(names_from = na_type, values_from = conc_sample_oor) |>
+  mutate(rna_dna = RNA / dsDNA) |>
+  left_join(meta_processed, by = "processed_sample_id") |>
+  filter(
+    sample_source %in% c("BOS", "DCS", "DNI", "DSI")
+  )
+# NOTE: October 31 is missing DNA measurements
+stopifnot(identical(
+  qubit_wide |> filter(is.na(rna_dna)) |> pull(collection_date) |> unique(),
+  as.Date("2023-10-31")
+))
+qubit_wide <- qubit_wide |> filter(collection_date != as.Date("2023-10-31"))
+
+p_ratio_traj <- qubit_wide |>
+  ggplot(aes(collection_date, rna_dna, color = sample_source_plot)) +
+  # theme(legend.position = "bottom") +
+  scale_color_manual(values = colors_sample_source_plot) +
+  scale_x_date(labels = label_month_day) +
+  scale_y_log10() +
+  labs(
+    x = "Collection date",
+    y = "Ratio of RNA to dsDNA",
+    color = "Sample source",
+  ) +
+  annotate("rect",
+    xmin = date_measure_2024 - 1,
+    xmax = as.Date(Inf),
+    ymin = 0,
+    ymax = Inf,
+    fill = "grey95"
+  ) +
+  geom_point()
+
+p_ratio_dist <- qubit_wide |>
+  ggplot(aes(
+    y = sample_source_plot, x = rna_dna,
+    color = sample_source_plot,
+    fill = sample_source_plot,
+    )
+  ) +
+  theme(legend.position = "none") +
+  # Reversed, so that the sources read from the top in the order of the legend
+  scale_y_discrete(limits = rev) +
+  scale_color_manual(values = colors_sample_source_plot) +
+  scale_fill_manual(values = colors_sample_source_plot) +
+  scale_x_log10() +
+  labs(
+    y = "Sample source",
+    x = "Ratio of RNA to dsDNA",
+  ) +
+  ggdist::stat_dots()
+
+p_traj / (p_ratio_traj + p_ratio_dist) +
+  plot_annotation(tag_levels = "A") +
+  plot_layout(
+    guides = "collect"
+  )
+```
