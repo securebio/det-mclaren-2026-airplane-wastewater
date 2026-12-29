@@ -1,0 +1,21 @@
+{
+    "mode": "run",
+    "platform": "illumina",
+    "base_dir": "s3://<bucket>/<base_path>/mclaren2026.1/BCL-PR-2025-08-11-a/run",
+    "ref_dir": "s3://<bucket>/20261002/output",
+    "sample_sheet": "<local>/samplesheet.csv",
+    "adapters": "<local>/adapters.fasta",
+    "sortmerna_prefix": "s3://<bucket>/<base_path>/sortmerna-index/smr7.0.0_db4.3.4_sensitive",
+    "sortmerna_ref": "s3://<bucket>/<base_path>/sortmerna-index/smr7.0.0_db4.3.4_sensitive/smr_v4.3_sensitive_db.fasta",
+    "sortmerna_index_dir": "s3://<bucket>/<base_path>/sortmerna-index/smr7.0.0_db4.3.4_sensitive/idx",
+    "n_reads_profile": 1000000,
+    "bt2_score_threshold": 20,
+    "bracken_threshold": 1,
+    "random_seed": "17310",
+    "taxid_artificial": "81077",
+    "queue": "<queue>",
+    "trace_timestamp": "2026-10-18_22-22-01",
+    "rust_tools_version": "5a5682349a7faf76",
+    "db_download_timeout": 1200,
+    "batch_job_role": ""
+}

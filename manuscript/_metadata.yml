@@ -1,0 +1,189 @@
+# Options shared by the documents in this directory: index.qmd, main.qmd and
+# supplement.qmd. Quarto merges this file into each document's own header.
+title: "Time-matched comparison of composite airplane wastewater and municipal wastewater for metagenomic viral surveillance"
+author:
+  - name: Michael R. McLaren
+    email: mike@securebio.org
+    orcid: 0000-0003-1575-473X
+    affiliations:
+      - ref: securebio
+      - ref: mit
+    corresponding: true
+  - name: Olivia S. Hershey
+    orcid: 0000-0002-6987-6217
+    affiliations:
+      - ref: securebio
+      - ref: mit
+  - name: Ari N. Machtinger
+    affiliations:
+      - ref: securebio
+      - ref: mit
+  - name: Daniel P. Rice
+    orcid: 0000-0002-9509-2694
+    affiliations:
+      - ref: securebio
+  - name: Michael J. Tisza
+    orcid: 0000-0003-1168-1617
+    affiliations:
+      - ref: securebio
+  - name: Alexandra M. Simas
+    orcid: 0000-0003-0242-1442
+    affiliations:
+      - ref: ginkgo
+  - name: Cindy R. Friedman
+    affiliations:
+      - ref: cdc
+  - name: Dawn Gratalo
+    affiliations:
+      - ref: ginkgo
+  - name: Casandra W. Philipson
+    affiliations:
+      - ref: ginkgo
+  - name: William J. Bradshaw
+    orcid: 0000-0002-7345-3866
+    affiliations:
+      - ref: securebio
+      - ref: mit
+affiliations:
+  - id: securebio
+    name: SecureBio
+    city: Cambridge
+    state: MA
+    country: USA
+  - id: mit
+    name: Media Laboratory, Massachusetts Institute of Technology
+    city: Cambridge
+    state: MA
+    country: USA
+  - id: ginkgo
+    name: Ginkgo Bioworks
+    city: Boston
+    state: MA
+    country: USA
+  - id: cdc
+    name: Centers for Disease Control and Prevention
+    city: Atlanta
+    state: GA
+    country: USA
+date: today
+categories: [ ]
+draft: false
+bibliography: references.bib
+# ASM's numbered citation style, from the Citation Style Language project's
+# repository, https://github.com/citation-style-language/styles, with one
+# change, which is marked in the file
+csl: american-society-for-microbiology.csl
+execute:
+  echo: false
+  warning: true
+  cache: false
+knitr:
+  opts_chunk:
+    message: false
+# Format options that apply to all output types
+toc: true
+number-sections: false
+fig-dpi: 300
+fig-width: 8
+fig-asp: 0.618
+df-print: kable
+html-table-processing: none
+format:
+  html:
+    toc-depth: 1
+    fig-format: svg
+    keep-md: false
+    embed-resources: true
+  pdf:
+    # The layout of ASM's LaTeX template for research papers,
+    # https://www.overleaf.com/latex/templates/latex-template-for-research-and-review-papers-in-asm-journals/kvdbthwnzcwn
+    # asmarticle.cls and the logo it prints on the first page are in this
+    # directory, with the class's source files, asm.dtx and asm.ins, because
+    # asm.ins asks that the logo be distributed only together with them.
+    # The class sets the page layout, fonts, line numbers, title
+    # block, headings and captions.
+    documentclass: asmarticle
+    # The class loads packages that are for pdfLaTeX (inputenc, mathpazo).
+    pdf-engine: pdflatex
+    # Without the next two options, Quarto's template replaces the class's
+    # font (Palatino) with Latin Modern, and its paragraph indent and spacing
+    # with the parskip package's.
+    fontfamily: mathpazo
+    indent: true
+    # The template has no table of contents, and the class's headings do not
+    # write entries for one.
+    toc: false
+    fig-format: pdf
+    # The class's link colors. Quarto's template sets the colors after the
+    # class does, with other defaults for citations and URLs.
+    colorlinks: true
+    linkcolor: blue
+    citecolor: blue
+    urlcolor: blue
+    # The title block, in the class's commands
+    template-partials:
+      - title.tex
+    # Caption labels as in the template: "FIG 1" and "TABLE 1"
+    crossref:
+      fig-title: FIG
+      tbl-title: TABLE
+    include-in-header:
+      text: |
+        % The class makes the figure and table numbers bold by putting
+        % \textbf in \thefigure and \thetable. That also makes the number
+        % bold in every cross-reference in the text, and puts \textbf in the
+        % labels of the .aux file, which render-submission.sh reads the
+        % numbers from. So make the caption's label bold instead.
+        \makeatletter
+        \renewcommand{\thefigure}{\arabic{figure}}
+        \renewcommand{\thetable}{\arabic{table}}
+        \renewcommand{\fnum@figure}{\textbf{\figurename~\thefigure}}
+        \renewcommand{\fnum@table}{\textbf{\tablename~\thetable}}
+        \makeatother
+        % The class prints ASM's logo at the top of the first page. Leave it
+        % out, because ASM does not ask authors to include it.
+        \makeatletter
+        \patchcmd{\@maketitle}%
+          {\includegraphics[scale=2.1]{journals_logo_w_asm_logo_stacked_(1).jpg}}%
+          {}{}{\PatchFailed}
+        \makeatother
+        % The class sets captions in the text's 12 pt type, with lines 18 pt
+        % apart. Published AEM articles set captions smaller than the text
+        % (7.5 pt beside 9 pt), so set them in 10 pt type, 15 pt apart.
+        \makeatletter
+        \newcommand{\shrinkcaption}[2]{%
+          \patchcmd{#1}{\normalsize}{\fontsize{10}{10}\selectfont}{}{\PatchFailed}%
+          \patchcmd{#2}{\baselineskip=18pt}{\baselineskip=15pt}{}{\PatchFailed}%
+          \patchcmd{#2}{\baselineskip=18pt}{\baselineskip=15pt}{}{\PatchFailed}}
+        \shrinkcaption{\nifigcaption}{\nifigmakecaption}
+        \shrinkcaption{\nitabcaption}{\nitabmakecaption}
+        \makeatother
+        % The class typesets figures and tables where they are in the text,
+        % so a page break can fall between a figure and its caption, and a
+        % figure that does not fit leaves the rest of its page empty. Make
+        % them floats again, still with the class's captions. The flafter
+        % package keeps a float from being placed before its position in the
+        % text, such as above the heading of its section.
+        % A float cannot be split between pages, so the figures that would be
+        % taller than a page with their captions have an `out-width`.
+        \usepackage{flafter}
+        \makeatletter
+        \renewenvironment{figure}[1][htbp]{%
+          \@float{figure}[#1]\refstepcounter{figure}\let\caption\nifigcaption}{%
+          \end@float}
+        % The class's line spacing of 1.5 also spreads the rows of a table,
+        % and makes the supplement's longest table taller than a page, so set
+        % the spacing of tables here. It comes after \@float, which resets it.
+        \renewenvironment{table}[1][htbp]{%
+          \@float{table}[#1]\setstretch{1.2}%
+          \refstepcounter{table}\let\caption\nitabcaption}{%
+          \end@float}
+        \makeatother
+        % The class sets code in its sans-serif font, Computer Modern Sans.
+        % In the class's font encoding (T1), that font is scalable only where
+        % the cm-super package is installed; elsewhere TeX makes a bitmap of
+        % it, and the microtype package, which the class loads, then stops
+        % the build. Latin Modern Sans has the same design and is scalable.
+        \renewcommand{\sfdefault}{lmss}
+        % The prime of 5′ and 3′, which pdfLaTeX has no definition for
+        \DeclareUnicodeCharacter{2032}{\ensuremath{'}}

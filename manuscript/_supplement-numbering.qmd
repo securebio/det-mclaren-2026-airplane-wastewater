@@ -1,0 +1,13 @@
+```{=latex}
+\clearpage
+% Switch figure and table numbering to supplemental "S" style for everything
+% that follows (Fig. S1, Table S1, ...). Cross-references to these items
+% resolve automatically via the LaTeX counters. \theHfigure and \theHtable
+% name the targets of links, so that a link to Fig. S1 does not go to Fig. 1.
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{S\arabic{table}}
+```

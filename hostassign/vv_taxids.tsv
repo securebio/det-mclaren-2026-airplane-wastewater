@@ -1,0 +1,1468 @@
+taxid	tax_name	rank
+10239	Viruses	acellular root
+10240	Poxviridae	family
+10241	Chordopoxvirinae	subfamily
+10242	Orthopoxvirus	genus
+10245	Orthopoxvirus vaccinia	species
+10260	Avipoxvirus	genus
+10293	Alphaherpesvirinae	subfamily
+10294	Simplexvirus	genus
+10298	Human alphaherpesvirus 1	no rank
+10319	Varicellovirus	genus
+10326	Equid alphaherpesvirus 1	no rank
+10357	Betaherpesvirinae	subfamily
+10358	Cytomegalovirus	genus
+10359	Human betaherpesvirus 5	no rank
+10372	Human betaherpesvirus 7	no rank
+10374	Gammaherpesvirinae	subfamily
+10375	Lymphocryptovirus	genus
+10376	human gammaherpesvirus 4	no rank
+10404	Hepadnaviridae	family
+10405	Orthohepadnavirus	genus
+10406	Ground squirrel hepatitis virus	no rank
+10407	Hepatitis B virus	no rank
+10437	Avihepadnavirus	genus
+10497	African swine fever virus	no rank
+10508	Adenoviridae	family
+10509	Mastadenovirus	genus
+10515	Human adenovirus 2	no rank
+10524	Human adenovirus 41	no rank
+10533	Human adenovirus 1	no rank
+10534	Human adenovirus 6	no rank
+10561	Xipapillomavirus 1	species
+10589	Human papillomavirus type 41	serotype
+10594	human papillomavirus 47	serotype
+10605	human papillomavirus 14	serotype
+10606	Human papillomavirus 15	serotype
+10607	Human papillomavirus 17	serotype
+10616	human papillomavirus 49	serotype
+10617	Human papillomavirus 4	serotype
+10780	Parvoviridae	family
+10803	Dependoparvovirus	genus
+10804	adeno-associated virus 2	no rank
+10882	Orthoreovirus	genus
+10886	Mammalian orthoreovirus 3 Dearing	no rank
+10912	Rotavirus	genus
+10913	Porcine rotavirus	no rank
+10927	Bovine rotavirus	no rank
+10941	Human rotavirus A	no rank
+10942	Human rotavirus B	no rank
+10943	Human rotavirus C	no rank
+10967	Porcine rotavirus A	no rank
+10968	Porcine rotavirus C	no rank
+10979	Aquareovirus	genus
+10993	Birnaviridae	family
+10995	Infectious bursal disease virus	no rank
+11050	Flaviviridae	family
+11118	Coronaviridae	family
+11120	Infectious bronchitis virus	no rank
+11128	Bovine coronavirus	no rank
+11135	Feline infectious peritonitis virus	no rank
+11137	Human coronavirus 229E	no rank
+11138	Murine hepatitis virus	no rank
+11146	Porcine respiratory coronavirus	no rank
+11149	Transmissible gastroenteritis virus	no rank
+11152	Turkey coronavirus	no rank
+11155	Torovirus	genus
+11157	Mononegavirales	order
+11158	Paramyxoviridae	family
+11216	Human respirovirus 3	no rank
+11224	Human parainfluenza virus 4a	no rank
+11226	Human parainfluenza virus 4b	no rank
+11244	Pneumoviridae	family
+11250	human respiratory syncytial virus	no rank
+11270	Rhabdoviridae	family
+11287	Viral hemorrhagic septicemia virus	no rank
+11290	Infectious hematopoietic necrosis virus	no rank
+11308	Orthomyxoviridae	family
+11320	Influenza A virus	no rank
+11520	Influenza B virus	no rank
+11552	Influenza C virus	no rank
+11553	Influenza C virus (C/Ann Arbor/1/50)	no rank
+11632	Retroviridae	family
+11646	Lentivirus	genus
+11676	Human immunodeficiency virus 1	no rank
+11746	Jaagsiekte sheep retrovirus	no rank
+11786	Murine leukemia virus	no rank
+11801	Moloney murine leukemia virus	no rank
+11834	RD114 retrovirus	species
+11864	Avian leukosis virus	no rank
+11878	Avian sarcoma virus CT10	no rank
+11886	Rous sarcoma virus	no rank
+11889	Rous sarcoma virus (strain Schmidt-Ruppin)	no rank
+11946	Avian leukemia virus	no rank
+11974	Caliciviridae	family
+11983	Norwalk virus	no rank
+12058	Picornaviridae	family
+12059	Enterovirus	genus
+12060	Echovirus E9	no rank
+12062	Echovirus E6	no rank
+12063	parechovirus A1	no rank
+12067	Coxsackievirus A9	no rank
+12069	Coxsackievirus A21	no rank
+12070	Human coxsackievirus A21 Coe	no rank
+12072	Coxsackievirus B3	no rank
+12073	Coxsackievirus B4	no rank
+12074	Coxsackievirus B5	no rank
+12075	Swine vesicular disease virus	no rank
+12076	Swine vesicular disease virus (STRAIN H/3 '76)	no rank
+12078	Echovirus E11	no rank
+12080	Poliovirus 1	no rank
+12083	Poliovirus 2	no rank
+12086	Poliovirus 3	no rank
+12089	Coxsackievirus A24	no rank
+12091	Hepatovirus	genus
+12092	Hepatovirus A	no rank
+12103	Cardiovirus	genus
+12124	Theiler's encephalomyelitis virus	no rank
+12130	rhinovirus A2	no rank
+12131	rhinovirus B14	no rank
+12135	rhinovirus A23	no rank
+12137	Sobemovirus	genus
+12283	Nodaviridae	family
+12288	Nodamura virus	no rank
+12429	unclassified viruses	no rank
+12456	Human astrovirus 1	no rank
+12639	Duck hepatitis B virus	no rank
+12657	Equid gammaherpesvirus 2	no rank
+12663	Feline coronavirus	no rank
+12701	Human astrovirus 2	no rank
+12730	Human respirovirus 1	no rank
+28284	Human adenovirus 40	no rank
+28285	Human adenovirus 5	no rank
+28295	Porcine epidemic diarrhea virus	no rank
+28312	Human papillomavirus 65	serotype
+28326	Lamb rotavirus	no rank
+28871	Taterapox virus	no rank
+28875	Rotavirus A	no rank
+28876	Rotavirus B	no rank
+31546	Human papillomavirus type 14D	no rank
+31588	Bovine rotavirus C	no rank
+31590	Equine rotavirus A	no rank
+31631	Human coronavirus OC43	no rank
+31704	Coxsackievirus A16	no rank
+33737	Porcine transmissible gastroenteritis coronavirus strain Miller	no rank
+33757	Coxsackievirus A2	no rank
+35269	Woodchuck hepatitis virus	no rank
+35276	unclassified Retroviridae	no rank
+35278	unclassified ssRNA positive-strand viruses	clade
+35293	Echovirus E12	no rank
+35294	Echovirus E2	no rank
+35295	Echovirus E4	no rank
+35297	Striped jack nervous necrosis virus	no rank
+35300	Human astrovirus 4	no rank
+35333	Bovine rotavirus A	no rank
+35336	Rotavirus G4	no rank
+35342	unclassified ssDNA viruses	no rank
+35740	Human astrovirus 3	no rank
+35741	Human astrovirus 5	no rank
+36427	Rotavirus C	no rank
+37130	Human astrovirus 6	no rank
+37954	Human papillomavirus 22	serotype
+37956	human papillomavirus 24	serotype
+37958	Human papillomavirus 37	serotype
+37959	Human papillomavirus 38	serotype
+38170	Avian orthoreovirus	no rank
+38950	Human astrovirus 7	no rank
+39054	Enterovirus A71	no rank
+39724	Circoviridae	family
+39733	Astroviridae	family
+39743	Asfivirus	genus
+39750	Aquabirnavirus	genus
+39751	Avibirnavirus	genus
+40119	Parvovirinae	subfamily
+40120	Densovirinae	subfamily
+40272	Roseolovirus	genus
+40280	Echovirus E5	no rank
+41846	Echovirus E30	no rank
+41952	Arctic ground squirrel hepatitis B virus	no rank
+42005	Porcine hemagglutinating encephalomyelitis virus	no rank
+42567	Rotavirus G9	no rank
+42769	Coxsackievirus A10	no rank
+42770	Coxsackievirus A11	no rank
+42771	Coxsackievirus A12	no rank
+42772	Coxsackievirus A13	no rank
+42773	Coxsackievirus A14	no rank
+42774	Coxsackievirus A15	no rank
+42775	Coxsackievirus A17	no rank
+42776	Coxsackievirus A18	no rank
+42778	Coxsackievirus A19	no rank
+42779	Coxsackievirus A1	no rank
+42782	Coxsackievirus A20	no rank
+42783	Coxsackievirus A22	no rank
+42784	Coxsackievirus A3	no rank
+42785	Coxsackievirus A4	no rank
+42786	Coxsackievirus A5	no rank
+42787	Coxsackievirus A7	no rank
+42788	Coxsackievirus A8	no rank
+43358	Human astrovirus 8	no rank
+43761	Barfin flounder nervous necrosis virus	no rank
+43763	Redspotted grouper nervous necrosis virus	no rank
+43764	Tiger puffer nervous necrosis virus	no rank
+44088	Canarypox virus	no rank
+44128	rhinovirus A21	no rank
+44129	rhinovirus A29	no rank
+44130	rhinovirus B3	no rank
+44131	rhinovirus A49	no rank
+44133	rhinovirus A58	no rank
+44134	rhinovirus A62	no rank
+44135	rhinovirus A65	no rank
+44136	rhinovirus A7	no rank
+44137	rhinovirus B72	no rank
+45101	Echovirus E25	no rank
+45999	Echovirus E27	no rank
+46018	Echovirus E7	no rank
+46473	Breda virus	no rank
+46633	Echovirus E1	no rank
+47501	Echovirus E13	no rank
+47502	Echovirus E14	no rank
+47503	Echovirus E15	no rank
+47504	Echovirus E16	no rank
+47505	Echovirus E17	no rank
+47506	Echovirus E18	no rank
+47507	Echovirus E19	no rank
+47508	Echovirus E20	no rank
+47509	Echovirus E21	no rank
+47510	Echovirus E24	no rank
+47512	Echovirus E29	no rank
+47513	Echovirus E31	no rank
+47514	Echovirus E32	no rank
+47515	Echovirus E33	no rank
+47516	Echovirus E3	no rank
+47929	macacine betaherpesvirus 3	no rank
+49892	Lapine rotavirus	no rank
+52276	Snow Mountain virus	no rank
+54290	GB virus C	no rank
+56094	Aquareovirus salmonis	species
+64320	Zika virus	no rank
+70793	Turkey astrovirus	species
+70796	Tremovirus A	no rank
+71031	Rotavirus G8	no rank
+72132	Rotavirus G1	no rank
+72149	Kobuvirus aichi	species
+73034	Rotavirus G2	no rank
+73036	Rotavirus G3	no rank
+74501	Bovine torovirus	no rank
+74561	Coxsackievirus B6	no rank
+76803	Arteriviridae	family
+76804	Nidovirales	order
+82639	Coxsackievirus B2	no rank
+82658	Lordsdale virus	no rank
+86107	Coxsackievirus A6	no rank
+93465	Avian endogenous retrovirus EAV-HP	species
+93838	Influenza A virus (A/goose/Guangdong/1/1996(H5N1))	no rank
+95337	Vesivirus	genus
+95340	Norwalk-like virus	no rank
+95341	Sapovirus	genus
+95342	Sapporo virus	no rank
+99486	Atlantic halibut nodavirus	no rank
+99565	Chiba virus	no rank
+102793	H5N1 subtype	serotype
+102796	H9N2 subtype	serotype
+103603	Snakehead rhabdovirus	no rank
+103914	Echovirus 9 strain Barty	no rank
+103915	Echovirus 9 strain Hill	no rank
+106966	Enterovirus G	no rank
+108098	Human mastadenovirus B	no rank
+114727	H1N1 subtype	serotype
+118139	Teschovirus	genus
+118140	Teschovirus A	no rank
+119210	H3N2 subtype	serotype
+119213	H6N2 subtype	serotype
+122928	Norovirus GI	clade
+122929	Norovirus GII	clade
+123738	Enterovirus Yanbian 96-83csf	no rank
+128987	Grass carp reovirus	no rank
+129951	Human mastadenovirus C	no rank
+130309	Human mastadenovirus F	no rank
+130310	Human mastadenovirus D	no rank
+130760	Influenza A virus (A/Hong Kong/1073/99(H9N2))	no rank
+135855	Human echovirus 1 (strain Bryson)	no rank
+137992	Asfarviridae	family
+138948	Enterovirus A	no rank
+138949	Enterovirus B	no rank
+138950	Enterovirus C	no rank
+138951	Enterovirus D	no rank
+138954	Parechovirus	genus
+139270	Newcastle disease virus B1	no rank
+140052	Betaretrovirus	genus
+142786	Norovirus	genus
+143919	Betanodavirus	genus
+143920	Alphanodavirus	genus
+144051	Cripavirus	genus
+147672	rhinovirus A28	no rank
+147673	rhinovirus A36	no rank
+147674	rhinovirus A18	no rank
+147675	rhinovirus A20	no rank
+147676	rhinovirus A45	no rank
+147677	rhinovirus B52	no rank
+147678	Rhinovirus B69	no rank
+147679	rhinovirus B48	no rank
+147680	rhinovirus B37	no rank
+147681	rhinovirus B6	no rank
+147683	rhinovirus B42	no rank
+147684	rhinovirus A12	no rank
+147685	rhinovirus A78	no rank
+147711	Rhinovirus A	no rank
+147712	Rhinovirus B	no rank
+150080	Norovirus isolates	no rank
+150137	Norovirus Hu/NLV/GII/Neustrelitz260/2000/DE	no rank
+150904	rhinovirus B17	no rank
+151340	Papillomaviridae	family
+151341	Polyomaviridae	family
+153057	Alpharetrovirus	genus
+153135	Gammaretrovirus	genus
+156647	Enterovirus 5666/sin/002209	no rank
+158465	Human calicivirus Hu/NLV/GII/MD145-12/1987/US	no rank
+161240	Rotavirus A isolates	clade
+162145	human metapneumovirus	no rank
+162387	Metapneumovirus	genus
+167321	rhinovirus A43	no rank
+167322	rhinovirus A82	no rank
+167324	rhinovirus A46	no rank
+167325	rhinovirus B91	no rank
+167326	rhinovirus B92	no rank
+167327	rhinovirus B93	no rank
+167328	rhinovirus B84	no rank
+167329	rhinovirus B35	no rank
+171720	Enterovirus B69	no rank
+173082	Chum salmon reovirus CS	no rank
+182093	unclassified Vesivirus	no rank
+183405	Rotavirus F	no rank
+183407	Rotavirus G	no rank
+185782	Aquareovirus ctenopharyngodontis	species
+185889	rhinovirus B4	no rank
+185890	rhinovirus A8	no rank
+185891	rhinovirus A9	no rank
+185892	rhinovirus A10	no rank
+185893	rhinovirus A13	no rank
+185894	rhinovirus A15	no rank
+185895	rhinovirus A19	no rank
+185896	rhinovirus A22	no rank
+185898	rhinovirus A25	no rank
+185900	rhinovirus B27	no rank
+185901	rhinovirus A30	no rank
+185902	rhinovirus A31	no rank
+185903	rhinovirus A32	no rank
+185904	rhinovirus A33	no rank
+185905	rhinovirus A34	no rank
+185906	rhinovirus A38	no rank
+185907	rhinovirus A39	no rank
+185908	rhinovirus A40	no rank
+185909	rhinovirus A41	no rank
+185910	rhinovirus A44	no rank
+185911	rhinovirus A47	no rank
+185912	rhinovirus A51	no rank
+185914	rhinovirus A54	no rank
+185915	rhinovirus A55	no rank
+185916	rhinovirus A56	no rank
+185917	rhinovirus A57	no rank
+185918	rhinovirus A59	no rank
+185919	rhinovirus A60	no rank
+185921	rhinovirus A63	no rank
+185922	rhinovirus A64	no rank
+185923	rhinovirus A66	no rank
+185924	rhinovirus A67	no rank
+185925	rhinovirus A68	no rank
+185926	rhinovirus B70	no rank
+185927	rhinovirus A71	no rank
+185928	rhinovirus A73	no rank
+185929	rhinovirus A74	no rank
+185930	rhinovirus A75	no rank
+185931	rhinovirus A76	no rank
+185932	rhinovirus A77	no rank
+185934	rhinovirus A80	no rank
+185935	Rhinovirus A81	no rank
+185937	rhinovirus A85	no rank
+185938	rhinovirus B86	no rank
+185939	rhinovirus A88	no rank
+185941	rhinovirus A94	no rank
+185942	Human rhinovirus A95	no rank
+185943	rhinovirus A96	no rank
+185944	rhinovirus A98	no rank
+185945	rhinovirus B99	no rank
+185946	rhinovirus A100	no rank
+186778	Novirhabdovirus	genus
+186938	Respirovirus	genus
+194960	Kobuvirus	genus
+194965	Kobuvirus bejaponia	species
+195055	Human parechovirus 3	no rank
+195476	Bovine rotavirus G6	no rank
+195480	Bovine rotavirus A unknown G-type	no rank
+197911	Alphainfluenzavirus	genus
+197912	Betainfluenzavirus	genus
+197913	Gammainfluenzavirus	genus
+200154	Enterovirus B73	no rank
+204711	Theilovirus	no rank
+204729	Theiler's-like virus of rats	no rank
+204932	Caprine rotavirus A	no rank
+206036	Avian retroviruses	clade
+208726	Human hepatitis A virus	no rank
+208893	Human respiratory syncytial virus A	no rank
+208895	Human respiratory syncytial virus B	no rank
+211044	Influenza A virus (A/Puerto Rico/8/1934(H1N1))	no rank
+215680	Rotavirus G12	no rank
+222887	Enterovirus B77	no rank
+222889	Enterovirus B74	no rank
+232795	Dicistroviridae	family
+234601	Sapovirus Mc10	no rank
+235136	Human calicivirus strain Mc37	no rank
+235544	Norovirus genogroup 1 isolates	no rank
+237020	Porcine torovirus	no rank
+245072	Human adenovirus 51	no rank
+247507	Sevenband grouper nervous necrosis virus	no rank
+249588	Mamastrovirus	genus
+249589	Avastrovirus	genus
+262897	Norovirus GIV	clade
+263595	Rotavirus G10	no rank
+263596	Rotavirus G10P11	no rank
+277944	Human coronavirus NL63	no rank
+280756	Sapovirus isolates	no rank
+282345	Enterovirus B75	no rank
+290028	Human coronavirus HKU1	no rank
+290280	Norovirus Hu/GI/Otofuke/1979/JP	no rank
+290314	Sapovirus C12	no rank
+291175	Sapovirus Hu/Dresden/pJG-Sap01/DE	no rank
+291484	Hepatitis E virus	species
+297248	Enterovirus A90	no rank
+300188	Duck coronavirus	no rank
+306586	Enterovirus A89	no rank
+306587	Enterovirus A91	no rank
+306588	Enterovirus A76	no rank
+316620	Norovirus swine/GII/OH-QW125/03/US	no rank
+318563	Enterovirus B80	no rank
+318564	Enterovirus B81	no rank
+318565	Enterovirus B82	no rank
+318566	Enterovirus B83	no rank
+318567	Enterovirus B84	no rank
+318568	Enterovirus B85	no rank
+318569	Enterovirus B86	no rank
+318570	Enterovirus B87	no rank
+318571	Enterovirus B88	no rank
+325445	Enterovirus C96	no rank
+325446	Enterovirus B97	no rank
+325447	Enterovirus B100	no rank
+325455	Gammapapillomavirus	genus
+327045	Orthoretrovirinae	subfamily
+333278	H7N9 subtype	serotype
+333750	Alphapapillomavirus	genus
+333921	Xipapillomavirus	genus
+333922	Betapapillomavirus	genus
+333924	Betapapillomavirus 2	species
+333926	Gammapapillomavirus 1	species
+333931	Gammapapillomavirus 5	species
+334205	Nupapillomavirus 1	species
+334207	Betapapillomavirus 3	species
+334208	Betapapillomavirus 4	species
+335100	Rotavirus D	no rank
+335341	Influenza A virus (A/New York/392/2004(H3N2))	no rank
+336619	Norovirus Hu/Chiba/04-1050/2005/JP	no rank
+336633	unclassified Cripavirus	no rank
+336635	unclassified Dicistroviridae	no rank
+336960	Avian nephritis virus 1	no rank
+336962	unclassified Avastrovirus	no rank
+337043	Alphapapillomavirus 4	species
+337051	Betapapillomavirus 1	species
+344417	unclassified Aquabirnavirus	no rank
+348296	Atlantic salmon swim bladder sarcoma virus	species
+351073	Mammalian orthoreovirus	no rank
+352926	unclassified Astroviridae	no rank
+353769	unclassified Gammaretrovirus	no rank
+362784	Human parechovirus 4	no rank
+363745	Avian leukosis virus - RSA	no rank
+370037	Norovirus Hu/Guangzhou/NVgz01/CHN	no rank
+370213	Influenza A virus (A/mallard/Maryland/881/2002(H6N2))	no rank
+370519	Influenza A virus (A/New York/599/1996(H3N2))	no rank
+375192	unclassified Rotavirus A	no rank
+376148	Human parechovirus 5	no rank
+379081	Norovirus Hu/MK04/2004/JP	no rank
+390157	Senecavirus A	no rank
+391897	Rotavirus G11	no rank
+392172	Norovirus Hu/GII.4/MD-2004/2004/US	no rank
+408599	Human rotavirus G9P[8]	no rank
+408681	Enterovirus B101	no rank
+411152	Human parechovirus 6	no rank
+427343	Human papillomavirus 107	serotype
+434309	Saffold virus	no rank
+439490	unclassified ssRNA viruses	no rank
+442736	Bat SARS coronavirus HKU3	no rank
+453461	Bos taurus papillomavirus 10	serotype
+463676	Rhinovirus C	no rank
+464095	Picornavirales	order
+467144	Modified Vaccinia Ankara virus	no rank
+475861	Nupapillomavirus	genus
+478825	unclassified Picornaviridae	no rank
+479952	Norovirus Hu/Texas/TCH04-577/2004/US	no rank
+489821	Norovirus GII.4	clade
+490039	Norovirus GII.2	clade
+490041	Norovirus GII.3	clade
+490043	Norovirus GII isolates	clade
+499193	Norovirus GII.6	clade
+502100	Feline coronavirus RM	no rank
+508775	Norovirus GII.9	clade
+511755	Human TMEV-like cardiovirus	no rank
+515176	Sapovirus GI	no rank
+515177	Sapovirus GII	no rank
+518628	Human papillomavirus 104	serotype
+518629	Human papillomavirus 110	serotype
+518630	Human papillomavirus 111	serotype
+526119	unclassified Mamastrovirus	no rank
+529419	Rat theilovirus 1	no rank
+533185	Human parechovirus 7	no rank
+538123	Mammalian orthoreovirus 3	no rank
+546952	Norovirus Hu/GII-4/Hokkaido2/2006/JP	no rank
+546969	Norovirus Hu/GII-4/Toyama5/2006/JP	no rank
+546971	Norovirus Hu/GII-4/Aichi4/2006/JP	no rank
+546972	Norovirus Hu/GII-4/Sakai2/2006/JP	no rank
+546979	Norovirus Hu/GII-4/Ehime5/2006/JP	no rank
+548681	Herpesvirales	order
+548688	Percavirus	genus
+552592	Norovirus GII.17	clade
+557241	Canine rotavirus A79-10/G3P[3]	no rank
+557245	Human rotavirus Ro1845	no rank
+557247	Human rotavirus HCR3A	no rank
+564643	Blosnavirus	genus
+568715	Astrovirus MLB1	no rank
+572289	Munia coronavirus HKU13-3514	no rank
+573824	rhinovirus A1	no rank
+579114	Norovirus GII.14	clade
+582384	Enterovirus B98	no rank
+585065	Simian adenovirus 31	no rank
+585078	Simian adenovirus 44	no rank
+585087	Simian adenovirus 31.1	no rank
+585093	Simian adenovirus 40.1	no rank
+585097	Simian adenovirus 42.1	no rank
+585099	Simian adenovirus 42.3	no rank
+586418	Cosavirus	genus
+586420	Human cosavirus B	no rank
+586424	unclassified Cosavirus	no rank
+586425	Senecavirus	genus
+602074	Human parechovirus 8	no rank
+626160	Human astrovirus 1 Beijing/128/2005/CHN	no rank
+626164	Human astrovirus 1 Beijing/176/2006/CHN	no rank
+626180	Human astrovirus 1 Beijing/291/2007/CHN	no rank
+626181	Human astrovirus 1 Beijing/293/2007/CHN	no rank
+638299	Rotavirus A strain 116E/AG	no rank
+638664	Sapovirus pig/sav1/2008/CHN	no rank
+641312	Rotavirus A human/Bethesda/G3P[8]	no rank
+641316	Rotavirus A human/Bethesda/CH5470/1991/G3P[8]	no rank
+641317	Rotavirus A human/Bethesda/CH5475/1991/G3P[8]	no rank
+641319	Rotavirus A human/Bethesda/CH5483/1991/G3P[8]	no rank
+641324	Rotavirus A human/Bethesda/DC129/1976/G3P[8]	no rank
+641328	Rotavirus A human/Bethesda/DC135/1979/G3P[8]	no rank
+641336	Rotavirus A human/Bethesda/DC1563/1974/G3P[8]	no rank
+641338	Rotavirus A human/Bethesda/DC168/1976/G3P[8]	no rank
+641348	Rotavirus A human/Bethesda/DC2171/1976/G3P[8]	no rank
+641350	Rotavirus A human/Bethesda/DC2238/1976/G3P[8]	no rank
+641363	Rotavirus A human/Bethesda/DC5751/1991/G3P[8]	no rank
+641501	Influenza A virus (A/California/04/2009(H1N1))	no rank
+642248	unclassified Circoviridae	no rank
+645687	Astrovirus VA1	no rank
+647514	Norovirus GI.1	clade
+647515	Norovirus GI.2	clade
+647520	Norovirus GI.6	clade
+647521	Norovirus GI.7	clade
+651733	Salivirus NG-J1	no rank
+655314	unclassified Kobuvirus	no rank
+655428	Human rhinovirus QCE	no rank
+658397	Norovirus Hu/GI.2/Leuven/2003/BEL	no rank
+658422	Canis familiaris papillomavirus 5	serotype
+658929	Infectious bronchitis virus ITA/90254/2005	no rank
+658930	Infectious bronchitis virus NGA/A116E7/2006	no rank
+660656	Norovirus Hu/GII.4/CHDC2094/1974/US	no rank
+660657	Norovirus Hu/GII.4/CHDC3967/1988/US	no rank
+660658	Norovirus Hu/GII.4/CHDC4108/1987/US	no rank
+660659	Norovirus Hu/GII.4/CHDC4871/1977/US	no rank
+660660	Norovirus Hu/GII.4/CHDC5191/1974/US	no rank
+666966	Rotavirus A AU32xUK reassortant (UKg9AU32)	no rank
+666967	Rotavirus A DS-1xUK reassortant (UKg9DS-1)	no rank
+672377	Rotavirus A EC2184/ECU/G11P[6]	no rank
+673457	Norovirus dog/GVI.1/HKU_Ca026F/2007/HKG	no rank
+673763	Calicivirus isolate Allston 2008/US	no rank
+673764	Calicivirus isolate Allston 2009/US	no rank
+675074	unclassified Picornavirales	no rank
+676532	Norovirus Hu/GII.g-GII.12/StGeorge/NSW199U/2008/AU	no rank
+676540	Norovirus Hu/GII.4/Armidale/NSW390I/2008/AU	no rank
+676544	Norovirus Hu/GII.4/Sutherland/NSW505G/2007/AUS	no rank
+682382	HMO Astrovirus A	species
+683172	Astrovirus MLB2	species
+683173	Astrovirus VA2	no rank
+683174	Astrovirus VA3	species
+683176	Senegalese sole Iberian betanodavirus	no rank
+683855	Norovirus Hu/GII.14/8533/Maizuru/2008/JPN	no rank
+684605	Norovirus GII.12	clade
+686982	Sapelovirus	genus
+686984	Sapelovirus A	no rank
+687329	Anelloviridae	family
+687331	Alphatorquevirus	genus
+687355	Torque teno virus 16	no rank
+688449	Salivirus	genus
+689759	Tremovirus	genus
+693996	Alphacoronavirus	genus
+693997	Alphacoronavirus 1	no rank
+694002	Betacoronavirus	genus
+694003	Betacoronavirus 1	no rank
+694005	Murine coronavirus	no rank
+694009	Severe acute respiratory syndrome-related coronavirus	no rank
+694013	Gammacoronavirus	genus
+694014	Avian coronavirus	no rank
+694017	Torovirinae	subfamily
+699189	Iflaviridae	family
+707416	Norovirus Hu/GII-4/Chiba4/2008/JP	no rank
+707423	Norovirus Hu/GII-4/Ehime3/2008/JP	no rank
+707426	Norovirus Hu/GII-4/Ehime5/2008/JP	no rank
+707445	Norovirus Hu/GII-4/Hokkaido2/2007/JP	no rank
+707451	Norovirus Hu/GII-4/Hokkaido5/2008/JP	no rank
+707455	Norovirus Hu/GII-4/Iwate3/2008/JP	no rank
+707459	Norovirus Hu/GII-4/Iwate5/2008/JP	no rank
+707469	Norovirus Hu/GII-4/Miyazaki12/2008/JP	no rank
+707470	Norovirus Hu/GII-4/Miyazaki13/2008/JP	no rank
+707471	Norovirus Hu/GII-4/Miyazaki1/2007/JP	no rank
+707473	Norovirus Hu/GII-4/Miyazaki2/2007/JP	no rank
+707489	Norovirus Hu/GII-4/Nagano3/2008/JP	no rank
+707492	Norovirus Hu/GII-4/Niigata1/2007/JP	no rank
+707498	Norovirus Hu/GII-4/Niigata4/2007/JP	no rank
+707539	Norovirus Hu/GII-4/Toyama2/2008/JP	no rank
+735504	unclassified Gammapapillomavirus	no rank
+742914	Cyclovirus	genus
+746830	Human polyomavirus 6	no rank
+748172	Norovirus Hu/GII.14/8610/Saga/2008/JPN	no rank
+756496	Norovirus Hu/Shanghai/SH5/2009/CHN	no rank
+756497	Norovirus Hu/Shanghai/SH312/2009/CHN	no rank
+757017	Rotavirus A human/Bethesda/DC1359/1980/G4P[8]	no rank
+757019	Rotavirus A human/Bethesda/DC4320/1988/G4P[8]	no rank
+757426	Rotavirus A pig/India/RU172/G12P[7]	no rank
+758863	Sapovirus Hu/GI/Sapporo/MT-2010/1982	no rank
+765052	Human papillomavirus 120	serotype
+765054	Human papillomavirus 122	serotype
+767521	Astrovirus SG	no rank
+858367	Astrovirus MLB1 HK05	no rank
+861519	Enterovirus C109	no rank
+863240	Norovirus Hu/GII.3/CBNU1/2006/KOR	no rank
+870588	Snake melon asteroid mosaic virus	no rank
+871699	Passerivirus A1	no rank
+879096	Hepatitis E virus rat/R63/DEU/2009	no rank
+879186	Human adenovirus 57	no rank
+880562	Norovirus Hu/GII.4/JB-15/KOR/2008	no rank
+884091	Norovirus Hu/GII.6/186/2005/USA	no rank
+884200	Rotavirus D chicken/05V0049/DEU/2005	no rank
+909331	Human papillomavirus 132	serotype
+909332	Human papillomavirus 133	serotype
+912320	Piscine myocarditis virus AL V-708	no rank
+928289	Pigeon picornavirus B	species
+929831	Simian Agent 10	no rank
+934293	Norovirus Hu/GII.12/HS210/2010/USA	no rank
+934800	Chipapillomavirus	genus
+942038	Human papillomavirus 148	serotype
+980964	Turkey hepatitis virus 2993D	no rank
+985691	Sapovirus Hu/GI.2/BR-DF01/BRA/2009	no rank
+991902	Enterovirus B93	no rank
+992230	Human rhinovirus NAT001	no rank
+994994	Rotavirus F chicken/03V0568/DEU/2003	no rank
+994995	Rotavirus G chicken/03V0567/DEU/2003	no rank
+995022	Simian adenovirus 49	no rank
+1004799	Rotavirus A human/Victoria/CK00007/2004/G1P[8]	no rank
+1004815	Rotavirus A human/Victoria/CK00026/2005/G1P[8]	no rank
+1004816	Rotavirus A human/Victoria/CK00027/2005/G1P[8]	no rank
+1004820	Rotavirus A human/Victoria/CK00032/2006/G1P[8]	no rank
+1004826	Rotavirus A human/Victoria/CK00039/2006/G1P[8]	no rank
+1004828	Rotavirus A human/Victoria/CK00041/2006/G1P[8]	no rank
+1004829	Rotavirus A human/Victoria/CK00043/2006/G1P[8]	no rank
+1004944	Rotavirus A human/Vanderbilt/VU05-06-72/2005/G12P[8]	no rank
+1006008	Human enterovirus 71 HZ08/Hangzhou/2008	no rank
+1009842	unclassified Hepeviridae	no rank
+1033850	rhinovirus A103	no rank
+1046049	Norovirus Hu/GII.12/HS206/2010/USA	no rank
+1055980	Rotavirus A reassortants	no rank
+1070412	Human papillomavirus 139	serotype
+1070418	Human papillomavirus 145	serotype
+1073050	Norovirus GII.21	clade
+1074213	Mouse kobuvirus M-5/USA/2010	species
+1074428	Mouse Mosavirus	no rank
+1077430	rhinovirus C35	no rank
+1082189	Canine kobuvirus US-PC0082	no rank
+1088689	Norovirus pig/GII/Ch6/China/2009	no rank
+1088890	Halastavi arva RNA virus	species
+1093928	Porcine astrovirus 5	species
+1105378	Porcine astrovirus 2	species
+1105379	Porcine astrovirus 4	no rank
+1105380	Posavirus 1	species
+1108810	Feline picornavirus	species
+1111709	unclassified Iflaviridae	no rank
+1133122	Norovirus Hu/GII.4/New Orleans/2010/USA	no rank
+1134340	Enterovirus C116	no rank
+1137931	Astrovirus wild boar/WBAstV-1/2011/HUN	species
+1141625	Murine astrovirus	species
+1148771	Rotavirus A Hu/CI-81/2011/KOR	no rank
+1150861	Canine picodicistrovirus	no rank
+1156769	Porcine kobuvirus	no rank
+1157337	Piscine orthoreovirus	no rank
+1157338	Canine astrovirus	species
+1159901	Deltacoronavirus	genus
+1159905	Porcine coronavirus HKU15	no rank
+1160947	Norovirus GIV.1	clade
+1161132	Rabbit astrovirus TN/2208/2010	species
+1173217	Norovirus Hu/GI.6/Kingston/ACT160D/2010/AU	no rank
+1175308	Norovirus Hu/GI/10360/2010/VNM	no rank
+1175849	Gammapapillomavirus 7	species
+1175852	Gammapapillomavirus 10	species
+1176035	Alpaca respiratory coronavirus	no rank
+1176484	Canine vesivirus	species
+1177758	Chipapillomavirus 1	species
+1182925	Rotavirus A Hu/BEL/BE2001/2009/G9P[6]	no rank
+1183266	Norovirus Hu/GII.4/NSW123B/2010/AU	no rank
+1183319	Norovirus Hu/GII.g-GII.12/Gunnedah/NSW895P/2010/AU	no rank
+1183320	Norovirus Hu/GII.g-GII.12/Wahroonga/NSW004P/2009/AU	no rank
+1184497	Norovirus Hu/GII.4/CHDC5191/1974/USA	no rank
+1193399	Rotavirus A RVA/Human/NCA/OL/2010/G4P[6]	no rank
+1195631	Norovirus Hu/GII-4/CGMH19/2009/TW	no rank
+1195635	Norovirus Hu/GII-4/CGMH23/2010/TW	no rank
+1195639	Norovirus Hu/GII-4/CGMH27/2010/TW	no rank
+1195791	Norovirus Hu/GII.4/5M/USA/2004	no rank
+1196647	Canine picornavirus	no rank
+1213422	Ferret hepatitis E virus	no rank
+1219376	rhinovirus C2	no rank
+1219378	rhinovirus C6	no rank
+1219379	rhinovirus C7	no rank
+1219380	rhinovirus C8	no rank
+1219381	rhinovirus A101	no rank
+1219404	rhinovirus C17	no rank
+1219405	rhinovirus C32	no rank
+1219406	rhinovirus C40	no rank
+1219407	rhinovirus C42	no rank
+1219413	rhinovirus C43	no rank
+1219416	rhinovirus C1	no rank
+1219419	rhinovirus C10	no rank
+1220265	rhinovirus C9	no rank
+1224522	Kobuvirus sewage Kathmandu	no rank
+1233383	Human cosavirus	species
+1239438	Avastrovirus 2	no rank
+1239565	Mamastrovirus 1	no rank
+1239566	Mamastrovirus 2	no rank
+1239567	Mamastrovirus 3	no rank
+1239570	Mamastrovirus 6	no rank
+1239573	Mamastrovirus 9	no rank
+1239574	Mamastrovirus 10	no rank
+1240004	rhinovirus C11	no rank
+1241969	Norovirus Hu/GII.4/Jannali/NSW774M/2011/AU	no rank
+1246677	Norovirus GV	clade
+1247113	Astrovirus VA4	species
+1247114	Astrovirus MLB3	species
+1248136	Enterovirus B106	no rank
+1260940	Norovirus Hu/GII.2/KL109/1978/MYS	no rank
+1260941	Norovirus Hu/GII.3/HK71/1978/CHN	no rank
+1260944	Norovirus Hu/GII.6/CHDC4073/1984/USA	no rank
+1261196	Norovirus Hu/Norwalk/10051/2009/VNM	no rank
+1261230	Norovirus Hu/Norwalk/10238/2009/VNM	no rank
+1264898	Ferret coronavirus	no rank
+1274209	Norovirus GVI	clade
+1280920	Sapovirus Hu/Nagoya/NGY-1/2012/JPN	no rank
+1281440	Canine kobuvirus CH-1	no rank
+1281456	Bat picornavirus	no rank
+1282423	Norovirus Hu/GII.4/GZ2010-L26/Guangzhou/CHN/2010	no rank
+1282425	Norovirus Hu/GII.4/GZ2010-L87/Guangzhou/CHN/2011	no rank
+1282430	Norovirus Hu/GII.6/GZ2010-L96/Guangzhou/CHN/2011	no rank
+1291826	Norovirus Hu/GII/20154/2009/VNM	no rank
+1291857	Norovirus Hu/GII/20263/2009/VNM	no rank
+1291864	Norovirus Hu/GII/20365/2010/VNM	no rank
+1295563	Enterovirus C99	no rank
+1297661	Munia coronavirus HKU13	no rank
+1298633	Kobuvirus cebes	species
+1300945	Canine kobuvirus 1	no rank
+1307163	Rotavirus A RVA/Human-wt/ITA/AV28/2010/G9P8	no rank
+1307165	Rotavirus A RVA/Human-wt/ITA/JES11/2010/G9P8	no rank
+1307169	Rotavirus A RVA/Pig-wt/ITA/3BS/2009/G9P[23]	no rank
+1307170	Rotavirus A RVA/Pig-wt/ITA/7RE/2009/G9P[23]	no rank
+1307799	Pegivirus	genus
+1313165	Paralichthys olivaceus rhabdovirus	no rank
+1313215	aichivirus A1	no rank
+1313216	unclassified Aichivirus A	no rank
+1316726	Norovirus Hu/GII.4/Ohio/684/USA	no rank
+1330067	Dicipivirus	genus
+1330068	Cadicivirus A	no rank
+1330069	Megrivirus	genus
+1330070	Melegrivirus A	no rank
+1330491	Cosavirus A	no rank
+1330524	Salivirus A	no rank
+1330992	unclassified Salivirus	no rank
+1330996	Salivirus CH	no rank
+1331833	Norovirus Hu/GII.4/C00007876/2011/UK	no rank
+1331834	Norovirus Hu/GII.4/C00007879/2011/UK	no rank
+1332244	Influenza A virus (A/Shanghai/02/2013(H7N9))	no rank
+1335448	Norovirus Hu/GII/Hy-718/KOR	no rank
+1336082	Norovirus Hu/GII/Seoul1055/KOR/2010	no rank
+1336084	Norovirus Hu/GII/Seoul1072/KOR/2010	no rank
+1338688	Norovirus Hu/GIV.1/CCDC GR1113-59/CHN/2011	no rank
+1346530	Sapovirus Hu/G1/BE-HPI01/DE/2012	no rank
+1353241	Fur seal faeces associated circular DNA virus	species
+1379161	megrivirus B2	no rank
+1380573	Norovirus Hu/GII.12/CGMH38/2010/TW	no rank
+1380574	Norovirus Hu/GII.12/CGMH39/2010/TW	no rank
+1380575	Norovirus Hu/GII.12/CGMH40/2010/TW	no rank
+1380576	Norovirus Hu/GII.12/CGMH41/2010/TW	no rank
+1380577	Norovirus Hu/GII.12/CGMH42/2010/TW	no rank
+1383590	Norovirus Hu/GII.4/NIHIC18.1/2012/USA	no rank
+1383606	Norovirus Hu/GII.4/NIHIC28.5/2012/USA	no rank
+1383609	Norovirus Hu/GII.4/NIHIC28.4/2012/USA	no rank
+1389204	Feline astrovirus 2	species
+1394138	Ferret kobuvirus	no rank
+1398551	Sapovirus GI.2	no rank
+1399966	megrivirus B1	no rank
+1401324	Sapovirus pig/Gansu/CH430/2012/CHN	no rank
+1401444	Avian leukosis virus ev/J	no rank
+1406147	Norovirus Hu/GI.2/Jingzhou/2013401/CHN	no rank
+1406148	Norovirus Hu/GII.3/Jingzhou/2013402/CHN	no rank
+1413815	Feline astrovirus Viseu	no rank
+1418031	rhinovirus C5	no rank
+1418033	rhinovirus C15	no rank
+1418041	rhinovirus C36	no rank
+1418042	rhinovirus C28	no rank
+1418043	rhinovirus C19	no rank
+1418062	rhinovirus C20	no rank
+1425211	Saffold virus 2	no rank
+1431456	Hunnivirus	genus
+1431460	Hunnivirus A	no rank
+1432853	Norovirus Hu/GII.4/Jiangsu2/2012/CHN	no rank
+1433214	unclassified Gammacoronavirus	no rank
+1435148	Enterovirus A120	no rank
+1442164	Enterovirus B111	no rank
+1452516	Caprine kobuvirus	no rank
+1458701	Norovirus Hu/GII.2/HS255/2011/USA	no rank
+1458704	Norovirus Hu/GII.4/HS66/2001/USA	no rank
+1458705	Norovirus Hu/GII.6/HS245/2010/USA	no rank
+1460005	Rotavirus RVA/Human-wt/USA/12US1134/2012/G3P[9]	no rank
+1475062	Porcine stool-associated circular virus 4	species
+1477515	megrivirus C1	no rank
+1481451	Mosavirus	genus
+1481452	Mosavirus A	no rank
+1481453	Mosavirus A2	no rank
+1486684	Norovirus Hu/GII/BG1C0004/2010/BGD	no rank
+1486685	Norovirus Hu/GII/BG1C0066/2011/BGD	no rank
+1489836	Atlantic salmon calicivirus	no rank
+1498640	Norovirus Hu/GII.4/Shimane1/2009/JP	no rank
+1498649	Norovirus Hu/GII.4/Shimane2/2009/JP	no rank
+1498660	Norovirus Hu/GII.4/Osaka2/2010/JP	no rank
+1498661	Norovirus Hu/GII.4/Osaka3/2010/JP	no rank
+1498666	Norovirus Hu/GII.4/Hiroshima4/2010/JP	no rank
+1498669	Norovirus Hu/GII.4/Hokkaido4/2010/JP	no rank
+1498670	Norovirus Hu/GII.4/Niigata2/2010/JP	no rank
+1498674	Norovirus Hu/GII.4/Fukui3/2010/JP	no rank
+1498675	Norovirus Hu/GII.4/Fukui4/2010/JP	no rank
+1498676	Norovirus Hu/GII.4/Nagano3/2010/JP	no rank
+1498691	Norovirus Hu/GII.4/Shimane2/2011/JP	no rank
+1498702	Norovirus Hu/GII.4/Hiroshimacity3/2011/JP	no rank
+1498703	Norovirus Hu/GII.4/Hokkaido1/2011/JP	no rank
+1498707	Norovirus Hu/GII.4/Aomori7/2011/JP	no rank
+1498714	Norovirus Hu/GII.4/Hiroshima2/2011/JP	no rank
+1498716	Norovirus Hu/GII.4/Ehime3/2011/JP	no rank
+1498722	Norovirus Hu/GII.4/Akita5/2009/JP	no rank
+1498723	Norovirus Hu/GII.4/Fukui5/2009/JP	no rank
+1498732	Norovirus Hu/GII.4/Niigata5/2009/JP	no rank
+1498739	Norovirus Hu/GII.4/Aichi3/2010/JP	no rank
+1498747	Norovirus Hu/GII.4/Ehime4/2009/JP	no rank
+1498752	Norovirus Hu/GII.4/Chiba6/2011/JP	no rank
+1498753	Norovirus Hu/GII.4/Nagano26/2011/JP	no rank
+1498755	Norovirus Hu/GII.4/Osaka4/2011/JP	no rank
+1498758	Norovirus Hu/GII.4/Osaka1/2011/JP	no rank
+1498764	Norovirus Hu/GII.4/Niigata3/2011/JP	no rank
+1508224	Lucheng Rn rat coronavirus	no rank
+1511771	Avisivirus	genus
+1511775	Gallivirus	genus
+1511776	Gallivirus A	no rank
+1511778	Mischivirus	genus
+1511782	Pasivirus	genus
+1511783	Pasivirus A	no rank
+1511784	Pasivirus A1	no rank
+1511785	pasivirus A2	no rank
+1511802	Passerivirus	genus
+1511803	Passerivirus A	no rank
+1511804	Rosavirus	genus
+1511891	Dependoparvovirus primate1	species
+1513257	Gammapapillomavirus 12	species
+1513258	Gammapapillomavirus 13	species
+1514999	Norovirus GII/Hu/HKG/2013/GII.4/CUHK-NS-141	no rank
+1516080	HCBI9.212 virus	no rank
+1516081	MSSI2.225 virus	no rank
+1518337	Norovirus Hu/GII.4/Hokkaido1/2012/JP	no rank
+1518340	Norovirus Hu/GII.4/Aomori3/2012/JP	no rank
+1518347	Norovirus Hu/GII.4/Saitama2/2012/JP	no rank
+1518352	Norovirus Hu/GII.4/Fukui6/2012/JP	no rank
+1518361	Norovirus Hu/GII.4/Sakai3/2012/JP	no rank
+1518364	Norovirus Hu/GII.4/Shimane3/2012/JP	no rank
+1518365	Norovirus Hu/GII.4/Shimane5/2012/JP	no rank
+1518370	Norovirus Hu/GII.4/Ehime3/2012/JP	no rank
+1518371	Norovirus Hu/GII.4/GII4-HK01/2011/JP	no rank
+1518574	Burkina Faso astrovirus	species
+1518575	Human astrovirus BF34	no rank
+1525173	Human circovirus VS6600022	no rank
+1529909	Norovirus GI/Hu/JP/2007/GI.P3_GI.3/Shimizu/KK2866	no rank
+1529910	Norovirus GI/Hu/JP/2007/GI.P8_GI.8/Nagoya/KY531	no rank
+1529911	Norovirus GII/Hu/JP/2000/GII.P12_GII.12/Saitama/KU16	no rank
+1529914	Norovirus GII/Hu/JP/2001/GII.P22_GII.5/Saitama/T49	no rank
+1529915	Norovirus GII/Hu/JP/2002/GII.P12_GII.13/Saitama/T80	no rank
+1529916	Norovirus GII/Hu/JP/2002/GII.P16_GII.17/Saitama/T87	no rank
+1529917	Norovirus GII/Hu/JP/2002/GII.P5_GII.5/Saitama/T52	no rank
+1529918	Norovirus GII/Hu/JP/2007/GII.P15_GII.15/Sapporo/HK299	no rank
+1529919	Norovirus GII/Hu/JP/2007/GII.P21_GII.21/Kawasaki/YO284	no rank
+1529920	Norovirus GII/Hu/JP/2007/GII.P7_GII.14/Fukuoka/KK282	no rank
+1529921	Norovirus GII/Hu/JP/2007/GII.P7_GII.14/Sendai/YG99	no rank
+1529923	Norovirus GII/Hu/JP/2010/GII.P7_GII.7/Musashimurayama/TAKAsanKimchi	no rank
+1529924	Norovirus GII/Hu/JP/2011/GII/Yuzawa/Gira2HS	no rank
+1530249	unclassified Enterovirus A	no rank
+1530250	Enterovirus A119	no rank
+1530251	Picornaviridae sp.	species
+1534544	Chicken picornavirus 1	species
+1534545	avisivirus B1	no rank
+1534546	avisivirus C1	no rank
+1534547	Chicken picornavirus 4	species
+1534549	unclassified Gallivirus	no rank
+1537146	Rotavirus A/Rat-wt/GER/KS-11-573/2011/G3P[3]	no rank
+1538452	Feline astrovirus D1	no rank
+1539764	Norovirus Hu/GVIII/2-18/Tokyo/1986/JPN	no rank
+1541211	Cripavirus NB-1/2011/HUN	species
+1542744	Gemycircularvirus	genus
+1547495	Salivirus FHB	species
+1562064	hunnivirus A4	no rank
+1582094	Cosavirus JMY-2014	species
+1603962	Rabovirus A	no rank
+1604833	rhinovirus C54	no rank
+1611837	Chinook salmon bafinivirus	no rank
+1628834	Porcine kobuvirus JS-01-CHN/2013/China	no rank
+1634342	Norovirus Hu/GII/JP/2015/GII.P17_GII.17/Kawasaki308	no rank
+1634486	Mongoose feces-associated gemycircularvirus b	no rank
+1637496	Rotavirus I	no rank
+1640678	Norovirus Hu/GII/JP/2013/GII.P17_GII.17/Saitama5203	no rank
+1640679	Norovirus Hu/GII/JP/2013/GII.P17_GII.17/Saitama5309	no rank
+1646491	Norovirus Hu/GIX/3-250/Tokyo/1995/JPN	no rank
+1647924	Human papillomavirus KC5	species
+1661395	Ampivirus A1	no rank
+1662272	Dromedary astrovirus	species
+1663127	Posavirus 3	species
+1673638	Cyclovirus Equ1	no rank
+1673681	Gemycircularvirus C1c	no rank
+1678143	Paslahepevirus balayani	species
+1678145	Rocahepevirus ratti	species
+1712669	Norovirus GII/Hu/HKG/2015/GII.Pe_GII.17/CUHK-NS-682	no rank
+1721090	Tasmanian aquabirnavirus	species
+1723362	Norovirus Hu/GII.17/CHN/2015/ZHITHC-12	no rank
+1755587	Sicinivirus	genus
+1755588	Sicinivirus A	no rank
+1766557	Gallivirus Pf-CHK1/GV	species
+1766559	Avisivirus Pf-CHK1/AsV	species
+1776109	Goose dicistrovirus	species
+1777882	Norovirus GII/Hu/ZAF/2009/GII.P4_GII.4/Johannesburg/4175	no rank
+1777884	Norovirus GII/Hu/ZAF/2011/GII.P4_GII.4/Johannesburg/7028	no rank
+1777885	Norovirus GII/Hu/ZAF/2012/GII.P4_GII.4/CapeTown/10105	no rank
+1777888	Norovirus GII/Hu/ZAF/2012/GII.P4_GII.4/Empangeni/9693	no rank
+1795042	Rotavirus A pheasant-wt/HUN/216/2015/G23P[37]	no rank
+1795648	Picornavirales Tottori-HG1	species
+1795988	Pacific flying fox faeces associated gemycircularvirus-1	no rank
+1795991	Pacific flying fox faeces associated gemycircularvirus-12	no rank
+1803540	Norovirus Hu/GII/CN/2014/GII.17/1401084	no rank
+1803541	Norovirus Hu/GII/CN/2014/GII.17/1401169	no rank
+1803542	Norovirus Hu/GII/CN/2014/GII.17/1401184	no rank
+1803543	Norovirus Hu/GII/CN/2014/GII.17/1402047	no rank
+1803544	Norovirus Hu/GII/CN/2014/GII.17/FX141210-5	no rank
+1803545	Norovirus Hu/GII/CN/2014/GII.17/FX141226-31	no rank
+1803956	Parechovirus A	no rank
+1813613	Picornavirales Bu-3	species
+1813615	Picornavirales Bu-1	no rank
+1820160	Human feces pecovirus	species
+1821750	Cardiovirus B	no rank
+1821751	Cardiovirus C	no rank
+1835655	Rotavirus A RVA/Cow-tc/THA/61A/1989/G10P[5]	no rank
+1835656	Rotavirus A RVA/Cow-tc/USA/B223/1983/G10P[11]	no rank
+1835658	Rotavirus A RVA/Cow-tc/THA/A44/1989/G10P[11]	no rank
+1835659	Rotavirus A RVA/Cow-tc/THA/A5-10/1988/G8P[1]	no rank
+1836608	Canine kobuvirus	species
+1837216	unclassified Torovirus	no rank
+1837217	Goat torovirus	species
+1842895	Rotavirus G28	no rank
+1843734	Faeces associated gemycircularvirus 14	no rank
+1843739	Faeces associated gemycircularvirus 19	no rank
+1849328	Enterovirus goat/JL14	no rank
+1862824	Gemycircularvirus HV-GcV1	species
+1868215	Orthopneumovirus	genus
+1868658	Human astrovirus	species
+1882330	Rotavirus A RVA/Human-wt/THA/SKT-107/2013/G8P[8]	no rank
+1882333	Rotavirus A RVA/Human-wt/THA/PCB-656/2014/G8P[8]	no rank
+1884450	Husa-like virus KS-2016a	species
+1886598	Norovirus Hu/GII/JP/2016/GII.P16_GII.4_Sydney2012/Kawasaki194	no rank
+1891713	Alphapolyomavirus	genus
+1891714	Betapolyomavirus	genus
+1891715	Deltapolyomavirus	genus
+1891726	Alphapolyomavirus quintihominis	species
+1902501	Rosavirus B	no rank
+1902502	Rosavirus C	no rank
+1903318	Primate norovirus	no rank
+1903562	Norovirus Hu/GII/CN/2013/GII.17/13010141	no rank
+1906170	Bastrovirus-like_virus/VietNam/Bat/17819_21	species
+1906173	Bastrovirus/VietNam/Porcine/17489_85	species
+1906354	Human parechovirus 17	no rank
+1906355	Human parechovirus 18	no rank
+1906356	Human parechovirus 19	no rank
+1907771	Parus major densovirus	no rank
+1910928	Genomoviridae	family
+1910929	unclassified Gemycircularvirus	no rank
+1911104	King virus	species
+1914442	Rodent astrovirus	species
+1930298	Chicken stool-associated gemycircularvirus	no rank
+1930302	Chicken stool-associated circular virus	species
+1930508	Rasavirus sp.	species
+1930509	Husavirus sp.	species
+1930510	Posavirus sp.	species
+1933901	Rotavirus A RVA/Human-wt/NPL/07N1760/2007/G26P[19]	no rank
+1934258	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Tochigi-30	no rank
+1934259	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Tochigi-26	no rank
+1934260	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Tochigi-17	no rank
+1934261	Norovirus Hu/GII/JP/2004/GII.P12_GII.2/Tochigi-92	no rank
+1934265	Norovirus Hu/GII/JP/2014/GII.Pe_GII.2/Saitama-127	no rank
+1934266	Norovirus Hu/GII/JP/2015/GII.P2_GII.2/Saitama-169	no rank
+1934267	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Saitama-126	no rank
+1934268	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Saitama-125	no rank
+1934269	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Saitama-124	no rank
+1934270	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Saitama-123	no rank
+1934271	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Saitama-122	no rank
+1934272	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Saitama-121	no rank
+1934275	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Osaka-26	no rank
+1934276	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Osaka-225	no rank
+1934277	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Osaka-18	no rank
+1934279	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Osaka-023	no rank
+1934280	Norovirus Hu/GII/JP/2010/GII.P16_GII.2/Osaka-019	no rank
+1934281	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Miyagi-8	no rank
+1934283	Norovirus Hu/GII/JP/2015/GII.P2_GII.2/Miyagi-63	no rank
+1934284	Norovirus Hu/GII/JP/2014/GII.P16_GII.2/Kanagawa-52	no rank
+1934285	Norovirus Hu/GII/JP/2010/GII.P16_GII.2/Kanagawa-51	no rank
+1934287	Norovirus Hu/GII/JP/2009/GII.P16_GII.2/Kanagawa-49	no rank
+1934288	Norovirus Hu/GII/JP/2006/GII.P2_GII.2/Hokkaido-14	no rank
+1934289	Norovirus Hu/GII/JP/2008/GII.P2_GII.2/Hokkaido-15	no rank
+1934290	Norovirus Hu/GII/JP/2004/GII.P2_GII.2/Hokkaido-13	no rank
+1934292	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Hokkaido-18	no rank
+1934293	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Hokkaido-17	no rank
+1934294	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Yamaguchi-4	no rank
+1934297	Norovirus Hu/GII/JP/2011/GII.P16_GII.2/Hiroshima-26	no rank
+1934302	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Ehime-8	no rank
+1934303	Norovirus Hu/GII/JP/2013/GII.P16_GII.2/Ehime-6	no rank
+1934304	Norovirus Hu/GII/JP/2012/GII.P16_GII.2/Ehime-46	no rank
+1934307	Norovirus Hu/GII/JP/2010/GII.P16_GII.2/Ehime-43	no rank
+1941235	unclassified Genomoviridae	no rank
+1941236	Gemykibivirus	genus
+1954145	Rotavirus A RVA/Human-wt/VNM/SP193/2013/G1P[4]	no rank
+1955153	Picornavirales sp.	species
+1961679	Gammapapillomavirus 22	species
+1961681	Gammapapillomavirus 24	species
+1962299	Simian mastadenovirus B	no rank
+1964806	Coronavirus AcCoV-JC34	species
+1965089	Coronavirus HKU15	no rank
+1971450	Norovirus GII/Hu/HK/2016/GII.P16_GII.2/CUHK-NS-1082	no rank
+1973200	Rotavirus A RVA/Human-wt/JPN/IS1078/2015/G3P[8]	no rank
+1973203	Rotavirus A RVA/Human-wt/JPN/CH1020/2016/G2P[4]	no rank
+1973205	Rotavirus A RVA/Human-wt/JPN/K-21-16/2016/G2P[4]	no rank
+1973206	Rotavirus A RVA/Human-wt/JPN/MI1132/2016/G2P[4]	no rank
+1974596	Shearwaterpox virus	no rank
+1980633	Betapolyomavirus canis	species
+1980915	Novirhabdovirus hirame	species
+1980916	Novirhabdovirus piscine	species
+1980917	Novirhabdovirus salmonid	species
+1980918	Novirhabdovirus snakehead	species
+1981916	Salmovirus WFRC1	species
+1985366	Gemygorvirus	genus
+1985367	Gemykrogvirus	genus
+1985393	Porcine associated gemycircularvirus 1	no rank
+1985416	Bovine associated gemykrogvirus 1	no rank
+1985426	Mallard associated gemygorvirus 1	no rank
+1985427	pteropus associated gemygorvirus 1	no rank
+1985982	Avisivirus B	no rank
+1985983	Avisivirus C	no rank
+1986113	Chinook salmon nidovirus 1	no rank
+1986960	Ampivirus apilisi	species
+1986961	Ampivirus	genus
+2003649	Cosavirus B	no rank
+2003650	Cosavirus D	no rank
+2003651	Cosavirus E	no rank
+2004487	Human associated gemykibivirus 1	no rank
+2004960	Human associated gemykibivirus 3	no rank
+2004963	Mongoose associated gemykibivirus 1	no rank
+2016461	Giant panda associated gemycircularvirus	species
+2021738	Hudisavirus sp.	species
+2025077	Rabovirus	genus
+2029771	Tioga picorna-like virus 1	species
+2032983	rhinovirus C53	no rank
+2034827	cardiovirus C1	no rank
+2035045	rhinovirus C47	no rank
+2045066	rhinovirus C21	no rank
+2045067	rhinovirus C23	no rank
+2045070	rhinovirus C27	no rank
+2045073	rhinovirus C31	no rank
+2045074	rhinovirus C33	no rank
+2045078	rhinovirus C41	no rank
+2045079	rhinovirus C44	no rank
+2049444	Gammapapillomavirus sp.	species
+2050018	Rodent coronavirus	species
+2059380	Flamingopox virus FGPVKD09	no rank
+2080833	unclassified Avisivirus	no rank
+2094116	rhinovirus C56	no rank
+2109373	Chicken stool associated circular virus 1	species
+2109374	Chicken stool associated circular virus 2	species
+2152662	Coxsackievirus A16 (strain CVA16-GZ)	no rank
+2169561	Ortervirales	order
+2169577	Solemoviridae	family
+2169595	Firstpapillomavirinae	subfamily
+2169640	Shanbavirus	genus
+2170004	Megrivirus A	no rank
+2170005	Megrivirus B	no rank
+2170006	Megrivirus C	no rank
+2170191	Shanbavirus A	no rank
+2184393	Apodemus agrarius picornavirus	species
+2202565	Genomoviridae sp.	species
+2204151	unclassified DNA viruses	no rank
+2219049	Husavirus	genus
+2219055	Posavirus	genus
+2487724	Enterovirus A121	no rank
+2487725	Enterovirus B107	no rank
+2497569	Negarnaviricota	phylum
+2497570	Haploviricotina	subphylum
+2497571	Polyploviricotina	subphylum
+2497574	Monjiviricetes	class
+2497577	Insthoviricetes	class
+2499398	Arnidovirineae	suborder
+2499399	Cornidovirineae	suborder
+2499403	Tornidovirineae	suborder
+2499411	Articulavirales	order
+2499607	Variarterivirinae	subfamily
+2499674	Betaarterivirus	genus
+2501931	Orthocoronavirinae	subfamily
+2508209	Tobaniviridae	family
+2508210	Piscanivirinae	subfamily
+2508211	Oncotshavirus	genus
+2509474	Buldecovirus	subgenus
+2509480	Duvinacovirus	subgenus
+2509481	Embecovirus	subgenus
+2509487	Igacovirus	subgenus
+2509492	Luchacovirus	subgenus
+2509496	Minacovirus	subgenus
+2509505	Pedacovirus	subgenus
+2509508	Renitovirus	subgenus
+2509510	Salnivirus	subgenus
+2509511	Sarbecovirus	subgenus
+2509512	Setracovirus	subgenus
+2509514	Tegacovirus	subgenus
+2555550	rhinovirus C55	no rank
+2559587	Riboviria	realm
+2560069	Avulavirinae	subfamily
+2560080	Rubulavirinae	subfamily
+2560090	Anativirus	genus
+2560174	Metaavulavirus	genus
+2560194	Orthoavulavirus	genus
+2560195	Orthorubulavirus	genus
+2560219	Salovirus	genus
+2560317	avian paramyxovirus 7	no rank
+2560319	avian paramyxovirus 1	no rank
+2560525	Human orthorubulavirus 2	no rank
+2560526	Human orthorubulavirus 4	no rank
+2560598	Mischivirus D	no rank
+2560615	Nordland virus	no rank
+2560697	Rabovirus D	no rank
+2569586	Canada goose coronavirus	species
+2571082	Human lung-associated vientovirus FB	no rank
+2583366	Lates calcarifer birnavirus	no rank
+2585030	unclassified Riboviria	no rank
+2594528	Norovirus GIX	clade
+2628399	unclassified Husavirus	no rank
+2650411	Enterovirus C104	no rank
+2682606	Rabovirus D1	no rank
+2691036	Enterovirus C113	no rank
+2697049	Severe acute respiratory syndrome coronavirus 2	no rank
+2724758	unclassified Luchacovirus	no rank
+2730119	unclassified Orthocoronavirinae	no rank
+2731341	Duplodnaviria	realm
+2731342	Floreoviria	realm
+2731360	Heunggongvirae	kingdom
+2731361	Peploviricota	phylum
+2731363	Herviviricetes	class
+2732004	Varidnaviria	realm
+2732005	Bamfordvirae	kingdom
+2732007	Nucleocytoviricota	phylum
+2732008	Preplasmiviricota	phylum
+2732092	Shotokuvirae	kingdom
+2732396	Orthornavirae	kingdom
+2732397	Pararnavirae	kingdom
+2732405	Duplornaviricota	phylum
+2732406	Kitrinoviricota	phylum
+2732407	Lenarviricota	phylum
+2732408	Pisuviricota	phylum
+2732409	Artverviricota	phylum
+2732415	Cossaviricota	phylum
+2732416	Cressdnaviricota	phylum
+2732421	Papovaviricetes	class
+2732422	Quintoviricetes	class
+2732423	Arfiviricetes	class
+2732424	Repensiviricetes	class
+2732458	Chrymotiviricetes	class
+2732459	Resentoviricetes	class
+2732461	Alsuviricetes	class
+2732462	Flasuviricetes	class
+2732464	Magsaviricetes	class
+2732506	Pisoniviricetes	class
+2732507	Stelpaviricetes	class
+2732514	Revtraviricetes	class
+2732515	Blubervirales	order
+2732525	Pokkesviricetes	class
+2732526	Asfuvirales	order
+2732527	Chitovirales	order
+2732532	Sepolyvirales	order
+2732533	Zurhausenvirales	order
+2732534	Piccovirales	order
+2732536	Cirlivirales	order
+2732539	Geplafuvirales	order
+2732540	Ghabrivirales	order
+2732541	Reovirales	order
+2732543	Hepelivirales	order
+2732545	Amarillovirales	order
+2732546	Nodamuvirales	order
+2732547	Recrevirales	order
+2732551	Stellavirales	order
+2732553	Sobelivirales	order
+2732559	Rowavirales	order
+2732652	Redondoviridae	family
+2732653	Torbevirus	genus
+2732655	Vientovirus	no rank
+2733224	Blattambidensovirus	genus
+2733290	Metahepadnavirus	genus
+2734519	Anativirus biphaco	species
+2734523	Cardiovirus D	no rank
+2746927	Bluegill hepatitis B virus	no rank
+2748377	unclassified Cressdnaviricota	no rank
+2748378	Cressdnaviricota sp.	species
+2749421	Enterovirus C105	no rank
+2757770	cosavirus A2	no rank
+2757771	cosavirus A3	no rank
+2757772	cosavirus A4	no rank
+2757777	cosavirus A9	no rank
+2757783	cosavirus A15	no rank
+2757785	cosavirus A17	no rank
+2757787	cosavirus A19	no rank
+2757788	cosavirus A20	no rank
+2760809	enterovirus A114	no rank
+2760811	enterovirus B112	no rank
+2760813	enterovirus B79	no rank
+2760818	enterovirus C102	no rank
+2760820	enterovirus C118	no rank
+2764087	gallivirus A1	no rank
+2773293	rabovirus A1	no rank
+2773315	sicinivirus A1	no rank
+2777131	rhinovirus C51	no rank
+2777132	rhinovirus C13	no rank
+2777133	rhinovirus C46	no rank
+2777135	rhinovirus C50	no rank
+2777136	rhinovirus B100	no rank
+2777137	rhinovirus B101	no rank
+2777138	rhinovirus B102	no rank
+2777139	rhinovirus B103	no rank
+2777143	rhinovirus A105	no rank
+2777144	rhinovirus A106	no rank
+2777147	rhinovirus A1B	no rank
+2805939	Circular ssDNA virus sp.	species
+2842243	Leviviricetes	class
+2842415	Gammarhabdovirinae	subfamily
+2842845	Mahrahovirus	genus
+2844505	Gemycircularvirus porci1	species
+2844550	Gemygorvirus malas1	species
+2844553	Gemygorvirus ptero1	species
+2844581	Gemykibivirus humas1	species
+2844583	Gemykibivirus humas3	species
+2844590	Gemykibivirus monas1	species
+2844597	Gemykibivirus ptero1	species
+2844626	Gemykrogvirus bovas1	species
+2844629	Gemykrogvirus galga2	species
+2847270	rosavirus C4	no rank
+2847848	megrivirus C2	no rank
+2848127	swine hepatitis E virus genotype 3a	no rank
+2849715	Cowden I virus	no rank
+2849733	Ehime virus	no rank
+2870379	anativirus B1	no rank
+2870393	enterovirus A122	no rank
+2870394	enterovirus A123	no rank
+2870395	enterovirus A124	no rank
+2871093	tremovirus A1	no rank
+2871196	rosavirus B2	no rank
+2892554	Porcine associated circular DNA virus 5	no rank
+2902768	megrivirus A2	no rank
+2902769	megrivirus B3CP-APO	no rank
+2905673	parainfluenza virus 5	no rank
+2919880	aichivirus B3	no rank
+2942679	Rohanvirales	order
+2946186	Sedoreoviridae	family
+2946187	Spinareoviridae	family
+2946627	Caphthovirinae	subfamily
+2946630	Ensavirinae	subfamily
+2946633	Heptrevirinae	subfamily
+2946635	Kodimesavirinae	subfamily
+2946639	Orthohepevirinae	subfamily
+2946640	Paavivirinae	subfamily
+2948857	Paslahepevirus	genus
+2948883	Rocahepevirus	genus
+2955291	Alphainfluenzavirus influenzae	species
+2955465	Betainfluenzavirus influenzae	species
+2955746	Deltapolyomavirus sextihominis	species
+2955935	Gammainfluenzavirus influenzae	species
+2956468	Sobemovirus SMAMV	species
+2974724	Pangolin parainfluenza 3 virus	no rank
+2978453	Norovirus GVIII	clade
+3044472	Orthoherpesviridae	family
+3044782	Orthoflavivirus	genus
+3048148	Metapneumovirus hominis	species
+3048151	Avibirnavirus gumboroense	species
+3048176	Blosnavirus lati	species
+3048417	Alphatorquevirus homin15	species
+3048459	Orthoflavivirus zikaense	species
+3049952	Respirovirus laryngotracheitidis	species
+3049953	Respirovirus pneumoniae	species
+3049954	Orthopneumovirus hominis	species
+3050248	Orthopneumovirus bovis	species
+3050276	Varicellovirus equidalpha1	species
+3050281	Percavirus equidgamma2	species
+3050292	Simplexvirus humanalpha1	species
+3050295	Cytomegalovirus humanbeta5	species
+3050298	Roseolovirus humanbeta7	species
+3050299	Lymphocryptovirus humangamma4	species
+3050308	Cytomegalovirus macacinebeta3	species
+3051373	Metaavulavirus tennessense	species
+3051375	Orthoavulavirus javaense	species
+3052152	Cyclovirus caballo	species
+3052556	Orthorubulavirus hominis	species
+3052557	Orthorubulavirus laryngotracheitidis	species
+3052558	Orthorubulavirus mammalis	species
+3052608	Pegivirus hominis	species
+3059782	Blattambidensovirus incertum1	species
+3079366	Hepeviridae	family
+3136119	bovine respiratory syncytial virus	no rank
+3151844	Ringavirales	order
+3152106	Adamaviridae	family
+3152118	Endolinaviridae	family
+3152143	Pecoviridae	family
+3152146	Pistolviridae	family
+3152209	Feraresvirinae	subfamily
+3152476	Dolmedivirus	genus
+3152695	Hudisavirus	genus
+3153056	Amaruvirus	genus
+3153063	Yaviravirus	genus
+3153072	Pistolvirus	genus
+3241303	Senecavirus valles	species
+3241304	Shanbavirus aminfuli	species
+3241406	Mastadenovirus blackbeardi	species
+3241411	Mastadenovirus caesari	species
+3241420	Mastadenovirus dominans	species
+3241426	Mastadenovirus faecale	species
+3241429	Mastadenovirus longumcaudae	species
+3394917	Salovirus nordlandense	species
+3407641	Hepatovirus ahepa	species
+3412625	Commensaviricota	phylum
+3412694	Polisuviricotina	subphylum
+3412723	Cardeaviricetes	class
+3412727	Pharingeaviricetes	class
+3418604	Betacoronavirus pandemicum	species
+3418650	Lentivirus humimdef1	species
+3420546	Sanitavirales	order
+3421323	Betatotivirineae	suborder
+3422298	Orthoreovirus mammalis	species
+3426216	Alphanodavirus nodamuraense	species
+3426267	Alpharetrovirus avileu	species
+3426270	Alpharetrovirus avirousar	species
+3426271	Alpharetrovirus avisar10	species
+3426330	Amaruvirus aka	species
+3426474	Asfivirus haemorrhagiae	species
+3426505	Avastrovirus galli	species
+3426542	Avihepadnavirus anatigruidae	species
+3426548	Avipoxvirus canarypox	species
+3426549	Avipoxvirus flamingopox	species
+3426556	Avisivirus begallu	species
+3426557	Avisivirus cechici	species
+3427237	Betanodavirus epinepheli	species
+3427238	Betanodavirus pseudocarangis	species
+3427239	Betanodavirus takifugui	species
+3427240	Betanodavirus verasperi	species
+3427296	Betaretrovirus ovijaa	species
+3427728	Cardiovirus ranori	species
+3427731	Cardiovirus saffoldi	species
+3427732	Cardiovirus theileri	species
+3428094	Cosavirus asiani	species
+3428095	Cosavirus bepakis	species
+3428096	Cosavirus depakis	species
+3428097	Cosavirus eaustrali	species
+3428295	Dicipivirus acadici	species
+3428315	Dolmedivirus noldo	species
+3428500	Enterovirus alphacoxsackie	species
+3428501	Enterovirus alpharhino	species
+3428502	Enterovirus betacoxsackie	species
+3428503	Enterovirus betarhino	species
+3428504	Enterovirus cerhino	species
+3428505	Enterovirus coxsackiepol	species
+3428506	Enterovirus deconjuncti	species
+3428509	Enterovirus geswini	species
+3428903	Gallivirus afowli	species
+3428959	Gammaretrovirus murleu	species
+3429810	Hudisavirus sewis	species
+3429868	Hunnivirus amagyari	species
+3430604	Mahrahovirus faecivivens	species
+3430626	Mamastrovirus felis	species
+3430629	Mamastrovirus hominis	species
+3430631	Mamastrovirus melbournense	species
+3430633	Mamastrovirus mustelae	species
+3430637	Mamastrovirus suisorientalis	species
+3430641	Mamastrovirus virginiaense	species
+3430779	Megrivirus aturhepa	species
+3430780	Megrivirus berockdo	species
+3430781	Megrivirus chigalli	species
+3430817	Metahepadnavirus lepomi	species
+3430896	Mischivirus defoxi	species
+3430961	Mosavirus acanmo	species
+3431196	Norovirus norwalkense	species
+3431302	Orthohepadnavirus hominoidei	species
+3431307	Orthohepadnavirus marmotae	species
+3431395	Parechovirus ahumpari	species
+3431402	Pasivirus agallia	species
+3431404	Passerivirus ahokothi	species
+3431463	Orthohepadnavirus sciuri	species
+3431486	Orthopoxvirus taterapox	species
+3431493	Orthoreovirus avis	species
+3431498	Orthoreovirus piscis	species
+3431696	Pistolvirus ichi	species
+3432090	Rabovirus aneyoci	species
+3432093	Rabovirus dehomo	species
+3432190	Rosavirus brorati	species
+3432191	Rosavirus chewhibe	species
+3432193	Rotavirus alphagastroenteritidis	species
+3432195	Rotavirus betagastroenteritidis	species
+3432196	Rotavirus deltagastroenteritidis	species
+3432197	Rotavirus gammagastroenteritidis	species
+3432198	Rotavirus iotagastroenteritidis	species
+3432202	Rotavirus phigastroenteritidis	species
+3432203	Rotavirus tritogastroenteritidis	species
+3432241	Salivirus aklasse	species
+3432263	Sapelovirus anglia	species
+3432266	Sapovirus sapporoense	species
+3432442	Sicinivirus ahiberni	species
+3432768	Teschovirus asilesi	species
+3432911	Torbevirus viento	species
+3432977	Tremovirus aetremori	species
+3433542	Yaviravirus kapata	species
+3433740	Deltacoronavirus lonchurae	species
+3433742	Deltacoronavirus suis	species
+3433756	Alphacoronavirus chicagoense	species
+3433757	Betacoronavirus gravedinis	species
+3433758	Betacoronavirus hongkongense	species
+3433759	Betacoronavirus muris	species
+3433766	Gammacoronavirus galli	species
+3433770	Alphacoronavirus ratti	species
+3433778	Alphacoronavirus neovisontis	species
+3433789	Alphacoronavirus porci	species
+3433792	Torovirus bovis	species
+3433794	Torovirus suis	species
+3433808	Oncotshavirus oncorhynchi	species
+3433809	Alphacoronavirus amsterdamense	species
+3433814	Alphacoronavirus suis	species
+3700683	Hepaciviridae	family
+3700964	Euflavivirus	subgenus
+3703182	Mamastrovirus suisvulgaris	species
+3718166	unclassified Hudisavirus	no rank

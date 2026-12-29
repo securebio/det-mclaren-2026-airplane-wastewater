@@ -1,0 +1,406 @@
+---
+title: "Prepare human-virus clade counts"
+author: "Mike"
+date: today
+format:
+  html:
+    toc: true
+    df-print: paged
+---
+
+Restricts the vertebrate-infecting virus (VV) counts in `data/vv-clade-counts.tsv.gz` to reads that could plausibly be human-derived, and writes `data/hv-clade-counts.tsv.gz`: one row per library and taxon, with the three clade-count columns recomputed from the retained reads. A library-taxon pair absent from the output has no retained reads. Also writes `data/hv-clade-counts-at-depth.tsv.gz`, the distinct human-virus reads expected in each library at a common sequencing depth; see [Distinct reads at a common depth](#distinct-reads-at-a-common-depth).
+
+The rule selects taxa whose directly assigned reads are retained. It does not select which taxa count as human viruses in later analyses, so the output has rows for taxa that fail the rule but have retained reads beneath them; see [What a row means](#what-a-row-means).
+
+The host calls come from `hostassign/results_v0.1.1_sp/host_calls.tsv`; see `hostassign/README.md` for how they were produced. `data/vv-host-classification.tsv` records the rule's outcome for each taxon; see [Classification table](#classification-table).
+
+```{r setup}
+#| output: false
+library(tidyverse)
+library(here)
+options(warn = 1) # print warnings as they occur
+
+vv_clade_counts <- here("data", "vv-clade-counts.tsv.gz") |>
+  read_tsv(show_col_types = FALSE)
+vv_cluster_sizes <- here("data", "vv-cluster-sizes.tsv.gz") |>
+  read_tsv(show_col_types = FALSE)
+vv_taxonomy <- here("data", "vv-taxonomy.tsv.gz") |>
+  read_tsv(show_col_types = FALSE)
+host_calls <- here("hostassign", "results_v0.1.1_sp", "host_calls.tsv") |>
+  read_tsv(show_col_types = FALSE) |>
+  left_join(vv_taxonomy, by = "taxid", relationship = "one-to-one")
+```
+
+## Retained taxa
+
+```{r}
+# A taxon's reads are retained when `p_ww_human_source`, the probability that
+# a wastewater detection of the taxon comes from infected humans, is at least
+# this value.
+hv_p_threshold <- 0.6
+
+# An "sp." bin holds sequences that were not identified to a named species.
+# Every such bin is excluded whatever its score. That includes a genus's own
+# bin, such as "Husavirus sp.", which is no more specific than the genus, and
+# genera are not scored.
+hv_sp_bins <- vv_taxonomy |>
+  filter(str_detect(name, " sp\\.$")) |>
+  pull(taxid)
+
+hv_taxa <- host_calls |>
+  filter(p_ww_human_source >= hv_p_threshold) |>
+  pull(taxid) |>
+  setdiff(hv_sp_bins)
+```
+
+## Classification table
+
+`data/vv-host-classification.tsv` records how the rule treats each taxon in the pipeline's output: one row per taxon in `data/vv-taxonomy.tsv.gz`, with its score, a `status` that says whether its directly assigned reads are retained and if not why, and the `hostassign` columns that help in judging a score.
+
+```{r}
+# The taxa that `hostassign`'s rank filter dropped. The other unscored taxa
+# were skipped for having no NCBI Virus nucleotide records.
+hv_above_species <- here("hostassign", "results_v0.1.1_sp", "dropped_taxids.tsv") |>
+  read_tsv(show_col_types = FALSE) |>
+  filter(reason == "above species") |>
+  pull(taxid)
+
+vv_host_classification <- vv_taxonomy |>
+  left_join(
+    select(
+      host_calls, taxid, p_ww_human_source, p_infects_human, primary_host,
+      n_records, n_records_with_host, pct_records_host_human
+    ),
+    by = "taxid", relationship = "one-to-one"
+  ) |>
+  mutate(
+    # The first condition that holds sets the status, so an "sp." bin has that
+    # status whatever its score
+    status = case_when(
+      taxid %in% hv_above_species ~ "not scored: above species",
+      is.na(p_ww_human_source) ~ "not scored: no NCBI Virus records",
+      taxid %in% hv_sp_bins ~ "excluded: sp. bin",
+      p_ww_human_source < hv_p_threshold ~ "excluded: score below threshold",
+      .default = "retained"
+    )
+  ) |>
+  select(
+    taxid, name, rank, family, genus, species, p_ww_human_source, status,
+    p_infects_human, primary_host,
+    n_records, n_records_with_host, pct_records_host_human
+  ) |>
+  arrange(family, genus, species, name)
+
+stopifnot(
+  setequal(filter(vv_host_classification, status == "retained")$taxid, hv_taxa),
+  # No taxon was both dropped by the rank filter and scored
+  is.na(filter(vv_host_classification, status == "not scored: above species")$p_ww_human_source),
+  # The two taxa that `hostassign`'s log reports skipping for lack of records
+  setequal(
+    filter(vv_host_classification, status == "not scored: no NCBI Virus records")$taxid,
+    c(158465, 585065)
+  )
+)
+
+write_tsv(vv_host_classification, here("data", "vv-host-classification.tsv"))
+
+count(vv_host_classification, status)
+```
+
+## Recomputed clade counts
+
+```{r}
+# Each taxon's ancestors, itself included, walked up the parent links. The root
+# is its own parent, which ends the walk.
+vv_parents <- vv_clade_counts |> distinct(taxid, parent_taxid)
+stopifnot(!anyDuplicated(vv_parents$taxid))
+vv_ancestors <- tibble(taxid = vv_parents$taxid, ancestor = vv_parents$taxid)
+new <- vv_ancestors
+repeat {
+  new <- new |>
+    left_join(vv_parents, by = c("ancestor" = "taxid")) |>
+    filter(parent_taxid != ancestor) |>
+    transmute(taxid, ancestor = parent_taxid)
+  if (nrow(new) == 0) break
+  vv_ancestors <- bind_rows(vv_ancestors, new)
+}
+
+roll_up <- function(direct) {
+  direct |>
+    inner_join(vv_ancestors, by = "taxid", relationship = "many-to-many") |>
+    summarize(.by = c(library_id, ancestor), across(starts_with("reads_direct_"), sum)) |>
+    rename(taxid = ancestor) |>
+    rename_with(\(x) str_replace(x, "^reads_direct_", "reads_clade_"))
+}
+
+hv_clade_counts <- vv_clade_counts |>
+  select(library_id, taxid, starts_with("reads_direct_")) |>
+  filter(taxid %in% hv_taxa) |>
+  roll_up() |>
+  # The VV table has rows for retained taxa with no direct reads, which would
+  # otherwise give all-zero rows here for them and their ancestors.
+  filter(if_any(starts_with("reads_clade_"), \(x) x > 0))
+```
+
+```{r}
+# The same summation with nothing removed must reproduce the pipeline's own
+# clade counts; if it does not, the parent links or the join are wrong.
+stopifnot(
+  vv_clade_counts |>
+    select(library_id, taxid, starts_with("reads_direct_")) |>
+    roll_up() |>
+    full_join(
+      select(vv_clade_counts, library_id, taxid, starts_with("reads_clade_")),
+      by = c("library_id", "taxid"), suffix = c("", "_pipeline")
+    ) |>
+    filter(
+      if_any(everything(), is.na) |
+        reads_clade_total != reads_clade_total_pipeline |
+        reads_clade_dedup != reads_clade_dedup_pipeline |
+        reads_clade_total_by_exemplar != reads_clade_total_by_exemplar_pipeline
+    ) |>
+    nrow() == 0
+)
+```
+
+```{r}
+write_tsv(hv_clade_counts, here("data", "hv-clade-counts.tsv.gz"))
+```
+
+## Distinct reads at a common depth
+
+The number of distinct (deduplicated) reads in a library depends on how deeply the library was sequenced, so comparisons of distinct reads between libraries need a common depth. This section computes, for each library, the number of distinct human-virus reads expected when the library is rarefied to a common depth, and writes them as clade counts in `data/hv-clade-counts-at-depth.tsv.gz`.
+
+The common depth is set from the second round (delivery `BCL-PR-2025-08-11-a`), whose airplane–influent regressions use dates when both sample types were sequenced. We take the deepest library of each collected sample of either type on those dates, then take the smallest of those depths, which is the greatest depth that keeps a library of every sample. We round it down to two significant digits, so that the manuscript can state the depth exactly as a round number. We report expectations for every library of either delivery that reaches this depth, so the libraries of the 4-day delivery (`NAO-240212Esv`) are rarefied to the depth that the 25-day delivery sets, which lets the two deliveries be compared.
+
+We calculate the expectation by individual-based rarefaction, treating read pairs as individuals and duplicate clusters as species in equation 13 of [Hurlbert (1971)](https://doi.org/10.2307/1934145). In a library of $N$ sequenced read pairs, a cluster of $k$ pairs contributes one distinct read if at least one of its pairs is among the $n$ drawn uniformly without replacement. The probability of this event is
+
+$$
+1 - \frac{\binom{N-k}{n}}{\binom{N}{n}}.
+$$
+
+For each taxon, we sum this probability over the clusters whose exemplar passes the human-virus rule and falls at or below that taxon. We use the cluster sizes and multiplicities in `data/vv-cluster-sizes.tsv.gz` and write the expectations unrounded.
+
+```{r}
+# One row per library of either delivery
+depth_libraries <- here("data", "libraries.tsv") |>
+  read_tsv(show_col_types = FALSE) |>
+  left_join(
+    here("data", "library-stats.tsv") |>
+      read_tsv(show_col_types = FALSE) |>
+      select(library_id, total_reads),
+    by = "library_id", relationship = "one-to-one"
+  ) |>
+  left_join(
+    here("data", "processed-samples-metadata.rds") |>
+      read_rds() |>
+      select(processed_sample_id, collected_sample_id, collection_date, sample_type),
+    by = "processed_sample_id", relationship = "many-to-one"
+  )
+stopifnot(!anyNA(select(
+  depth_libraries, total_reads, collected_sample_id,
+  collection_date, sample_type
+)))
+# The second round sets the common depth
+depth_delivery <- "BCL-PR-2025-08-11-a"
+sample_depths <- depth_libraries |>
+  filter(delivery_id == depth_delivery) |>
+  filter(sample_type %in% c("airplane", "influent")) |>
+  filter(.by = collection_date, n_distinct(sample_type) == 2) |>
+  summarize(.by = collected_sample_id, deepest = max(total_reads))
+stopifnot(nrow(sample_depths) > 0)
+# The greatest depth that keeps a library of every sample, rounded down to two
+# significant digits
+greatest_depth <- min(sample_depths$deepest)
+depth_unit <- 10^(floor(log10(greatest_depth)) - 1)
+common_depth <- as.integer(floor(greatest_depth / depth_unit) * depth_unit)
+
+# The probability that at least one read pair of a cluster of `cluster_size`
+# pairs is among `depth` pairs drawn without replacement from a library of
+# `total_reads` pairs. This is the upper tail of the built-in hypergeometric
+# distribution: "the number of white balls drawn without replacement from an
+# urn which contains both black and white balls", with m = number of white
+# balls, n = number of black balls, k = number of balls drawn.
+p_represented <- function(cluster_size, total_reads, depth) {
+  phyper(
+    0,
+    m = cluster_size, n = total_reads - cluster_size,
+    k = depth, lower.tail = FALSE
+  )
+}
+stopifnot(
+  # A made-up library of 10 read pairs rarefied to 5. A cluster of two pairs
+  # is missed when both are among the 5 not drawn, with probability
+  # (5/10) * (4/9) = 2/9, and a cluster of one pair is drawn with probability
+  # 1/2.
+  isTRUE(all.equal(p_represented(c(2, 1), total_reads = 10, depth = 5), c(7 / 9, 1 / 2))),
+  # A library rarefied to its own depth keeps every cluster
+  p_represented(1:3, total_reads = 100, depth = 100) == 1
+)
+
+# One row per library at or above the common depth and taxon with a retained
+# cluster at or below it. `reads_clade_dedup` is the number of those clusters,
+# which is the taxon's distinct reads at full depth; it is kept for the checks
+# below and not written.
+hv_clade_counts_at_depth <- vv_cluster_sizes |>
+  filter(taxid %in% hv_taxa) |>
+  inner_join(
+    select(depth_libraries, library_id, total_reads),
+    by = "library_id", relationship = "many-to-one"
+  ) |>
+  filter(total_reads >= common_depth) |>
+  summarize(
+    .by = c(library_id, taxid),
+    reads_direct_dedup_expected =
+      sum(n_clusters * p_represented(cluster_size, total_reads, common_depth)),
+    reads_direct_dedup = sum(n_clusters)
+  ) |>
+  roll_up() |>
+  mutate(depth = common_depth, .after = taxid)
+
+at_depth_check <- hv_clade_counts_at_depth |>
+  full_join(
+    hv_clade_counts |>
+      semi_join(hv_clade_counts_at_depth, by = "library_id") |>
+      filter(reads_clade_dedup > 0) |>
+      select(library_id, taxid, reads_clade_dedup),
+    by = c("library_id", "taxid"), suffix = c("", "_counts")
+  ) |>
+  left_join(
+    select(depth_libraries, library_id, total_reads),
+    by = "library_id"
+  )
+stopifnot(
+  # Every library at or above the common depth is in the table
+  setequal(
+    hv_clade_counts_at_depth$library_id,
+    filter(depth_libraries, total_reads >= common_depth)$library_id
+  ),
+  # The clusters reproduce the distinct reads at full depth of every library
+  # and taxon, with no pair in only one of the two tables
+  !anyNA(at_depth_check),
+  at_depth_check$reads_clade_dedup == at_depth_check$reads_clade_dedup_counts,
+  # Every expectation is above zero and no larger than the count at full
+  # depth
+  at_depth_check$reads_clade_dedup_expected > 0,
+  at_depth_check$reads_clade_dedup_expected <=
+    at_depth_check$reads_clade_dedup * (1 + 1e-12)
+)
+
+hv_clade_counts_at_depth |>
+  select(-reads_clade_dedup) |>
+  write_tsv(here("data", "hv-clade-counts-at-depth.tsv.gz"))
+```
+
+## What a row means
+
+A row's clade count is the retained reads assigned to that taxon or to any taxon beneath it. The taxon itself need not pass the rule. No taxon above species is scored, so no genus or family passes, and the row of every such taxon counts only the retained reads of the species and lower taxa beneath it. This is the intended design: A genus is analyzed from the reads of the descendants that pass the rule.
+
+The reads assigned directly to an unscored taxon are therefore dropped whatever the scores of its members. The largest case is the genus Salivirus, where every scored taxon passes the threshold but the reads assigned to the genus itself are dropped; [Taxa that fail the rule](#taxa-that-fail-the-rule) lists the unscored taxa with the reads assigned directly to them.
+
+A scored taxon that fails the rule can also have a row. For example, Mammalian orthoreovirus 3 scores 0.34 and its strain Mammalian orthoreovirus 3 Dearing scores 0.69, so the row of Mammalian orthoreovirus 3 counts the reads assigned to the Dearing strain and leaves out the reads assigned to Mammalian orthoreovirus 3 itself. Rotavirus C is a similar case: It scores 0.57, and its row counts only the reads of the taxa beneath it that pass.
+
+Some reads can be placed only at a clade and not at one of its members, and the rule has to either count or drop them. The current rule drops them, since it keeps a taxon's direct reads only when the taxon itself passes. An alternative that we have not adopted would also keep the direct reads of every ancestor of a passing taxon. That rule would discard only the reads assigned directly to taxa we doubt and beneath no ancestor we trust, and so would retain more reads, at the cost of counting reads at a mixed-host clade that may come from its animal-infecting members.
+
+The table below lists the scored taxa that fail the rule but have a row with retained reads, with those reads summed over all libraries.
+
+```{r}
+hv_clade_counts |>
+  filter(!taxid %in% hv_taxa) |>
+  summarize(.by = taxid, reads_clade_total = sum(reads_clade_total)) |>
+  filter(reads_clade_total > 0) |>
+  inner_join(host_calls, by = "taxid") |>
+  select(taxid, name, rank, p_ww_human_source, primary_host, reads_clade_total) |>
+  arrange(desc(reads_clade_total))
+```
+
+## The two read totals no longer agree at the root
+
+The pipeline counts reads in two ways. `reads_clade_total` counts each read under the taxon the read itself was assigned to. `reads_clade_total_by_exemplar` counts each read under the taxon assigned to the exemplar of its duplicate cluster, and `reads_clade_dedup` counts the exemplars, so these two columns share an assignment. Duplicates in a cluster are not always assigned the same taxon; for example, an exemplar can be assigned to a species while a duplicate of it can be placed only at the genus.
+
+The two ways of counting therefore disagree for individual taxa, in the VV table as well as here. In both tables a deduplication fraction for a taxon should divide `reads_clade_dedup` by `reads_clade_total_by_exemplar`, not by `reads_clade_total`, and a row can have reads in `reads_clade_total` and none in the other two columns.
+
+Filtering adds a disagreement at the root. In the VV table the two totals are equal there, because either way each read is counted once. Here a read is kept or dropped according to the taxon it is counted under, so a read whose own taxon fails the rule but whose exemplar's taxon passes is dropped from `reads_clade_total` and kept in `reads_clade_total_by_exemplar`, and the reverse case goes the other way. A library's total of human-virus reads therefore depends slightly on which column it is taken from.
+
+The chunk below compares the two totals at the root in each library.
+
+```{r}
+hv_clade_counts |>
+  filter(taxid == 1) |>
+  mutate(rel_diff = reads_clade_total_by_exemplar / reads_clade_total - 1) |>
+  summarize(
+    libraries = n(),
+    libraries_differing = sum(rel_diff != 0),
+    reads_clade_total = sum(reads_clade_total),
+    reads_clade_total_by_exemplar = sum(reads_clade_total_by_exemplar),
+    median_abs_rel_diff = median(abs(rel_diff)),
+    max_abs_rel_diff = max(abs(rel_diff))
+  ) |>
+  glimpse()
+```
+
+## Borderline taxa
+
+The table below lists the taxa that score between 0.5 and 0.7, on either side of the threshold of 0.6, and have reads assigned directly to them, with those reads summed over all libraries. It also gives `hostassign`'s probability that the taxon infects humans.
+
+```{r}
+vv_direct_reads <- vv_clade_counts |>
+  summarize(.by = taxid, reads_direct_total = sum(reads_direct_total)) |>
+  filter(reads_direct_total > 0)
+
+vv_direct_reads |>
+  inner_join(host_calls, by = "taxid") |>
+  filter(p_ww_human_source >= 0.5, p_ww_human_source < 0.7) |>
+  mutate(retained = taxid %in% hv_taxa) |>
+  select(
+    taxid, name, p_ww_human_source, p_infects_human, primary_host, retained,
+    reads_direct_total
+  ) |>
+  arrange(desc(p_ww_human_source), desc(reads_direct_total))
+```
+
+The excluded taxon in the table with by far the most reads is Rotavirus C, which scores 0.57 although `hostassign` calls its primary host human and gives it a probability of infecting humans of 0.93.
+
+Several retained taxa in the table have an animal group as their primary host. Those with the most reads are Primate norovirus, which scores 0.60 and so only just passes, a rat rotavirus A strain (0.61) and a dog norovirus strain (0.67).
+
+## Taxa that fail the rule
+
+The tables below list the taxa whose directly assigned reads are discarded: first the "sp." bins, then the unscored taxa that have reads assigned directly to them, then the scored taxa below the threshold at species rank and at other ranks. Reads are summed over all libraries.
+
+Three of the "sp." bins pass the threshold and are excluded by name alone: Husavirus sp., Hudisavirus sp. and Gammapapillomavirus sp.
+
+```{r}
+host_calls |>
+  filter(taxid %in% hv_sp_bins) |>
+  left_join(vv_direct_reads, by = "taxid") |>
+  select(taxid, name, p_ww_human_source, primary_host, reads_direct_total) |>
+  arrange(desc(p_ww_human_source))
+```
+
+```{r}
+# Unscored taxa: those above species, and two with no NCBI Virus nucleotide
+# records
+vv_direct_reads |>
+  anti_join(host_calls, by = "taxid") |>
+  left_join(vv_taxonomy, by = "taxid") |>
+  select(taxid, name, rank, reads_direct_total) |>
+  arrange(desc(reads_direct_total))
+```
+
+```{r}
+host_calls |>
+  filter(p_ww_human_source < hv_p_threshold, rank == "species") |>
+  arrange(desc(p_ww_human_source)) |>
+  # The paged table sizes a column by its longest entry or header, so long
+  # names and the full header leave too little room for all four columns.
+  mutate(name = str_trunc(name, 35)) |>
+  select(taxid, name, `p_ww...` = p_ww_human_source, primary_host)
+```
+
+```{r}
+host_calls |>
+  filter(p_ww_human_source < hv_p_threshold, rank != "species") |>
+  # Shortened for the paged table, as in the species table above.
+  mutate(name = str_trunc(name, 35)) |>
+  select(taxid, name, `p_ww...` = p_ww_human_source, primary_host)
+```

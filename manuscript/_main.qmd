@@ -1,0 +1,2672 @@
+```{css echo=FALSE}
+figure.quarto-float-tbl figcaption.quarto-float-caption-top {
+  text-align: left;
+}
+```
+
+```{r r-setup}
+set.seed(42)
+
+library(tidyverse)
+library(here)
+# Declare this file's location so here::here() resolves to the repo root.
+here::i_am("manuscript/_main.qmd")
+library(gt)
+
+library(ggforce)
+library(cowplot)
+library(patchwork)
+library(ggdist)
+library(ggbeeswarm)
+theme_set(theme_cowplot())
+
+# Other packages used: lme4, janitor, ggstance, broom, RColorBrewer.
+
+# Okabe Ito color scheme with amber for yellow; see
+# https://easystats.github.io/see/reference/scale_color_okabeito.html
+colors_oi <- grDevices::palette.colors()
+colors_oi['yellow'] <- "#F5C710"
+colors_oi <- colors_oi |> unname()
+
+# Palettes for sample source and sample type. Each source has the same color
+# under its code (`colors_sample_source`) and its plot label
+# (`colors_sample_source_plot`), and influent as a sample type shares the
+# color of North influent.
+colors_sample_source <- colors_oi[c(1:5, 7)] |>
+  set_names(c("BOS", "DCS", "DNI", "DSI", "WWScan", "NEG"))
+colors_sample_source_plot <- colors_oi[c(1:4)] |>
+  set_names(c("airplane", "sludge", "influent (North)", "influent (South)"))
+colors_sample_type <- colors_oi[c(1:3)] |>
+  set_names(c("airplane", "sludge", "influent"))
+shapes_sample_type <- c("airplane" = 15, "sludge" = 16, "influent" = 17)
+fill_sample_type <- list(
+  labs(fill = "Sample type"),
+  scale_fill_manual(values = colors_sample_type, guide = guide_legend(reverse = FALSE))
+)
+
+# Base gt table settings
+gt_base_styling <- function(x) {
+  x |>
+    sub_missing() |>
+    # The journal sets tables in 10 pt type or smaller (8 pt in a published
+    # AEM article), so lay them out at 9 pt here. Without this option the
+    # PDF's tables are in 12 pt.
+    tab_options(table.font.size = "9pt") |>
+    tab_style(
+      style = list(
+        cell_text(weight = "bold")
+        # cell_fill(color = "grey90")
+      ),
+      locations = cells_column_labels()
+    ) |>
+    cols_align(
+      align = "left",
+      columns = c(where(is.character), where(is.factor))
+    ) |>
+    cols_align(
+      align = "right",
+      columns = where(is.numeric)
+    ) |>
+    # Center confidence/credible intervals
+    cols_align(
+      align = "center",
+      columns = ends_with("interval")
+    ) |>
+    tab_style(
+      style = cell_fill(color = "#CAFDA8"),
+      locations = cells_row_groups()
+    ) |>
+    # Explicitly set format for dates to prevent convertion to integer in latex
+    # output
+    fmt_date(
+      columns = where(is.Date),
+      date_style = "iso",
+    )
+}
+```
+
+```{r functions}
+odds <- function(x) {x / (1 - x)}
+inv_odds <- function(y) {y / (1 + y)}
+gm_mean <- function(x, ...) {exp(mean(log(x), ...))}
+# A number to two significant figures as text, keeping a trailing zero that
+# `signif()` drops when printed ("4.0", not "4"), and with a comma separating
+# thousands, as the typed numbers have
+format_signif2 <- function(x) {
+  x <- signif(x, 2)
+  decimals <- max(0, 1 - floor(log10(abs(x))))
+  formatC(x, format = "f", digits = decimals, big.mark = ",")
+}
+# Theme for the figures that are read against horizontal grid lines:
+# cowplot's minimal theme with a horizontal grid, without the x-axis line.
+# The default font size is cowplot's.
+theme_hgrid <- function(font_size = 14) {
+  cowplot::theme_minimal_hgrid(font_size) +
+    theme(
+      axis.line.x = element_blank(),
+    )
+}
+# Label a date with its month and day, without padding the day: "Nov 1", not
+# "Nov 01". `%e` pads the day with a space, which `str_squish()` removes.
+label_month_day <- function(x) str_squish(format(x, "%b %e"))
+# Whether a taxon name is set in italics: a genus or species name is, and
+# a common name ("Tobacco mosaic virus") is not. The common names are those
+# that `ref_taxid_df`, from the `taxon-counts` chunk, gives the reference
+# taxa.
+is_italic_taxon <- function(x) !x %in% ref_taxid_df$common_name
+# Taxon names as plotmath text, with the genus and species names in italics
+label_taxa <- function(x) {
+  str_glue('{if_else(is_italic_taxon(x), "italic", "plain")}("{x}")')
+}
+# Plot relative abundance (`frac`) over time by sample source, with one
+# panel per taxon (`taxon_name_plot`). A zero is drawn as an open point at
+# half the taxon's smallest non-zero value, to keep it on the log axis.
+plot_time_series <- function(x, ncol = 2) {
+  x |>
+    mutate(
+      .by = taxon_name_plot,
+      detected = frac > 0,
+      frac_plot = if_else(detected, frac, min(frac[detected]) / 2)
+    ) |>
+    ggplot(aes(collection_date, frac_plot, color = sample_source_plot)) +
+    facet_wrap(
+      ~taxon_name_plot, ncol = ncol,
+      labeller = as_labeller(label_taxa, default = label_parsed)
+    ) +
+    theme_hgrid() +
+    scale_x_date(date_breaks = "2 weeks", labels = label_month_day) +
+    scale_y_log10(labels = scales::label_log()) +
+    scale_color_manual(values = colors_sample_source_plot) +
+    scale_shape_manual(values = c("TRUE" = 16, "FALSE" = 1), guide = "none") +
+    labs(x = "Collection date", y = "Relative abundance", color = "Sample source") +
+    theme(legend.position = "bottom") +
+    geom_line(alpha = 0.5) +
+    # Panels are small, so they need smaller-than-default points
+    geom_point(aes(shape = detected), size = 1.2)
+}
+```
+
+```{r data-import}
+# Function for making modifications to the sample metadata in the
+# `meta_processed` table.
+#
+# The BST -> BOS / triturator-inflow -> airplane recodes and the negative-
+# control collection_date fix are baked into the cleaning scripts
+# (code/01-prepare-metadata.qmd); this function applies only the
+# presentation-layer transformations the manuscript needs on top.
+update_sample_data <- function(x) {
+  x |>
+    rename(
+      collection_site = sample_collection_site
+    ) |>
+    mutate(
+      sample_type = fct_relevel(sample_type, "airplane", "influent", "sludge"),
+      collection_site_long = replace_values(collection_site,
+        "BOS" ~ "Boston Logan International Airport",
+        "DITP" ~ "Deer Island Wastewater Treatment Plant"
+      ),
+      # The order of the sample sources in every figure and table: the two
+      # influent sources side by side, ahead of sludge. The plot label
+      # (`sample_source_plot`) takes the order of the code.
+      sample_source = fct_relevel(sample_source, "BOS", "DNI", "DSI", "DCS"),
+      sample_source_plot = fct_recode(sample_source,
+        "airplane" = "BOS",
+        "sludge" = "DCS",
+        "influent (North)" = "DNI",
+        "influent (South)" = "DSI",
+      ),
+      sample_source_plot_alt = str_glue("{sample_source} ({sample_type})"),
+      collection_site_plot = str_glue("{collection_site_long} ({collection_site})")
+    )
+}
+# Metadata
+## metadata for processed samples
+meta_processed <- here("data", "processed-samples-metadata.rds") |>
+  read_rds() |>
+  update_sample_data()
+## One row per sequencing library, with its delivery's lab and sequencing
+## fields, its read counts, and its processed sample's metadata
+libraries_all <- here("data", "libraries.tsv") |>
+  read_tsv(show_col_types = FALSE) |>
+  left_join(
+    read_tsv(here("data", "deliveries.tsv"), show_col_types = FALSE),
+    by = "delivery_id", relationship = "many-to-one", unmatched = "error"
+  ) |>
+  left_join(
+    read_tsv(here("data", "library-stats.tsv"), show_col_types = FALSE),
+    by = "library_id", relationship = "one-to-one", unmatched = "error"
+  ) |>
+  left_join(
+    meta_processed,
+    by = "processed_sample_id", relationship = "many-to-one"
+  )
+## Libraries left out of every analysis. `libraries_all` keeps them so that
+## Methods and the supplement can still report them.
+libraries_excluded <- tribble(
+  ~library_id,  ~reason,
+  # A failed re-prep: 194,549 read pairs, against 31.5M or more for every
+  # other ribodepleted library in NAO-240212Esv
+  "D24-138113", "failed library prep",
+  # Processing replicate 2 of the 2023-12-04 airplane sample: 50.1% of its
+  # profiled read pairs are non-ribosomal human reads, against 1.13% in
+  # replicate 1 (supplement, #sec-excluded-libraries)
+  "R24-6706", "suspected human contamination",
+  # Processing replicate 2 of the 2023-12-22 airplane sample: in PCAs of the
+  # second round's libraries, its composition falls among the municipal
+  # libraries or between them and the airplane libraries (supplement,
+  # #sec-excluded-libraries)
+  "R24-6779", "suspected mixing with or mislabeling of a municipal sample",
+)
+stopifnot(all(libraries_excluded$library_id %in% libraries_all$library_id))
+libraries <- libraries_all |>
+  anti_join(libraries_excluded, by = "library_id")
+## Libraries for the time-series figures of MGS relative abundance: the
+## second round
+libraries_ts <- libraries |>
+  filter(delivery_id == "BCL-PR-2025-08-11-a")
+# Data for MGS analysis; see data/README.md for each table's contents
+## Kraken2 clade counts of the subsampled read pairs, by ribosomal status
+kraken <- read_tsv(here("data", "kraken.tsv.gz"), show_col_types = FALSE)
+kraken_taxonomy <- read_tsv(here("data", "kraken-taxonomy.tsv.gz"), show_col_types = FALSE)
+## Vertebrate-infecting virus (VV) clade counts
+vv_clade_counts <- read_tsv(here("data", "vv-clade-counts.tsv.gz"), show_col_types = FALSE)
+## The VV clade counts restricted to human-virus reads,
+## and the distinct reads of those counts expected at a common
+## sequencing depth (code/04-prepare-human-virus-counts.qmd)
+hv_clade_counts <- read_tsv(here("data", "hv-clade-counts.tsv.gz"), show_col_types = FALSE)
+hv_clade_counts_at_depth <- read_tsv(here("data", "hv-clade-counts-at-depth.tsv.gz"), show_col_types = FALSE)
+vv_taxonomy <- read_tsv(here("data", "vv-taxonomy.tsv.gz"), show_col_types = FALSE)
+# Data for the Qubit analysis
+qubit <- here("data", "qubit.rds") |>
+  read_rds() |>
+  filter(
+    na_type %in% c("dsDNA", "RNA"),
+  ) |>
+  mutate(
+    # We don't need units in the assay name in our plots
+    assay = str_replace(assay, " \\(ng/uL\\)", "")
+  ) |>
+  filter(
+    # Only keep target samples
+    processed_sample_id %in% meta_processed$processed_sample_id
+  )
+## Dates with MGS measurements
+mgs_dates <- c(
+  "2023-12-05",
+  "2023-12-08",
+  "2023-12-12",
+  "2023-12-15"
+) |> as.Date()
+```
+
+# Abstract
+
+Untargeted metagenomic sequencing of wastewater pooled from arriving flights could help detect emerging viruses carried by travelers without requiring a pathogen-specific test.
+We asked whether the same sequencing effort yields more human-virus reads from airplane wastewater than from municipal wastewater, where microbes from runoff and sewer pipes also contribute RNA.
+We compared both wastewater sources in Greater Boston on 25 matched dates over six weeks using high-throughput library preparation.
+All ten human-virus genera selected from a standard-throughput pilot had higher relative abundance in airplane wastewater than in municipal influent (median 16-fold increase).
+Viral reads were more often duplicates in airplane than in influent libraries in both rounds.
+This limited the median gain in distinct reads at a common sequencing depth to only 3.6-fold in the high-throughput round.
+With less duplication in airplane libraries, the pilot yielded larger estimated gains in distinct reads for all ten genera among samples sequenced in both rounds.
+All five human-associated comparison taxa were enriched in airplane wastewater, while all five sewer-associated bacteria were enriched in municipal influent.
+Five of 19 human-virus genera showed statistically significant differences in detection frequency, with three respiratory genera detected more often in airplane samples and two enteric genera more often in influent.
+Whether airplane samples continue to yield more distinct viral reads than influent at greater sequencing depths remains open.
+
+# Importance
+
+Long-distance air travelers spread viral pathogens globally, making them a useful sentinel population for pandemic surveillance systems.
+Testing composite airplane wastewater offers a practical, non-invasive approach to monitoring the traveler population.
+However, current surveillance systems rely on tests targeting specific known pathogens, missing novel threats.
+Untargeted metagenomic sequencing can detect viruses known or novel, but remains expensive to implement at scale.
+Human viruses typically account for only a small fraction of sequencing reads in municipal wastewater.
+For the same amount of sequencing, we typically found more unique sequences from human viruses in airplane wastewater than in municipal wastewater.
+The pattern across several groups of human viruses suggests that a previously unknown virus could also be easier to detect in airplane wastewater even if it were equally common among travelers and local residents.
+
+# Introduction
+
+Long-distance air travelers are important vectors for the spread of emerging viral pathogens, making them a valuable sentinel population for pandemic early warning [@wegrzyn2023earl; @li2023glob; @bivins2024lava; @stonge2025pand].
+Wastewater from long-haul flights is a promising non-invasive sample stream for monitoring travelers; however, sampling individual planes is expensive and logistically challenging [@li2023glob; @bivins2024lava; @nasem2024incr; @stonge2025pand].
+A potential solution is composite sampling at airport triturators—devices that process airplane wastewater before it enters the sewer system [@nasem2024incr].
+Triturators allow automatable collection of composite wastewater from large numbers of arriving flights with minimal operational disruption [@nasem2024incr].
+The use of multi-flight composite samples loses flight-level information (such as country of origin) but reduces processing costs and privacy concerns.
+Triturator monitoring for select respiratory pathogens is now routinely used at several airports as part of the US Centers for Disease Control and Prevention (CDC)'s Traveler-based Genomic Surveillance (TGS) program [@friedman2025leve; @cdc2025trava].
+
+Extant wastewater monitoring primarily uses pathogen-specific molecular assays, such as quantitative polymerase chain reaction (qPCR) and amplicon sequencing.
+However, broad-spectrum methodologies based on untargeted or semi-targeted metagenomic sequencing (MGS) can also be used to detect a wide range of enteric and non-enteric viruses in wastewater [@rushford2026unta; @tisza2023wast].
+Semi-targeted MGS enriches for known viruses while tolerating some divergence, whereas untargeted MGS can theoretically detect entirely novel viruses.
+Such pathogen-agnostic capabilities are valuable for pandemic early warning.
+
+Detecting human viruses by untargeted MGS of municipal wastewater can require costly deep sequencing because these viruses, particularly non-enteric viruses, often make up a small fraction of reads [@critschristoph2021geno; @rothman2021rnav; @grimm2025infe; @rushford2026unta].
+Probe capture can enrich for known viruses, though some background remains [@kantor2024cons].
+Comparisons with human stool suggest that, on average, only about 10% to 15% of bacterial 16S rRNA gene reads in US treatment-plant influent derive from human feces [@newton2015sewa; @roguet2022guts].
+The remainder appears to come from a mix of sources, including bacteria carried into sewers by graywater or runoff and bacteria that grow in the sewers themselves [@newton2015sewa; @lamartina2021urba].
+
+Airplane wastewater, sampled closer to the point of excretion, likely contains fewer sewer-derived microbes than municipal wastewater.
+We therefore expected human viruses to make up a larger share of sequencing reads in airplane wastewater.
+However, the composition of airplane wastewater may be affected by other factors such as passenger lavatory habits [@jones2023suit], low temperatures [@bivins2024lava], elevated pH [@filho2017nutr; @hjelmso2019meta], and the presence of lavatory treatment fluid [@bivins2024lava].
+Earlier metagenomic studies of airplane wastewater sequenced bacterial DNA [@nordahlpetersen2015meta] or used probe capture to enrich for viral sequences [@hjelmso2019meta]; to our knowledge, none used untargeted viral metagenomics.
+Further empirical study is needed to assess the performance of untargeted viral MGS of composite airplane wastewater and how it compares to the more widely studied municipal wastewater.
+
+We applied untargeted viral MGS to composite airplane wastewater and compared it to time-matched municipal wastewater from the same city.
+Over six weeks, we collected paired composite samples from an airport triturator and a nearby municipal treatment plant, processed samples with a viral-enrichment protocol, and measured samples using deep untargeted MGS of extracted RNA.
+Human viruses and other human-associated taxa had much higher relative abundance in airplane than municipal samples, while sewer-associated taxa were typically less abundant.
+At the sequencing depth tested, airplane samples also typically yielded more distinct reads from the focal human-virus genera than municipal influent, although more frequent duplication in airplane libraries reduced the gain.
+
+# Results {#sec-results}
+
+## Sample collection and measurement
+
+```{r}
+# check number of days of joint processing
+dates_joint <- meta_processed |>
+  summarize(.by = c(collection_site, collection_date),
+    total_replicates = n(),
+  ) |>
+  pivot_wider(names_from = collection_site, values_from = total_replicates) |>
+  filter(DITP > 0 & BOS > 0) |>
+  pull(collection_date)
+stopifnot(length(dates_joint) == 25)
+
+# The second round's libraries from the study period, including the two that
+# we exclude from the analyses. Methods report further counts from this table.
+second_round <- libraries_all |>
+  filter(delivery_id == "BCL-PR-2025-08-11-a")
+# Reads sequenced from those libraries, rounded to two significant figures:
+# the total in billions, and the median, smallest and largest library in
+# millions. The paragraph below gives the median; Methods give the rest.
+second_round_reads <- list(
+  total_billions = signif(sum(second_round$total_reads) / 1e9, 2),
+  median_millions = signif(median(second_round$total_reads) / 1e6, 2),
+  min_millions = signif(min(second_round$total_reads) / 1e6, 2),
+  max_millions = signif(max(second_round$total_reads) / 1e6, 2)
+)
+```
+
+We collected samples between late October and December 2023 from the airport and treatment plant serving Greater Boston, Massachusetts, United States.
+Boston Logan International Airport (BOS) is the busiest airport in the New England region.
+Deer Island Wastewater Treatment Plant (DITP) serves approximately 2.3 million people across 43 municipalities [@duest2023mode; @epa2023mwra].
+Airplane samples from BOS represent air travelers passing through or arriving in Boston, while DITP samples represent the local population of workers and residents.
+
+DITP samples were collected from October 31 through December 22, 2023, and BOS samples from November 13.
+Collection on most weekdays gave 36 dates with DITP samples and 25 dates with samples from both sites (@fig-sampling).
+Each airplane sample was a 24-hour composite from a triturator that receives wastewater from a large fraction of domestic and the majority of international arrivals.
+DITP samples came from three sources: 24-hour composites of raw influent from each of the plant's two sewer subsystems (North and South) and grab samples of primary sludge (settled solids) from a channel combining both subsystems.
+Although influent is more commonly used for viral MGS [@critschristoph2021geno; @rothman2021rnav; @tisza2023wast], we also sampled sludge because of its use in targeted viral monitoring [@nasem2024incr; @boehm2026path].
+We refer to three sample types: "airplane" and the two municipal types, "influent" (North and South influent grouped together) and "sludge".
+
+Every sample was processed on the day of collection through total nucleic-acid extraction, with protocols designed to enrich for viruses over bacterial and human material.
+We sequenced the extracted RNA by untargeted viral MGS in two rounds (@fig-sampling).
+The pilot round covered the samples from four dates in December, each sequenced with and without a step to remove bacterial ribosomal RNA (rRNA).
+We refer to this step as ribodepletion.
+The second, larger round covered nearly every sample from the sampling period.
+It applied ribodepletion to every sample and used a high-throughput version of the same library preparation method.
+Its libraries yielded a median of `r second_round_reads$median_millions` million reads, where "read" means a read pair, the two sequences obtained from one library fragment.
+Unless noted, the results below are from the second round.
+
+```{r}
+#| label: fig-sampling
+#| fig-cap: !expr str_glue("**Airplane and municipal wastewater samples measured by untargeted viral metagenomic sequencing (MGS).** Samples were collected on most weekdays from October 31 through December 22, 2023, and processed the same day through total nucleic-acid extraction in one or two replicates. Each point marks a sample with at least one replicate sequenced in the second, larger round; dashed gray vertical lines mark the {xfun::numbers_to_words(length(mgs_dates))} dates of the pilot round.")
+#| fig-asp: 0.35
+breaks_dates <- c(
+  "2023-10-31",
+  "2023-11-13",
+  "2023-12-01",
+  "2023-12-22"
+) |> as.Date()
+# Processed samples with a library in the second round
+sequenced_samples <- libraries |>
+  filter(delivery_id == "BCL-PR-2025-08-11-a") |>
+  pull(processed_sample_id)
+# One point per sample source and date with a sequenced processed sample
+meta_processed |>
+  filter(
+    sample_source != "NEG",
+    processed_sample_id %in% sequenced_samples
+  ) |>
+  distinct(collection_date, sample_source, sample_source_plot, collection_site_plot) |>
+  ggplot(aes(
+    x = collection_date,
+    y = sample_source_plot,
+    color = sample_source
+  )) +
+  facet_col(~collection_site_plot, scales = "free_y", space = "free") +
+  scale_x_date(breaks = breaks_dates, labels = label_month_day) +
+  scale_y_discrete(limits = rev) +
+  scale_color_manual(values = colors_sample_source) +
+  labs(x = 'Collection date', y = 'Sample source', color = 'Sample source') +
+  theme(legend.position = 'none') +
+  geom_vline(xintercept = mgs_dates, color = "grey80", linetype = "dashed") +
+  geom_point()
+```
+
+## Human viruses and other human-associated taxa have higher MGS relative abundance in airplane wastewater
+
+We compared the relative abundances of human viruses across sample types, defining relative abundance as the number of reads assigned to a taxon per total reads sequenced ([Methods](#sec-methods)).
+We counted as human-virus reads only those assigned to viruses likely to come from infected humans when detected in municipal wastewater.
+We examined ten genera of respiratory and enteric human-infecting RNA viruses (the focal genera), selected from the pilot round's data ([Methods](#sec-methods)).
+Relative abundances were highly variable but typically higher in airplane wastewater than in either municipal sample type (@fig-hv).
+Influent and sludge were more similar to each other, though relative abundances were higher in influent for most genera.
+We therefore compared airplane wastewater with influent alone when estimating fold changes and testing for differences in detection frequency.
+The time series and summaries of taxonomic composition include both municipal sample types.
+
+```{r taxon-counts}
+# Read counts behind the time-series figures and the regressions: one row per
+# library of the second round and taxon, with a zero where the library has
+# no reads of the taxon. A taxon's relative abundance in a library is `count`
+# divided by `denominator`. The figures and the regressions take both columns
+# from the two tables made here, except the supplement's @fig-hv-extended,
+# which takes them from the table that `hv_library_counts()` makes for the
+# other genera of @fig-detection.
+
+# Human viruses. `count` is the number of human-virus reads in the
+# genus, without deduplication, and `denominator` is the reads sequenced.
+# `taxa` gives the genera, by `taxid` and `name`. The libraries are those of
+# the second round unless `libs` gives others.
+hv_library_counts <- function(taxa, libs = libraries_ts) {
+  libs |>
+    cross_join(taxa) |>
+    left_join(
+      select(hv_clade_counts, library_id, taxid, reads_clade_total),
+      by = c("library_id", "taxid"), relationship = "one-to-one"
+    ) |>
+    mutate(
+      count = replace_na(reads_clade_total, 0),
+      denominator = total_reads,
+      taxon_name_plot = name
+    )
+}
+focal_hv_genera <- c(
+  "Mamastrovirus", "Enterovirus", "Kobuvirus", "Norovirus",
+  "Salivirus", "Sapovirus", "Rotavirus", "Alphacoronavirus",
+  "Betacoronavirus", "Alphainfluenzavirus"
+)
+focal_hv_taxa <- vv_taxonomy |>
+  filter(rank == "genus", name %in% focal_hv_genera) |>
+  select(taxid, name)
+# The Results, Discussion and Methods all type "ten" for this count.
+stopifnot(
+  nrow(focal_hv_taxa) == length(focal_hv_genera),
+  length(focal_hv_genera) == 10
+)
+hv_libraries <- hv_library_counts(focal_hv_taxa)
+
+# Reference taxa. Panels follow the order of the rows. `common_name`
+# overrides the taxon's name in the figures and tables, where it is set in
+# roman type (`is_italic_taxon()`). The three plant viruses are counted at
+# their species (Tobamovirus capsici, Tobamovirus tabaci, Cucumovirus CMV)
+# but labeled with the virus's common name, which is accurate because that
+# virus is the only taxon under the species in the Kraken2 database.
+ref_taxid_df <- tribble(
+  ~taxid, ~association, ~common_name,
+  # Human associated
+  3432865, "human", "Pepper mild mottle virus",
+  3432891, "human", "Tobacco mosaic virus",
+  3428131, "human", "Cucumber mosaic virus",
+  28116,   "human", NA, # Bacteroides ovatus
+  2948652, "human", NA, # Carjivirus - the crassphage genus
+  # Sewer associated
+  469,     "sewer", NA, # Acinetobacter
+  642,     "sewer", NA, # Aeromonas
+  28196,   "sewer", NA, # Arcobacter
+  477666,  "sewer", NA, # Bacteroides graminisolvens
+  82802,   "sewer", NA, # Trichococcus
+)
+stopifnot(all(ref_taxid_df$taxid %in% kraken_taxonomy$taxid))
+# Count non-ribosomal pairs assigned to the taxon out of all pairs drawn
+# for profiling, including those that failed quality filtering.
+ref_libraries <- libraries_ts |>
+  cross_join(ref_taxid_df) |>
+  left_join(
+    kraken |> filter(!ribosomal) |> select(library_id, taxid, reads_clade),
+    by = c("library_id", "taxid"), relationship = "one-to-one"
+  ) |>
+  left_join(
+    select(kraken_taxonomy, taxid, name),
+    by = "taxid", relationship = "many-to-one"
+  ) |>
+  mutate(
+    count = replace_na(reads_clade, 0),
+    denominator = subsample_reads,
+    taxon_name_plot = coalesce(common_name, name) |> fct_inorder()
+  )
+```
+
+```{r}
+#| label: fig-hv
+#| fig-cap: !expr str_glue("**Relative abundances of {xfun::numbers_to_words(length(focal_hv_genera))} genera of human RNA viruses in airplane and municipal wastewater over the sampling period.** Each point is one sample. Where a sample was sequenced in two replicate libraries, the point is the mean of the two libraries' relative abundances. The y-axis (log scale) shows relative abundance, defined as the number of human-virus reads in the genus, without removing duplicates, divided by total reads sequenced. Open points mark samples with no human-virus reads in the genus, drawn at half the genus's smallest non-zero value.")
+#| fig-asp: 1.2
+#| out-width: "88%"
+# One row per collected sample and genus. Where a sample has two libraries,
+# `frac` is the mean of the libraries' relative abundances, which weights the
+# libraries equally however deeply each was sequenced.
+hv_df <- hv_libraries |>
+  summarize(
+    .by = c(
+      collected_sample_id, collection_date, sample_type, sample_source_plot,
+      taxid, taxon_name_plot
+    ),
+    frac = mean(count / denominator)
+  )
+plot_time_series(hv_df)
+```
+
+We asked whether the enrichment of human viruses in airplane wastewater extended to other human-associated taxa.
+We examined dietary plant viruses and two taxa from the human gut: _Carjivirus_ phages [@smith2023bact; @ramosbarbero2024recr] and the bacterium _Bacteroides ovatus_.
+For contrast, we included sewer-associated bacteria: four genera abundant in sewage (_Acinetobacter_, _Aeromonas_, _Arcobacter_, and _Trichococcus_) and _B. graminisolvens_, a close relative of _B. ovatus_.
+For each of these comparison taxa, we counted only the non-ribosomal reads assigned to it, as a fraction of all reads ([Methods](#sec-methods)).
+All five human-associated comparison taxa had higher relative abundance in airplane wastewater, whereas all five sewer-associated bacteria had higher relative abundance in influent (@fig-ref).
+For the human- and sewer-associated comparison taxa, sludge generally resembled influent more closely than airplane wastewater in relative abundance (@fig-ref).
+
+```{r fold-regression}
+# The two quantities fitted, with their labels in the figure and the table
+fold_quantities <- c(
+  relative_abundance = "Relative abundance",
+  distinct_reads = "Distinct reads"
+)
+# Data for the regressions of airplane against influent: the library-level
+# counts of the `taxon-counts` chunk, for the dates that have both an
+# airplane and an influent sample. `count` out of `denominator` is the
+# taxon's relative abundance in the library.
+fold_libraries <- bind_rows(.id = "taxon_type",
+  hv = hv_libraries,
+  ref = ref_libraries
+) |>
+  filter(sample_type != "sludge") |>
+  filter(.by = collection_date, n_distinct(sample_type) == 2) |>
+  mutate(
+    sample_type = fct_relevel(fct_drop(sample_type), "influent"),
+    taxon_type_detail = case_when(
+      taxon_type == "hv" ~ "Human virus",
+      association == "human" ~ "Human-associated taxon",
+      association == "sewer" ~ "Sewer-associated taxon",
+    )
+  ) |>
+  select(
+    taxon_type_detail, taxid, taxon_name_plot,
+    library_id, collected_sample_id, collection_date, sample_type,
+    sample_source, total_reads, count, denominator
+  )
+
+# Distinct reads of the viruses at a common depth: the number of distinct
+# (deduplicated) reads expected when a library is rarefied to the common
+# depth, which code/04-prepare-human-virus-counts.qmd computes for the
+# libraries at or above that depth. The count is the expectation rounded to
+# an integer, with a zero where a library has no distinct reads of the genus,
+# and the denominator is the common depth. Shallower libraries are left out.
+fold_depth <- unique(hv_clade_counts_at_depth$depth)
+stopifnot(length(fold_depth) == 1)
+# The depth as the text states it, in millions. The preparation script rounds
+# the depth down to two significant digits, so this is the exact depth.
+fold_depth_text <- str_glue("{fold_depth / 1e6} million")
+stopifnot(fold_depth %% 1e5 == 0)
+# Add those counts to a table with one row per library and taxon:
+# `expected_distinct` is the expectation and `count` is its rounding
+add_distinct_counts <- function(x) {
+  x |>
+    left_join(
+      select(
+        hv_clade_counts_at_depth,
+        library_id, taxid, expected_distinct = reads_clade_dedup_expected
+      ),
+      by = c("library_id", "taxid"), relationship = "one-to-one"
+    ) |>
+    mutate(
+      expected_distinct = replace_na(expected_distinct, 0),
+      count = round(expected_distinct)
+    )
+}
+fold_libraries_distinct <- fold_libraries |>
+  filter(taxon_type_detail == "Human virus", total_reads >= fold_depth) |>
+  add_distinct_counts() |>
+  mutate(denominator = fold_depth)
+stopifnot(
+  # Every library at or above the common depth is in the table of expected
+  # distinct reads, and every sample keeps at least one library
+  fold_libraries_distinct$library_id %in% hv_clade_counts_at_depth$library_id,
+  setequal(
+    fold_libraries_distinct$collected_sample_id,
+    fold_libraries$collected_sample_id
+  )
+)
+
+# The terms of the model below that are not columns of the data
+add_model_terms <- function(x) {
+  x |>
+    mutate(
+      # Indicators that switch on each sample type's collected-sample term
+      airplane = as.numeric(sample_type == "airplane"),
+      influent = 1 - airplane,
+      # Airplane samples are BOS, North influent is DNI and South influent is
+      # DSI. The coding keeps the sample-type coefficient relative to the
+      # average of the two systems.
+      sewer_system = recode_values(
+        sample_source, "BOS" ~ 0, "DNI" ~ -0.5, "DSI" ~ 0.5,
+        unmatched = "error"
+      )
+    )
+}
+# One row per fit and library
+fold_data <- bind_rows(.id = "quantity",
+  relative_abundance = fold_libraries,
+  distinct_reads = select(fold_libraries_distinct, -expected_distinct)
+) |>
+  mutate(quantity = factor(quantity, names(fold_quantities))) |>
+  add_model_terms()
+
+# A binomial mixed model with a logit link, fitted to each taxon and quantity
+# on its own. Collected samples vary around their sample type's typical
+# (median) level with a standard deviation (SD) per sample type, and
+# replicate libraries of a collected sample vary around the sample's level.
+# The sample-type coefficient is then the log odds ratio between a typical
+# airplane sample and a typical influent sample. lme4 has no option for an SD
+# that differs by group, so the collected-sample intercept is written as two
+# terms, each switched on by an indicator.
+fold_formula <- cbind(count, denominator - count) ~ sample_type +
+  sewer_system + (0 + airplane | collected_sample_id) +
+  (0 + influent | collected_sample_id) + (1 | library_id)
+# Each model is refitted from its own estimates before it is profiled.
+# `profile()` measures deviances against the one stored with the fit, and a
+# single fit can store a deviance a few thousandths above the value that
+# `profile()` computes at the same estimates. `profile()` then stops because
+# it finds a deviance below the fit's, or misplaces the narrower intervals.
+# A tighter `tolPwrss` on the fit does not help, because `profile()` builds
+# its deviance function with lme4's default tolerance. `refit()` is given the
+# control again because it otherwise uses lme4's default control, with which
+# the profile of one fit gave limits that were out of order.
+fold_control <- lme4::glmerControl(optimizer = "bobyqa")
+fit_fold <- function(x, formula = fold_formula) {
+  lme4::glmer(
+    formula,
+    data = x, family = binomial(), control = fold_control
+  ) |>
+    lme4::refit(control = fold_control)
+}
+# The profile-likelihood confidence intervals of a fit's log odds ratio, one
+# row per interval width
+fold_interval_widths <- c(.5, .8, .95)
+profile_fold <- function(fit) {
+  fit_profile <- profile(fit, which = "sample_typeairplane")
+  map(fold_interval_widths, \(width) {
+    interval <- confint(fit_profile, level = width)
+    tibble(.width = width, .lower = interval[[1]], .upper = interval[[2]])
+  }) |>
+    list_rbind()
+}
+# One row per fit
+fold_fits <- fold_data |>
+  nest(.by = c(taxon_type_detail, taxid, taxon_name_plot, quantity)) |>
+  mutate(
+    fit = map(data, fit_fold),
+    # A singular fit has an SD estimated at or near zero
+    singular = map_lgl(fit, lme4::isSingular),
+    # The relative abundance of a typical airplane sample and of a typical
+    # influent sample (average of the two systems), and how far the odds
+    # ratio is above the ratio of the two
+    intercept = map_dbl(fit, \(x) lme4::fixef(x)[["(Intercept)"]]),
+    log_odds_ratio = map_dbl(fit, \(x) lme4::fixef(x)[["sample_typeairplane"]]),
+    typical_airplane = plogis(intercept + log_odds_ratio),
+    typical_influent = plogis(intercept),
+    odds_ratio_excess = exp(log_odds_ratio) /
+      (typical_airplane / typical_influent) - 1
+  )
+# The check on a fit: Apart from a singular fit, neither lme4 nor the
+# optimizer reports a problem. lme4 checks a fit's gradient only when it has
+# computed the derivatives, which a refit skips if the first fit was singular,
+# so a fit without derivatives has to be singular itself.
+fit_passes_checks <- function(fit) {
+  all(str_detect(fit@optinfo$conv$lme4$messages %||% character(), "singular")) &&
+    length(fit@optinfo$warnings) == 0 &&
+    fit@optinfo$conv$opt == 0 &&
+    (!is.null(fit@optinfo$derivs) || lme4::isSingular(fit))
+}
+# The check on a fit's intervals, which `profile_fold()` gives with its
+# estimate on the log odds scale: Each interval contains the estimate, and
+# each wider interval contains the narrower ones.
+intervals_pass_checks <- function(intervals, log_odds_ratio) {
+  intervals <- arrange(intervals, .width)
+  !anyNA(intervals) &&
+    all(intervals$.lower < log_odds_ratio) &&
+    all(log_odds_ratio < intervals$.upper) &&
+    !is.unsorted(rev(intervals$.lower)) &&
+    !is.unsorted(intervals$.upper)
+}
+fold_fits <- fold_fits |> mutate(intervals = map(fit, profile_fold))
+# The text and the figures rest on these fits, so stop the render if a fit or
+# its intervals fail a check
+stopifnot(
+  map_lgl(fold_fits$fit, fit_passes_checks),
+  map2_lgl(fold_fits$intervals, fold_fits$log_odds_ratio, intervals_pass_checks)
+)
+# One row per fit and interval width, as odds ratios
+fold_intervals <- fold_fits |>
+  select(-data, -fit) |>
+  unnest(intervals) |>
+  mutate(value = exp(log_odds_ratio), across(c(.lower, .upper), exp)) |>
+  # The estimate for relative abundance, used to order taxa
+  mutate(
+    .by = taxon_name_plot,
+    value_relative_abundance = unique(value[quantity == "relative_abundance"])
+  )
+# The colors and legend labels of the intervals in @fig-model-hv-and-ref,
+# which shows relative abundance alone, and in @fig-detection, which shows
+# both quantities. One row per quantity and interval width, with the widest
+# interval lightest. Each legend row is one quantity: three keys labelled
+# with their interval widths, the last also with the quantity's name.
+fold_shades <- expand_grid(
+  quantity = factor(names(fold_quantities), names(fold_quantities)),
+  .width = fold_interval_widths
+) |>
+  mutate(
+    color = c(
+      rev(RColorBrewer::brewer.pal(3, "Blues")),
+      rev(RColorBrewer::brewer.pal(3, "Oranges"))
+    ),
+    label = str_c(100 * .width, "%", if_else(
+      .width == max(.width),
+      str_c(" intervals: ", fold_quantities[as.character(quantity)]), ""
+    ))
+  )
+```
+
+```{r}
+# Estimates for reporting. The fold changes quoted in the text are those in
+# relative abundance.
+fold_intervals_95 <- fold_intervals |> filter(.width == 0.95)
+fold_estimates <- fold_intervals_95 |>
+  filter(quantity == "relative_abundance") |>
+  select(taxon_type_detail, taxon_name_plot, value, .lower, .upper)
+fold_estimates_medians <- fold_estimates |>
+  summarize(.by = taxon_type_detail, across(value, median))
+# Scalar median fold-changes for inline reporting
+hv_fold_median <- fold_estimates_medians |>
+  filter(taxon_type_detail == "Human virus") |>
+  pull(value)
+ref_fold_median <- fold_estimates_medians |>
+  filter(taxon_type_detail == "Human-associated taxon") |>
+  pull(value)
+# Per-taxon fold-change lookup for inline reporting
+fold_estimate <- fold_estimates |>
+  select(taxon_name_plot, value) |>
+  deframe()
+# The taxa of each type from the lowest to the highest fold change
+fold_ordered <- fold_estimates |>
+  arrange(value) |>
+  summarize(.by = taxon_type_detail, taxa = list(as.character(taxon_name_plot))) |>
+  deframe()
+# The text takes the ends of each type's range by taxon name, and names
+# those of the human viruses and sewer-associated taxa in typed words, so
+# stop the render if they change
+stopifnot(
+  first(fold_ordered[["Human virus"]]) == "Kobuvirus",
+  last(fold_ordered[["Human virus"]]) == "Alphacoronavirus",
+  first(fold_ordered[["Human-associated taxon"]]) == "Tobacco mosaic virus",
+  last(fold_ordered[["Human-associated taxon"]]) == "Pepper mild mottle virus",
+  first(fold_ordered[["Sewer-associated taxon"]]) == "Arcobacter",
+  last(fold_ordered[["Sewer-associated taxon"]]) == "Acinetobacter"
+)
+# The fold decreases at the ends of the range for the sewer-associated taxa
+sewer_fold_decrease <- signif(1 / fold_estimate[c("Acinetobacter", "Arcobacter")], 2)
+# Number of sewer-associated taxa whose 95% interval is entirely below one
+fold_sewer <- fold_estimates |>
+  filter(taxon_type_detail == "Sewer-associated taxon")
+fold_sewer_below <- sum(fold_sewer$.upper < 1)
+fold_sewer_below_text <- if (fold_sewer_below == nrow(fold_sewer)) {
+  str_glue("all {xfun::numbers_to_words(nrow(fold_sewer))}")
+} else {
+  str_glue("{fold_sewer_below} of {nrow(fold_sewer)}")
+}
+# The caption's title also says that the fold increase in relative abundance
+# is greater than one for the human viruses and human-associated taxa, in
+# typed text. Stop the render if any of their 95% intervals reaches one.
+stopifnot(
+  filter(fold_estimates, taxon_type_detail != "Sewer-associated taxon")$.lower > 1
+)
+# For the caption of the regression figure: the largest percentage by which an
+# odds ratio for relative abundance is above the ratio of the typical samples'
+# relative abundances, rounded up to a tenth
+fold_odds_excess_percent <- fold_fits |>
+  filter(quantity == "relative_abundance") |>
+  with(ceiling(1000 * max(abs(odds_ratio_excess))) / 10)
+# The Methods say that the odds ratio for distinct reads is within the same
+# percentage of the ratio of proportions. Stop the render if it is not.
+stopifnot(
+  fold_fits |>
+    summarize(.by = quantity, excess = max(abs(odds_ratio_excess))) |>
+    with(
+      excess[quantity == "distinct_reads"] <
+        excess[quantity == "relative_abundance"]
+    )
+)
+# Numbers of samples, dates and libraries in the regressions
+fold_samples <- fold_data |>
+  distinct(collected_sample_id, collection_date, sample_type)
+fold_n_samples <- fold_samples |> count(sample_type) |> deframe()
+fold_n_dates <- n_distinct(fold_samples$collection_date)
+fold_n_libraries <- fold_data |>
+  distinct(quantity, library_id) |>
+  count(quantity) |>
+  deframe()
+```
+
+```{r}
+#| label: sample-sds
+
+# How much the collected samples of each sample type vary around the type's
+# typical level, for the focal genera in both quantities: the two SDs among
+# collected samples in the fits of the `fold-regression` chunk.
+
+# A fit's two SDs among collected samples with their 95% profile-likelihood
+# intervals, one row per sample type. Where lme4's profile of the SDs fails,
+# the limits are missing. A profile that goes on to fail can warn first, so
+# its warnings are kept out of the render.
+sample_sd_types <- c("airplane", "influent")
+sample_sds_of <- function(fit) {
+  sds <- as.data.frame(lme4::VarCorr(fit)) |>
+    filter(grp != "library_id") |>
+    select(sample_type = var1, sd = sdcor)
+  stopifnot(setequal(sds$sample_type, sample_sd_types))
+  profiled <- suppressWarnings(safely(confint)(
+    fit, parm = "theta_", method = "profile", signames = FALSE, quiet = TRUE
+  ))
+  if (!is.null(profiled$error)) {
+    return(mutate(sds, .lower = NA_real_, .upper = NA_real_))
+  }
+  rows <- str_c("sd_", sds$sample_type, "|collected_sample_id")
+  mutate(sds, .lower = profiled$result[rows, 1], .upper = profiled$result[rows, 2])
+}
+# The same model with one SD among collected samples for both sample types,
+# which the test below compares each fit with. This model is not profiled, so
+# it is not refitted.
+sd_formula_shared <- cbind(count, denominator - count) ~ sample_type +
+  sewer_system + (1 | collected_sample_id) + (1 | library_id)
+# One row per focal genus and quantity. `p_value` is from the likelihood-ratio
+# test of the fit against the model with one SD, which has one parameter
+# fewer, and is adjusted over the focal genera of a quantity by the
+# Benjamini-Hochberg method.
+sd_fits <- fold_fits |>
+  filter(taxon_type_detail == "Human virus") |>
+  mutate(
+    sds = map(fit, sample_sds_of),
+    shared = map(data, \(x) {
+      lme4::glmer(
+        sd_formula_shared,
+        data = x, family = binomial(), control = fold_control
+      )
+    }),
+    p_value = map2_dbl(fit, shared, \(fit, shared) {
+      statistic <- 2 * as.numeric(logLik(fit) - logLik(shared))
+      pchisq(statistic, df = 1, lower.tail = FALSE)
+    })
+  ) |>
+  mutate(.by = quantity, p_adjusted = p.adjust(p_value, method = "BH"))
+stopifnot(map_lgl(sd_fits$shared, fit_passes_checks))
+# One row per focal genus, quantity and sample type
+sd_alpha <- 0.05
+sample_sds <- sd_fits |>
+  select(genus = taxon_name_plot, quantity, p_adjusted, sds) |>
+  unnest(sds) |>
+  mutate(differs = p_adjusted < sd_alpha)
+stopifnot(
+  with(filter(sample_sds, !is.na(.lower)), .lower <= sd & sd <= .upper)
+)
+# The SDs of the genera whose two SDs differ, with a column per sample type:
+# one row per genus and quantity
+sd_differing <- sample_sds |>
+  filter(differs) |>
+  select(genus, quantity, sample_type, sd) |>
+  pivot_wider(names_from = sample_type, values_from = sd)
+# The text says that every detected difference is a larger SD among airplane
+# samples
+stopifnot(sd_differing$airplane > sd_differing$influent)
+sd_n_genera <- xfun::numbers_to_words(length(focal_hv_genera))
+# The text counts the genera whose SDs differ: in relative abundance, the
+# seven focal genera that Methods lists apart from the coronaviruses and the
+# influenza viruses; and in distinct reads, those seven and Betacoronavirus.
+# Stop the render if either set changes. The membership check backs the text's
+# "the two coronavirus genera and Alphainfluenzavirus", which is this trio
+# only while all three are focal genera.
+sd_corona_flu_genera <- c(
+  "Alphacoronavirus", "Betacoronavirus", "Alphainfluenzavirus"
+)
+sd_other_focal_genera <- setdiff(focal_hv_genera, sd_corona_flu_genera)
+sd_differing_genera <- sd_differing |>
+  summarize(.by = quantity, genera = list(as.character(genus))) |>
+  deframe()
+stopifnot(
+  all(sd_corona_flu_genera %in% focal_hv_genera),
+  length(sd_other_focal_genera) == 7,
+  setequal(sd_differing_genera$relative_abundance, sd_other_focal_genera),
+  setequal(
+    sd_differing_genera$distinct_reads,
+    c(sd_other_focal_genera, "Betacoronavirus")
+  )
+)
+```
+
+We quantified these differences as the fold change in relative abundance between a typical (median) airplane sample and a typical influent sample, estimated for each taxon with a binomial mixed model (@fig-model-hv-and-ref; [Methods](#sec-methods)).
+For the focal genera, the median fold change was `r format_signif2(hv_fold_median)` (range: `r format_signif2(fold_estimate["Kobuvirus"])` for _Kobuvirus_ to `r format_signif2(fold_estimate["Alphacoronavirus"])` for _Alphacoronavirus_; @tbl-model-estimates).
+The other human-associated taxa were similar, with a median of `r format_signif2(ref_fold_median)` (range: `r format_signif2(fold_estimate["Tobacco mosaic virus"])` to `r format_signif2(fold_estimate["Pepper mild mottle virus"])`).
+In contrast, relative abundance was lower in airplane wastewater for `r fold_sewer_below_text` sewer-associated bacteria, from `r sewer_fold_decrease[["Acinetobacter"]]`-fold for _Acinetobacter_ to `r sewer_fold_decrease[["Arcobacter"]]`-fold for _Arcobacter_.
+Relative abundance varied more among airplane samples than among influent samples for seven of the ten focal genera, but not detectably for the two coronavirus genera and *Alphainfluenzavirus* (adjusted *P* value below `r sd_alpha`; @fig-sample-sd).
+
+
+```{r}
+#| label: fig-model-hv-and-ref
+#| fig-cap: !expr str_glue("**The fold change in relative abundance between a typical airplane wastewater sample and a typical municipal influent sample is greater than one for human viruses and human-associated taxa and less than one for {fold_sewer_below_text} sewer-associated taxa.** Estimated fold changes are from binomial mixed models fitted individually for each taxon ({fold_n_samples['airplane']} airplane and {fold_n_samples['influent']} influent samples from {fold_n_dates} dates). Each estimate is the odds ratio between a typical (median) airplane sample and a typical influent sample, which is within {fold_odds_excess_percent}% of the ratio of their relative abundances for every taxon. For human viruses, we calculated relative abundance across the full library (@fig-hv). For comparison taxa, we report the fraction of all reads in the random subsample that yielded a non-ribosomal match to the taxon. The x-axis (log scale) shows 50%, 80%, and 95% profile-likelihood confidence intervals.")
+#| fig-asp: .9
+fold_shades_shown <- fold_shades |> filter(quantity == "relative_abundance")
+fold_intervals |>
+  filter(quantity == "relative_abundance") |>
+  inner_join(
+    fold_shades_shown,
+    by = c("quantity", ".width"), relationship = "many-to-one",
+    unmatched = "error"
+  ) |>
+  mutate(
+    taxon_name_plot = fct_reorder(taxon_name_plot, value_relative_abundance)
+  ) |>
+  # Draw the widest interval first, so that the narrower ones lie on top
+  arrange(desc(.width)) |>
+  ggplot(aes(
+    y = taxon_name_plot, x = value, xmin = .lower, xmax = .upper,
+    color = color
+  )) +
+  facet_col(~taxon_type_detail, scales = "free_y", space = "free") +
+  theme_hgrid() +
+  scale_color_identity(
+    guide = guide_legend(nrow = 1),
+    breaks = fold_shades_shown$color, labels = fold_shades_shown$label
+  ) +
+  scale_x_log10(breaks = 10^(-2:3), labels = as.numeric) +
+  scale_y_discrete(labels = \(x) parse(text = label_taxa(x))) +
+  labs(
+    x = "Estimated fold change",
+    y = "Taxon (genus or species)",
+    color = NULL
+  ) +
+  geom_vline(xintercept = 1, color = 'grey', linetype = "dashed") +
+  geom_interval() +
+  theme(legend.position = "top", legend.text = element_text(size = 10))
+```
+
+## High-level taxonomic differences between airplane and municipal wastewater
+
+```{r}
+#| label: comp-calcs
+
+# Each library's profiled reads by domain, separately for ribosomal and
+# non-ribosomal reads, with a zero where a library has no reads from a
+# domain. "Unclassified" is the reads not assigned to any domain: those that
+# Kraken2 left unclassified, plus those it classified but did not assign to
+# any domain. The root's clade count is all the classified reads, so the
+# second group is the root's count minus the domains' counts.
+kraken_domain_counts <- kraken |>
+  inner_join(
+    kraken_taxonomy |>
+      filter(rank %in% c("unclassified", "root", "domain")) |>
+      select(taxid, rank, domain),
+    by = "taxid", relationship = "many-to-one"
+  ) |>
+  mutate(name = if_else(rank == "domain", domain, rank)) |>
+  select(library_id, ribosomal, name, reads_clade) |>
+  pivot_wider(names_from = name, values_from = reads_clade, values_fill = 0) |>
+  mutate(
+    Unclassified = unclassified + root - Archaea - Bacteria - Eukaryota - Viruses
+  ) |>
+  select(-unclassified, -root) |>
+  pivot_longer(
+    -c(library_id, ribosomal),
+    names_to = "domain", values_to = "reads"
+  )
+stopifnot(kraken_domain_counts$reads >= 0)
+```
+
+```{r}
+#| label: comp-samples
+
+# The composition figure's two panels: each collected sample of the second
+# round, by category. Panel A's categories cover all of a library's
+# profiled reads, and panel B's cover its non-ribosomal reads that Kraken2
+# assigned within a viral family.
+
+# Colors are from the Brewer palette Set3, with its gray for the category of
+# each panel that holds the reads outside the named categories
+colors_set3 <- RColorBrewer::brewer.pal(12, "Set3")
+# Panel A's categories in the order they are stacked from the bottom of a
+# bar. The first three are the ribosomal reads by the domain that Kraken2
+# assigned them to, and "Ribosomal: other" is the ribosomal reads that it did
+# not assign to any domain or assigned to Viruses. They are in shades of one
+# color, with the palest shade between the other two, away from the gray,
+# which it is hard to tell from. The other five categories count
+# non-ribosomal reads only.
+colors_comp_domain <- c(
+  "Ribosomal: Eukaryota" = scales::col_darker(colors_set3[1], 10),
+  "Ribosomal: other" = scales::col_lighter(colors_set3[1], 20),
+  "Ribosomal: Bacteria or Archaea" = scales::col_darker(colors_set3[1], 40),
+  "Viruses" = colors_set3[6],
+  "Bacteria" = colors_set3[5],
+  "Eukaryota" = colors_set3[4],
+  "Archaea" = colors_set3[3],
+  "Unclassified" = colors_set3[9]
+)
+# Panel B shows a viral family on its own if it averages at least 1% of the
+# panel's reads in some sample source, which the caption says. The check
+# below the panel's data stops the render if these are not those families.
+comp_families_phage <- c(
+  "Fiersviridae", "Blumeviridae", "Steitzviridae", "Solspiviridae"
+)
+comp_families_shown <- c(
+  "Virgaviridae", comp_families_phage, "Astroviridae", "Picornaviridae"
+)
+# Panel B's categories in the same order, and their legend labels, with the
+# taxon names in italics. The families are in three groups, each with its own
+# color. The RNA phages of the class Leviviricetes are in shades of one color:
+# the class's four families that are shown on their own, and "RNA phages:
+# other Leviviricetes" for its other families. Astroviridae and
+# Picornaviridae, which contain genera of human viruses, are in shades of
+# another.
+colors_comp_family <- c(
+  "Virgaviridae" = colors_set3[11],
+  "RNA phages: Fiersviridae" = scales::col_darker(colors_set3[10], 25),
+  "RNA phages: Blumeviridae" = scales::col_darker(colors_set3[10], 8),
+  "RNA phages: Steitzviridae" = scales::col_lighter(colors_set3[10], 10),
+  "RNA phages: Solspiviridae" = scales::col_lighter(colors_set3[10], 22),
+  "RNA phages: other Leviviricetes" = scales::col_lighter(colors_set3[10], 32),
+  "Astroviridae" = colors_set3[12],
+  "Picornaviridae" = scales::col_darker(colors_set3[12], 30),
+  "Other families" = colors_set3[9]
+)
+labels_comp_family <- c(
+  "Virgaviridae" = expression(italic("Virgaviridae") ~ "(plant viruses)"),
+  "RNA phages: Fiersviridae" = expression("RNA phages:" ~ italic("Fiersviridae")),
+  "RNA phages: Blumeviridae" = expression("RNA phages:" ~ italic("Blumeviridae")),
+  "RNA phages: Steitzviridae" = expression("RNA phages:" ~ italic("Steitzviridae")),
+  "RNA phages: Solspiviridae" = expression("RNA phages:" ~ italic("Solspiviridae")),
+  "RNA phages: other Leviviricetes" = expression("RNA phages: other" ~ italic("Leviviricetes")),
+  "Astroviridae" = expression(italic("Astroviridae")),
+  "Picornaviridae" = expression(italic("Picornaviridae")),
+  "Other families" = expression("Other families")
+)
+stopifnot(names(labels_comp_family) == names(colors_comp_family))
+
+# Panel A. One row per library of the second round and category, with
+# `frac` the category's fraction of the library's profiled reads
+# (`kraken_domain_counts`, from the `comp-calcs` chunk).
+comp_domain_libraries <- kraken_domain_counts |>
+  semi_join(libraries_ts, by = "library_id") |>
+  mutate(
+    category = case_when(
+      !ribosomal ~ domain,
+      domain == "Eukaryota" ~ "Ribosomal: Eukaryota",
+      domain %in% c("Bacteria", "Archaea") ~ "Ribosomal: Bacteria or Archaea",
+      .default = "Ribosomal: other"
+    )
+  ) |>
+  summarize(.by = c(library_id, category), reads = sum(reads)) |>
+  mutate(.by = library_id, frac = reads / sum(reads))
+
+# Panel B. One row per library of the second round and viral family, with
+# `frac` the family's fraction of the library's non-ribosomal reads assigned
+# within any viral family, and a zero where the library has no reads of the
+# family.
+comp_family_all_libraries <- kraken |>
+  filter(!ribosomal) |>
+  semi_join(libraries_ts, by = "library_id") |>
+  inner_join(
+    kraken_taxonomy |>
+      filter(rank == "family", domain == "Viruses") |>
+      select(taxid, family = name, class),
+    by = "taxid", relationship = "many-to-one"
+  ) |>
+  summarize(.by = c(library_id, family, class), reads = sum(reads_clade)) |>
+  complete(library_id, nesting(family, class), fill = list(reads = 0)) |>
+  mutate(.by = library_id, frac = reads / sum(reads))
+
+# The mean of each family's fraction over the collected samples of each
+# sample source, with the libraries of a sample averaged first
+comp_family_source_means <- comp_family_all_libraries |>
+  inner_join(
+    libraries_ts,
+    by = "library_id", relationship = "many-to-one", unmatched = "error"
+  ) |>
+  summarize(
+    .by = c(collected_sample_id, sample_type, sample_source_plot, family),
+    frac = mean(frac)
+  ) |>
+  summarize(.by = c(sample_type, sample_source_plot, family), frac = mean(frac))
+# The families shown on their own are those that average at least 1% in some
+# sample source
+stopifnot(
+  setequal(
+    comp_family_source_means |> filter(frac >= 0.01) |> pull(family),
+    comp_families_shown
+  )
+)
+
+# One row per library and category of panel B, with `frac` the category's
+# fraction of the same reads
+comp_family_libraries <- comp_family_all_libraries |>
+  mutate(
+    category = case_when(
+      family %in% comp_families_phage ~ str_c("RNA phages: ", family),
+      family %in% comp_families_shown ~ family,
+      class == "Leviviricetes" ~ "RNA phages: other Leviviricetes",
+      .default = "Other families"
+    )
+  ) |>
+  summarize(.by = c(library_id, category), frac = sum(frac))
+# The four phage families are in the class Leviviricetes
+stopifnot(
+  comp_family_all_libraries |>
+    filter(family %in% comp_families_phage) |>
+    pull(class) == "Leviviricetes"
+)
+
+# One row per collected sample and category, with the libraries of a sample
+# averaged as in the human virus figure. `categories` gives the categories in
+# the order they are stacked.
+comp_by_sample <- function(x, categories) {
+  # A category outside `categories` would become NA in the factor below
+  stopifnot(setequal(x$category, categories))
+  by_sample <- x |>
+    # An inner join stops on a row of either table without a match, so every
+    # library of the delivery is in `x`
+    inner_join(
+      libraries_ts,
+      by = "library_id", relationship = "many-to-one", unmatched = "error"
+    ) |>
+    summarize(
+      .by = c(
+        collected_sample_id, collection_date, sample_type, sample_source_plot,
+        category
+      ),
+      frac = mean(frac)
+    ) |>
+    mutate(category = factor(category, levels = categories))
+  # Each sample's fractions sum to one
+  stopifnot(
+    by_sample |>
+      summarize(.by = collected_sample_id, total = sum(frac)) |>
+      pull(total) |>
+      near(1)
+  )
+  by_sample
+}
+comp_domain_df <- comp_by_sample(comp_domain_libraries, names(colors_comp_domain))
+comp_family_df <- comp_by_sample(comp_family_libraries, names(colors_comp_family))
+```
+
+```{r}
+#| label: comp-means
+
+# The numbers that the text of this section reports, from the two tables of
+# the `comp-samples` chunk.
+
+# Panel A's fractions with its three ribosomal categories summed into
+# "Ribosomal", which the text and the supplementary table report as one
+# category. One row per collected sample and category.
+comp_domain_summed_df <- comp_domain_df |>
+  mutate(
+    category = fct_collapse(
+      category,
+      Ribosomal = str_subset(levels(category), "^Ribosomal")
+    )
+  ) |>
+  summarize(
+    .by = c(collected_sample_id, sample_type, sample_source_plot, category),
+    frac = sum(frac)
+  )
+# Three categories were summed in each collected sample
+stopifnot(nrow(comp_domain_summed_df) == nrow(comp_domain_df) * 6 / 8)
+
+# The mean of each category's fraction over a sample type's collected
+# samples, as a matrix with a row per sample type and a column per category.
+# Influent is the samples of both sewer systems.
+comp_means <- function(x) {
+  x |>
+    summarize(.by = c(sample_type, category), frac = mean(frac)) |>
+    pivot_wider(names_from = category, values_from = frac) |>
+    column_to_rownames("sample_type") |>
+    as.matrix()
+}
+comp_domain_mean <- comp_means(comp_domain_summed_df)
+comp_family_mean <- comp_means(comp_family_df)
+# The same means as percentages, as text to two significant figures, which is
+# how the text reports them
+comp_domain_pct <- apply(100 * comp_domain_mean, c(1, 2), format_signif2)
+comp_family_pct <- apply(100 * comp_family_mean, c(1, 2), format_signif2)
+# The ribosomal reads that Kraken2 assigned to Eukaryota, one of panel A's
+# three ribosomal categories: their mean in each sample type as a percentage
+# of the profiled reads
+comp_ribo_euk_pct <- signif(
+  100 * comp_means(comp_domain_df)[, "Ribosomal: Eukaryota"], 2
+)
+
+# The sum-to-one arithmetic: the factor by which every other category of the
+# mean influent composition rises if its ribosomal fraction falls to the
+# airplane mean and the other categories keep their proportions
+comp_rise_from_ribosomal <- (1 - comp_domain_mean["airplane", "Ribosomal"]) /
+  (1 - comp_domain_mean["influent", "Ribosomal"])
+# The ratio of the airplane mean to the influent mean, for each category of
+# panel A
+comp_domain_fold <- comp_domain_mean["airplane", ] /
+  comp_domain_mean["influent", ]
+
+# The RNA phages of panel B: its phage categories summed, which together are
+# every family of the class Leviviricetes. Their mean in each sample type as
+# a percentage.
+comp_phage_categories <- str_subset(names(colors_comp_family), "^RNA phages")
+comp_phage_pct <- signif(
+  100 * rowSums(comp_family_mean[, comp_phage_categories]), 2
+)
+# The three viral families with the largest mean fraction in airplane
+# samples, largest first
+comp_family_airplane_top <- comp_family_source_means |>
+  filter(sample_type == "airplane") |>
+  slice_max(frac, n = 3) |>
+  pull(family)
+
+# The text says the following in typed words, so stop the render if any of
+# them no longer holds
+stopifnot(
+  # Ribosomal reads are most of the profiled reads in each municipal sample
+  # type, on average
+  comp_domain_mean[c("influent", "sludge"), "Ribosomal"] > 0.5,
+  # The mean ribosomal fraction is smaller in airplane samples than in either
+  # municipal sample type, and the mean viral fraction shows the reverse
+  # pattern
+  comp_domain_mean["airplane", "Ribosomal"] <
+    comp_domain_mean[c("influent", "sludge"), "Ribosomal"],
+  comp_domain_mean["airplane", "Viruses"] >
+    comp_domain_mean[c("influent", "sludge"), "Viruses"],
+  # Ribosomal reads assigned to Eukaryota are a larger fraction of the
+  # profiled reads in influent samples than in airplane samples
+  comp_ribo_euk_pct[["influent"]] > comp_ribo_euk_pct[["airplane"]],
+  # Matching the ribosomal fractions alone gives a smaller increase than
+  # the observed ratio of mean viral fractions
+  comp_rise_from_ribosomal < comp_domain_fold[["Viruses"]],
+  # Virgaviridae is most of the reads assigned to a viral family in every
+  # sample type, on average
+  comp_family_mean[, "Virgaviridae"] > 0.5,
+  # In airplane samples, the largest families after Virgaviridae are
+  # Astroviridae and then Picornaviridae
+  comp_family_airplane_top == c("Virgaviridae", "Astroviridae", "Picornaviridae")
+)
+```
+
+```{r}
+#| label: ribodepletion-calcs
+
+# The numbers behind this section's sentence on ribodepletion, from the pilot
+# (NAO-240212Esv), whose samples were sequenced with and without
+# ribodepletion.
+
+# One row per library of the pilot, with two fractions of its profiled reads
+# and the library's metadata: all its ribosomal reads (`frac_ribosomal`), and
+# its ribosomal reads that Kraken2 assigned to Bacteria
+# (`frac_ribosomal_bacterial`), whose rRNA is what the depletion kit targets.
+# The reads by domain are from `kraken_domain_counts`, of the `comp-calcs`
+# chunk. `libraries` leaves out the failed library prep of the pilot
+# (`libraries_excluded`, in the `data-import` chunk).
+rrna_libraries <- kraken_domain_counts |>
+  summarize(
+    .by = library_id,
+    frac_ribosomal = sum(reads[ribosomal]) / sum(reads),
+    frac_ribosomal_bacterial =
+      sum(reads[ribosomal & domain == "Bacteria"]) / sum(reads)
+  ) |>
+  inner_join(
+    filter(libraries, delivery_id == "NAO-240212Esv"),
+    by = "library_id", relationship = "one-to-one"
+  )
+# Every library of the pilot has a row
+stopifnot(
+  setequal(
+    rrna_libraries$library_id,
+    filter(libraries, delivery_id == "NAO-240212Esv")$library_id
+  )
+)
+
+# One row per collected sample and ribodepletion condition, with the libraries
+# of a sample in the same condition averaged as in the time-series figures
+# (@fig-hv): by the arithmetic mean of the libraries' fractions. Only the
+# ribodepleted condition has samples with two libraries.
+rrna_samples <- rrna_libraries |>
+  summarize(
+    .by = c(collected_sample_id, sample_type, ribodepleted),
+    n_libraries = n(),
+    across(c(frac_ribosomal, frac_ribosomal_bacterial), mean)
+  )
+# Each sample has one non-depleted library and one or two ribodepleted
+# libraries
+stopifnot(
+  n_distinct(rrna_samples$collected_sample_id) * 2 == nrow(rrna_samples),
+  filter(rrna_samples, !ribodepleted)$n_libraries == 1,
+  filter(rrna_samples, ribodepleted)$n_libraries %in% 1:2
+)
+
+# One row per collected sample, ribodepletion condition and class of rRNA
+# (`rrna`: all rRNA or bacterial rRNA). `ratio` is the odds of the class's
+# fraction: the class's reads over the sample's other profiled reads. For all
+# rRNA the other reads are the non-ribosomal reads, and for bacterial rRNA
+# they also include the ribosomal reads not assigned to Bacteria. The
+# regressions below are therefore on the log odds of each fraction. This
+# section's sentence uses the ratio for all rRNA, and the supplement's table
+# and text on ribodepletion use both.
+rrna_ratio_df <- rrna_samples |>
+  mutate(
+    all = odds(frac_ribosomal),
+    bacterial = odds(frac_ribosomal_bacterial)
+  ) |>
+  pivot_longer(c(all, bacterial), names_to = "rrna", values_to = "ratio")
+
+# The airplane and influent samples, which the sentence compares. Airplane
+# is the first level of the sample type, and so the reference level of the
+# regressions below.
+rrna_ratio_airplane_influent <- rrna_ratio_df |>
+  filter(sample_type %in% c("airplane", "influent")) |>
+  mutate(sample_type = fct_drop(sample_type))
+stopifnot(levels(rrna_ratio_airplane_influent$sample_type)[1] == "airplane")
+
+# Before ribodepletion: the geometric mean of the ratio for all rRNA in each
+# sample type's non-depleted samples, and the factor by which it is lower for
+# airplane than for influent
+rrna_ratio_nondepleted <- rrna_ratio_airplane_influent |>
+  filter(rrna == "all", !ribodepleted)
+rrna_nondepleted_gm <- rrna_ratio_nondepleted |>
+  summarize(.by = sample_type, ratio = gm_mean(ratio)) |>
+  deframe()
+rrna_nondepleted_fold <- rrna_nondepleted_gm[["influent"]] /
+  rrna_nondepleted_gm[["airplane"]]
+# Exponentiate the Welch interval for the difference in mean log ratios
+# (influent minus airplane) to get the interval for the ratio of geometric means.
+rrna_nondepleted_ci <- with(rrna_ratio_nondepleted, {
+  fit <- t.test(
+    log(ratio[sample_type == "influent"]),
+    log(ratio[sample_type == "airplane"])
+  )
+  exp(fit$conf.int)
+})
+
+# The efficiency of ribodepletion, for each class of rRNA: a linear regression
+# of the log ratio on ribodepletion, sample type and their interaction, with
+# one observation per sample and ribodepletion condition. The coefficient of
+# ribodepletion is the log of the fold change that depletion makes to the
+# ratio in airplane samples, and the interaction is the log of the fold
+# change in influent samples over the fold change in airplane samples. The
+# reduction of the ratio is the reciprocal of its fold change, so the
+# interaction is also the log of the reduction in airplane samples over the
+# reduction in influent samples.
+#
+# One row per class of rRNA: the reduction of the ratio in airplane samples
+# over the reduction in influent samples, with its 95% confidence interval
+rrna_efficiency_ratio <- rrna_ratio_airplane_influent |>
+  nest(.by = rrna) |>
+  mutate(
+    fit = map(data, \(x) lm(log(ratio) ~ ribodepleted * sample_type, data = x)),
+    coefficients = map(fit, \(x) broom::tidy(x, conf.int = TRUE))
+  ) |>
+  select(rrna, coefficients) |>
+  unnest(coefficients) |>
+  filter(term == "ribodepletedTRUE:sample_typeinfluent") |>
+  transmute(
+    rrna,
+    estimate = exp(estimate),
+    lower = exp(conf.low),
+    upper = exp(conf.high)
+  )
+rrna_efficiency_ratio_all <- filter(rrna_efficiency_ratio, rrna == "all")
+
+# The text says the following in typed words, so stop the render if any of
+# them no longer holds
+rrna_ratio_depleted <- rrna_ratio_airplane_influent |>
+  filter(rrna == "all", ribodepleted)
+stopifnot(
+  # Without ribodepletion the ratio is lower for airplane samples: Every
+  # non-depleted airplane sample is below every non-depleted influent sample
+  max(filter(rrna_ratio_nondepleted, sample_type == "airplane")$ratio) <
+    min(filter(rrna_ratio_nondepleted, sample_type == "influent")$ratio),
+  # The same holds with ribodepletion
+  max(filter(rrna_ratio_depleted, sample_type == "airplane")$ratio) <
+    min(filter(rrna_ratio_depleted, sample_type == "influent")$ratio),
+  # The efficiency of depletion does not differ detectably: The interval of
+  # the ratio of reductions includes one
+  nrow(rrna_efficiency_ratio_all) == 1,
+  rrna_efficiency_ratio_all$lower < 1,
+  rrna_efficiency_ratio_all$upper > 1
+)
+```
+
+Airplane and municipal samples also differed in their broad taxonomic composition.
+Ribosomal reads dominated the municipal samples, averaging `r comp_domain_pct["sludge", "Ribosomal"]`% of the reads profiled with Kraken2 in sludge and `r comp_domain_pct["influent", "Ribosomal"]`% in influent, but averaged just `r comp_domain_pct["airplane", "Ribosomal"]`% in airplane samples (@fig-comp, panel A; @tbl-comp).
+Ribodepletion is unlikely to explain this difference.
+In the pilot round, airplane samples had relatively less rRNA than influent samples both with and without ribodepletion, and the efficiency of ribodepletion did not differ detectably between the two sample types ([Supplemental material](#sec-ribodepletion), @tbl-ribodepletion).
+Reads classified as eukaryotic rRNA, which the bacterial ribodepletion step does not target, averaged `r comp_ribo_euk_pct[["influent"]]`% of profiled reads in influent samples but `r comp_ribo_euk_pct[["airplane"]]`% in airplane samples.
+
+In contrast to ribosomal reads, viral reads were more abundant in airplane samples, averaging `r comp_domain_pct["airplane", "Viruses"]`% of profiled reads compared with `r comp_domain_pct["influent", "Viruses"]`% in influent and `r comp_domain_pct["sludge", "Viruses"]`% in sludge.
+If influent had as little rRNA as airplane samples and its other reads kept their proportions, its viral fraction would be `r format_signif2(comp_rise_from_ribosomal)`-fold higher.
+The observed viral fraction was `r format_signif2(comp_domain_fold[["Viruses"]])`-fold higher in airplane samples than in influent, so the lower rRNA fraction accounts for only part of this difference.
+
+```{r}
+#| label: fig-comp
+#| fig-cap: "**Taxonomic composition of airplane and municipal wastewater samples over the sampling period.** Each bar represents one sample, averaging over replicate libraries. Bars are evenly spaced in order of collection date, and a gap marks a date without a sample from that source. (A) Domain-level composition of the reads profiled with Kraken2. Ribosomal reads are split by assigned domain, with \"Ribosomal: other\" for those not assigned to Eukaryota, Bacteria, or Archaea. The remaining categories count only non-ribosomal reads; \"Unclassified\" reads were not assigned to any of the four domains (Archaea, Bacteria, Eukaryota, and Viruses). (B) Family-level composition of non-ribosomal reads assigned to a viral family. Families that average at least 1% of these reads in some sample source are shown individually; the other families of the class *Leviviricetes* are grouped as \"RNA phages: other *Leviviricetes*\", and all remaining families as \"Other families\"."
+#| fig-asp: 0.855
+
+# The delivery's collection dates, in order. A bar's place on the x-axis is
+# the rank of its collection date among them, so that a date has the same
+# place for every sample source. Samples were collected on weekdays, so the
+# places are not evenly spaced in time.
+comp_dates <- sort(unique(libraries_ts$collection_date))
+# The dates labeled on the x-axis
+comp_dates_labelled <- as.Date(c("2023-11-01", "2023-12-01"))
+stopifnot(comp_dates_labelled %in% comp_dates)
+
+# Stacked bars of `frac`, one per collected sample, filled by category in the
+# order of `colors` from the bottom of the bar, with one column of bars per
+# sample source. `labels` are the legend's labels.
+plot_composition <- function(x, colors, labels = names(colors), title) {
+  x |>
+    mutate(place = match(collection_date, comp_dates)) |>
+    ggplot(aes(place, frac, fill = category)) +
+    facet_grid(cols = vars(sample_source_plot)) +
+    # Smaller text than the document's default, so that the four columns of
+    # bars and the legend fit side by side
+    theme_cowplot(11) +
+    scale_x_continuous(
+      breaks = match(comp_dates_labelled, comp_dates),
+      labels = label_month_day(comp_dates_labelled),
+      limits = c(0.5, length(comp_dates) + 0.5),
+      expand = expansion(0)
+    ) +
+    scale_y_continuous(
+      labels = scales::label_percent(),
+      breaks = c(0, 0.5, 1),
+      expand = expansion(0)
+    ) +
+    scale_fill_manual(values = colors, labels = labels) +
+    labs(title = title, x = "Collection date", y = "Fraction of reads", fill = NULL) +
+    # Reversed, so that the keys are in the order of the stack from the top
+    guides(fill = guide_legend(reverse = TRUE)) +
+    theme(
+      plot.title = element_text(face = "plain", size = rel(1)),
+      strip.background = element_blank(),
+      strip.text = element_text(size = 10),
+      panel.spacing.x = unit(8, "pt"),
+      axis.line.x = element_blank(),
+      legend.justification = "left",
+      legend.text = element_text(hjust = 0, size = 9),
+      legend.key.size = unit(10, "pt")
+    ) +
+    # `reverse` stacks the categories from the bottom in the order of
+    # `colors`. The thin white outline separates the bars.
+    geom_col(
+      position = position_stack(reverse = TRUE),
+      width = 1, color = "white", linewidth = 0.1
+    )
+}
+comp_panel_domain <- comp_domain_df |>
+  plot_composition(
+    colors_comp_domain,
+    title = "Domain-level composition of all profiled reads"
+  )
+comp_panel_family <- comp_family_df |>
+  plot_composition(
+    colors_comp_family, labels_comp_family,
+    title = "Family-level composition of the reads assigned to a viral family"
+  )
+# The dates are labeled on panel B's axis, and the sample sources are named
+# above panel A
+(comp_panel_domain +
+  labs(x = NULL) +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())) /
+  (comp_panel_family + theme(strip.text = element_blank())) +
+  plot_annotation(tag_levels = "A")
+```
+
+We next considered the composition of viral reads at the family level (@fig-comp, panel B).
+The plant virus family _Virgaviridae_ accounted for the largest share of viral reads in each sample type, but the share assigned to RNA phages of the class _Leviviricetes_ differed between municipal and airplane samples.
+These phages collectively averaged `r comp_phage_pct[["influent"]]`% of the reads assigned to a viral family in influent samples and `r comp_phage_pct[["sludge"]]`% in sludge samples, but just `r comp_phage_pct[["airplane"]]`% in airplane samples.
+In airplane samples, the largest families after _Virgaviridae_ were instead _Astroviridae_ (`r comp_family_pct["airplane", "Astroviridae"]`%) and _Picornaviridae_ (`r comp_family_pct["airplane", "Picornaviridae"]`%), two vertebrate-virus families that include human enteric viruses examined in the previous section.
+
+## Detection and distinct reads at a common sequencing depth
+
+```{r}
+#| label: genus-detection
+
+# One row per library of the regressions, with the number of its processing
+# replicate
+regression_libraries <- fold_libraries |>
+  distinct(
+    library_id, collected_sample_id, collection_date, sample_type,
+    sample_source, total_reads
+  ) |>
+  left_join(
+    select(libraries_ts, library_id, processed_replicate_number),
+    by = "library_id", relationship = "one-to-one"
+  )
+# Use every regression library at full depth. Require at least 50 distinct
+# reads in total and at least one distinct read in each of five or more
+# collected samples.
+genus_min_distinct_reads <- 50
+genus_min_samples <- 5
+genus_selected <- hv_clade_counts |>
+  filter(reads_clade_dedup > 0) |>
+  inner_join(
+    select(regression_libraries, library_id, collected_sample_id),
+    by = "library_id", relationship = "many-to-one"
+  ) |>
+  summarize(
+    .by = taxid,
+    distinct_reads = sum(reads_clade_dedup),
+    n_samples_with_read = n_distinct(collected_sample_id)
+  ) |>
+  filter(
+    distinct_reads >= genus_min_distinct_reads,
+    n_samples_with_read >= genus_min_samples
+  ) |>
+  inner_join(vv_taxonomy, by = "taxid", relationship = "one-to-one") |>
+  filter(rank == "genus", name != "Mastadenovirus") |>
+  select(taxid, genus = name)
+
+# Libraries at or above the common depth for the detection comparison
+genus_libraries <- regression_libraries |> filter(total_reads >= fold_depth)
+stopifnot(
+  !anyNA(regression_libraries),
+  setequal(genus_libraries$library_id, fold_libraries_distinct$library_id)
+)
+
+# A library detects a selected genus when its rounded count at the common
+# depth is at least one.
+genus_counts <- genus_libraries |>
+  cross_join(genus_selected) |>
+  add_distinct_counts() |>
+  mutate(detected = count >= 1)
+stopifnot(
+  focal_hv_genera %in% genus_selected$genus,
+  # For the focal genera, the counts are those of the regressions
+  genus_counts |>
+    inner_join(
+      select(fold_libraries_distinct, library_id, taxid, count_regression = count),
+      by = c("library_id", "taxid"), relationship = "one-to-one",
+      unmatched = c("drop", "error")
+    ) |>
+    with(all(count == count_regression))
+)
+
+# Each sample is represented by one library, so that every sample has one
+# chance at detection: its first processing replicate at or above the common
+# depth. One row per sample and selected genus.
+genus_detection_libraries <- genus_libraries |>
+  slice_min(processed_replicate_number, n = 1, by = collected_sample_id)
+stopifnot(
+  !duplicated(genus_detection_libraries$collected_sample_id),
+  setequal(
+    genus_detection_libraries$collected_sample_id,
+    regression_libraries$collected_sample_id
+  )
+)
+genus_detection <- genus_counts |>
+  semi_join(genus_detection_libraries, by = "library_id")
+
+# The fraction of samples that detect each genus, by sample type, with a 95%
+# Clopper-Pearson interval, which is the interval that `binom.test()` reports
+genus_detection_freq <- genus_detection |>
+  summarize(
+    .by = c(taxid, genus, sample_type),
+    n_detected = sum(detected),
+    n = n()
+  ) |>
+  mutate(
+    freq = n_detected / n,
+    interval = map2(n_detected, n, \(x, n) binom.test(x, n)$conf.int),
+    .lower = map_dbl(interval, 1),
+    .upper = map_dbl(interval, 2)
+  ) |>
+  select(-interval)
+
+# Fisher's exact test stratified by collection date (the exact conditional
+# Cochran-Mantel-Haenszel test), for a table with one row per sample.
+# `odds_ratio` is the conditional maximum-likelihood estimate of an odds
+# ratio common to the dates: the odds of detection in an airplane sample over
+# those in an influent sample.
+detection_test <- function(sample_type, detected, collection_date) {
+  test <- table(
+    factor(sample_type, c("airplane", "influent")),
+    factor(detected, c(TRUE, FALSE)),
+    collection_date
+  ) |>
+    mantelhaen.test(exact = TRUE)
+  tibble(p_value = test$p.value, odds_ratio = unname(test$estimate))
+}
+# A hand check on made-up tables. With `k` dates that each have a detected
+# airplane sample and two undetected influent samples, the one detection of a
+# date falls on the airplane sample with probability 1/3 when the three
+# samples are interchangeable, so the P value is (1/3)^k, and the odds ratio
+# is infinite.
+stopifnot(
+  map_lgl(2:6, \(k) {
+    test <- detection_test(
+      sample_type = rep(c("airplane", "influent", "influent"), k),
+      detected = rep(c(TRUE, FALSE, FALSE), k),
+      collection_date = rep(seq_len(k), each = 3)
+    )
+    isTRUE(all.equal(test$p_value, (1 / 3)^k)) && test$odds_ratio == Inf
+  })
+)
+# One row per selected genus. Only the dates with both a detected and an
+# undetected sample bear on the test; without any, the P value is 1. The
+# P values are adjusted over the selected genera by the Benjamini-Hochberg
+# method.
+genus_detection_tests <- genus_detection |>
+  mutate(
+    .by = c(taxid, collection_date),
+    informative = n_distinct(detected) == 2
+  ) |>
+  summarize(
+    .by = c(taxid, genus),
+    n_informative_dates = n_distinct(collection_date[informative]),
+    test = list(detection_test(sample_type, detected, collection_date))
+  ) |>
+  unnest(test) |>
+  mutate(p_adjusted = p.adjust(p_value, method = "BH"))
+stopifnot(with(genus_detection_tests, p_value[n_informative_dates == 0] == 1))
+```
+
+```{r}
+#| label: genus-fold
+
+# The genera with a fold-change estimate: those with a count of at least one
+# in libraries from at least `genus_min_samples_per_type` samples of each
+# sample type
+genus_min_samples_per_type <- 5
+genus_fold_eligibility <- genus_counts |>
+  summarize(
+    .by = c(taxid, genus, sample_type),
+    n_samples_with_read = n_distinct(collected_sample_id[detected])
+  ) |>
+  pivot_wider(
+    names_from = sample_type, values_from = n_samples_with_read,
+    names_prefix = "n_"
+  ) |>
+  mutate(
+    fitted = n_airplane >= genus_min_samples_per_type &
+      n_influent >= genus_min_samples_per_type
+  )
+# The `fold-regression` chunk has fitted the focal genera, so only the other
+# genera are fitted here
+genus_extra <- genus_fold_eligibility |>
+  filter(fitted, !genus %in% focal_hv_genera) |>
+  select(taxid, genus)
+stopifnot(filter(genus_fold_eligibility, genus %in% focal_hv_genera)$fitted)
+
+# The data for the fits of those genera, as `fold_data` has them for the focal
+# genera: one row per genus, quantity and library. In relative abundance, the
+# count is the number of human-virus reads in the genus,
+# without deduplication, out of the reads sequenced, in every library of the
+# regressions. In distinct reads, it is the count at the common depth, out of
+# that depth, in the libraries that reach it.
+genus_extra_data <- bind_rows(.id = "quantity",
+  relative_abundance = regression_libraries |>
+    cross_join(genus_extra) |>
+    left_join(
+      select(hv_clade_counts, library_id, taxid, reads_clade_total),
+      by = c("library_id", "taxid"), relationship = "one-to-one"
+    ) |>
+    mutate(count = replace_na(reads_clade_total, 0), denominator = total_reads),
+  distinct_reads = genus_counts |>
+    semi_join(genus_extra, by = "taxid") |>
+    mutate(denominator = fold_depth)
+) |>
+  mutate(quantity = factor(quantity, names(fold_quantities))) |>
+  add_model_terms()
+
+# Fit and profile the model of the `fold-regression` chunk without stopping
+# the render. Where the fit or the profile fails, or one of them does not
+# pass that chunk's checks, `problem` gives the reason as the caption words
+# it, and the genus is shown without an estimate for that quantity.
+problem_fit <- "the model could not be fitted reliably"
+problem_intervals <- "the confidence intervals could not be computed reliably"
+fit_fold_without_stopping <- function(x) {
+  fitted <- safely(fit_fold)(x)
+  if (!is.null(fitted$error)) {
+    # The same columns as below, so that the rows bind whichever fits fail
+    return(tibble(
+      problem = problem_fit, log_odds_ratio = NA_real_,
+      intervals = list(NULL)
+    ))
+  }
+  fit <- fitted$result
+  log_odds_ratio <- lme4::fixef(fit)[["sample_typeairplane"]]
+  # A profile that goes on to fail can warn first, so the profile's warnings
+  # are kept out of the render. A profile that warns and still gives
+  # intervals is then judged by `intervals_pass_checks()` alone.
+  profiled <- suppressWarnings(safely(profile_fold)(fit))
+  problem <- if (!fit_passes_checks(fit)) {
+    problem_fit
+  } else if (
+    !is.null(profiled$error) ||
+      !intervals_pass_checks(profiled$result, log_odds_ratio)
+  ) {
+    problem_intervals
+  } else {
+    NA_character_
+  }
+  tibble(problem, log_odds_ratio, intervals = list(profiled$result))
+}
+# One row per genus and quantity
+genus_extra_fits <- genus_extra_data |>
+  nest(.by = c(taxid, genus, quantity)) |>
+  mutate(fit = map(data, fit_fold_without_stopping)) |>
+  select(-data) |>
+  unnest(fit) |>
+  mutate(estimated = is.na(problem))
+
+# The fold changes of every fitted genus as odds ratios, the focal genera from
+# `fold_intervals`: one row per genus, quantity and interval width
+genus_fold_intervals <- bind_rows(
+  fold_intervals |>
+    filter(taxon_type_detail == "Human virus") |>
+    select(taxid, genus = taxon_name_plot, quantity, .width, value, .lower, .upper),
+  genus_extra_fits |>
+    filter(estimated) |>
+    unnest(intervals) |>
+    mutate(value = exp(log_odds_ratio), across(c(.lower, .upper), exp)) |>
+    select(taxid, genus, quantity, .width, value, .lower, .upper)
+)
+
+# One row per selected genus, in the order of the figure: the genera with a
+# fold-change estimate from the largest fold change in distinct reads to the
+# smallest, then the others from the largest difference in detection
+# frequency (airplane minus influent) to the smallest
+genus_blocks <- c("Fold change estimated", "Fold change not estimable")
+genus_results <- genus_detection_freq |>
+  summarize(
+    .by = c(taxid, genus),
+    freq_difference = freq[sample_type == "airplane"] - freq[sample_type == "influent"]
+  ) |>
+  left_join(
+    select(genus_detection_tests, taxid, n_informative_dates, p_adjusted),
+    by = "taxid", relationship = "one-to-one", unmatched = "error"
+  ) |>
+  left_join(
+    genus_fold_intervals |>
+      filter(.width == 0.95) |>
+      select(taxid, quantity, value) |>
+      pivot_wider(names_from = quantity, values_from = value, names_prefix = "fold_"),
+    by = "taxid", relationship = "one-to-one"
+  ) |>
+  mutate(
+    block = if_else(
+      is.na(fold_distinct_reads) & is.na(fold_relative_abundance),
+      genus_blocks[2], genus_blocks[1]
+    ) |>
+      factor(genus_blocks)
+  ) |>
+  arrange(block, desc(fold_distinct_reads), desc(freq_difference)) |>
+  # The genus as the figure's y-axis, which ggplot2 draws from the first level
+  # at the bottom
+  mutate(genus_axis = fct_rev(fct_inorder(genus)))
+```
+
+```{r}
+#| label: prepare-fig-detection
+
+# Numbers and sentences for the caption
+genus_n_samples <- genus_detection |>
+  distinct(collected_sample_id, sample_type) |>
+  count(sample_type) |>
+  deframe()
+genus_alpha <- 0.05
+genus_n_untestable <- sum(genus_results$n_informative_dates == 0)
+# A genus that is detected in every sample or in none has no date that bears
+# on the test; the caption says that these genera are detected in every sample
+stopifnot(
+  genus_detection_freq |>
+    semi_join(filter(genus_results, n_informative_dates == 0), by = "taxid") |>
+    with(n_detected == n)
+)
+# The fitted genera that lack an estimate for one quantity: one sentence per
+# quantity and reason, naming its genera
+italic_words <- function(x) knitr::combine_words(str_c("*", x, "*"))
+genus_one_missing <- genus_extra_fits |>
+  filter(!estimated) |>
+  summarize(
+    .by = c(quantity, problem),
+    genera = italic_words(genus),
+    have = if_else(n() == 1, "has", "have")
+  ) |>
+  mutate(
+    quantity = str_to_lower(fold_quantities[as.character(quantity)]),
+    text = str_glue("{genera} {have} no estimate for {quantity}, because {problem}.")
+  ) |>
+  pull(text) |>
+  str_c(collapse = " ")
+# The caption and the text say that a genus has an estimate when at least
+# `genus_min_samples_per_type` samples of each type detect it. Detection uses
+# one library per sample, where the rule of the `genus-fold` chunk counts a
+# sample with a read in any of its libraries, so check that the two agree.
+stopifnot(
+  genus_detection_freq |>
+    summarize(
+      .by = taxid,
+      enough = all(n_detected >= genus_min_samples_per_type)
+    ) |>
+    inner_join(genus_fold_eligibility, by = "taxid") |>
+    with(enough == fitted)
+)
+# The caption says that every genus with an estimate has one for distinct reads
+stopifnot(!is.na(filter(genus_results, block == genus_blocks[1])$fold_distinct_reads))
+fig_detection_caption <- str_glue(
+  "**For most genera of human viruses, the estimated fold change between airplane wastewater and municipal influent in distinct reads is above one, but smaller than the fold change in relative abundance.** ",
+  "(A) The fraction of samples that detect each of {nrow(genus_results)} genera at a depth of {fold_depth_text} reads, with 95% confidence intervals ({genus_n_samples[['airplane']]} airplane and {genus_n_samples[['influent']]} influent samples). ",
+  "An asterisk marks a difference between the sample types (Fisher's exact test stratified by date, adjusted *P* value below {genus_alpha}). ",
+  "(B) The fold change between a typical airplane sample and a typical influent sample, estimated, as in @fig-model-hv-and-ref, for relative abundance and for distinct reads, with 50%, 80%, and 95% confidence intervals. ",
+  "A genus detected in fewer than {genus_min_samples_per_type} airplane or {genus_min_samples_per_type} influent samples has no estimate. ",
+  "{genus_one_missing} ",
+  "The genera with an estimate are ordered by their fold change in distinct reads, largest first, and the others by their difference in detection frequency (airplane minus influent), largest first. ",
+  "The genera of @fig-hv are named in bold, and @fig-hv-extended shows the relative abundances of the other genera over the sampling period."
+)
+```
+
+```{r}
+#| label: genus-detection-text
+
+# Values for the paragraph on detection. The genera whose detection frequency
+# differs between the sample types, split by the type that detects them more
+# often, as lists of italic names in the figure's order.
+genus_differing <- filter(genus_results, p_adjusted < genus_alpha)
+# The genera of @fig-detection that are not among those of @fig-hv
+genus_n_added <- nrow(genus_results) - length(focal_hv_genera)
+genus_more_airplane <- filter(genus_differing, freq_difference > 0)$genus
+genus_more_influent <- filter(genus_differing, freq_difference < 0)$genus
+genus_n_differing <- nrow(genus_differing)
+genus_more_airplane_text <- italic_words(genus_more_airplane)
+genus_more_influent_text <- italic_words(genus_more_influent)
+# The samples that detect *Hepatovirus*, by sample type
+hepatovirus_detection <- genus_detection_freq |>
+  filter(genus == "Hepatovirus") |>
+  select(sample_type, n_detected, n) |>
+  column_to_rownames("sample_type")
+# The paragraph calls the genera in the first list respiratory and those
+# in the second enteric, and says that no airplane sample detects *Hepatovirus*
+stopifnot(
+  setequal(
+    genus_more_airplane,
+    c("Alphacoronavirus", "Orthopneumovirus", "Respirovirus")
+  ),
+  setequal(genus_more_influent, c("Parechovirus", "Hepatovirus")),
+  hepatovirus_detection["airplane", "n_detected"] == 0
+)
+```
+
+The relative abundances above include duplicate reads, but only the distinct (non-duplicate) reads of a virus represent independent observations of it.
+The fraction of reads that are duplicates differs between libraries and increases with sequencing depth, so distinct reads can be compared only at a common depth.
+We therefore compared airplane and influent samples by the number of distinct reads expected when a library is randomly subsampled to a common depth of `r fold_depth_text` reads ([Methods](#sec-methods)).
+We made this comparison for the ten focal genera and the `r xfun::numbers_to_words(genus_n_added)` other genera of human RNA viruses that met thresholds on distinct reads (relative abundances in @fig-hv-extended).
+
+At the common depth, detection frequency differed between airplane and influent samples for `r genus_n_differing` of the `r nrow(genus_results)` genera (adjusted *P* value below `r genus_alpha`; @fig-detection, panel A).
+Of these, `r xfun::numbers_to_words(length(genus_more_airplane))` respiratory genera (`r genus_more_airplane_text`) were detected more often in airplane samples and `r xfun::numbers_to_words(length(genus_more_influent))` enteric genera (`r genus_more_influent_text`) more often in influent [@brierley2019tiss].
+*Hepatovirus* was detected in `r hepatovirus_detection["influent", "n_detected"]` of `r hepatovirus_detection["influent", "n"]` influent samples and in no airplane sample.
+
+```{r}
+#| label: genus-fold-text
+
+# Values for the paragraph on the fold change in distinct reads. One row per
+# genus with an estimate, with its 95% interval.
+genus_fold_distinct <- genus_fold_intervals |>
+  filter(quantity == "distinct_reads", .width == 0.95)
+genus_n_fold <- nrow(genus_fold_distinct)
+genus_n_fold_above <- sum(genus_fold_distinct$value > 1)
+# The genera whose interval is above one, and those whose interval is below
+# one
+genus_ci_above <- filter(genus_fold_distinct, .lower > 1)
+genus_ci_below <- filter(genus_fold_distinct, .upper < 1)
+genus_n_ci_above <- nrow(genus_ci_above)
+# Among the genera whose interval is above one, the paragraph sets apart those
+# that fewer than half the samples of a type detect: It gives the range of
+# the fold changes of the others, and each fold change of those set apart
+# with its interval.
+genus_ci_above_apart <- genus_detection_freq |>
+  filter(freq < 0.5) |>
+  semi_join(genus_ci_above, by = "taxid")
+genus_ci_above_common <- genus_ci_above |>
+  filter(!genus %in% genus_ci_above_apart$genus)
+genus_fold_low <- slice_min(genus_ci_above_common, value, n = 1)
+genus_fold_high <- slice_max(genus_ci_above_common, value, n = 1)
+genus_ci_above_text <- genus_ci_above |>
+  transmute(
+    genus,
+    estimate = signif(value, 2),
+    interval = str_glue("{signif(.lower, 2)} to {signif(.upper, 2)}")
+  ) |>
+  column_to_rownames("genus")
+# The genera without a fit
+genus_not_fitted <- filter(genus_fold_eligibility, !fitted)$genus
+# The samples that detect each of those genera, as panel A counts them: a
+# matrix with one row per genus and one column per sample type
+genus_not_fitted_detected <- genus_detection_freq |>
+  filter(genus %in% genus_not_fitted) |>
+  select(genus, sample_type, n_detected) |>
+  pivot_wider(names_from = sample_type, values_from = n_detected) |>
+  column_to_rownames("genus") |>
+  as.matrix()
+stopifnot(
+  # Every fitted genus has an estimate for distinct reads
+  setequal(
+    genus_fold_distinct$genus,
+    filter(genus_fold_eligibility, fitted)$genus
+  ),
+  # The paragraph names the two genera set apart, and says that they have
+  # the largest fold changes and that the sample type that seldom detects
+  # them is influent
+  setequal(
+    genus_ci_above_apart$genus,
+    c("Alphacoronavirus", "Orthopneumovirus")
+  ),
+  genus_ci_above_apart$sample_type == "influent",
+  genus_ci_above_text[genus_ci_above_apart$genus, "estimate"] >
+    max(genus_ci_above_common$value),
+  # The paragraph names the one genus whose interval is below one
+  genus_ci_below$genus == "Orthoreovirus",
+  # The paragraph's last sentence names the genera without a fit. It says
+  # that no airplane sample detects the first, and that the other two are
+  # detected mainly in airplane samples.
+  setequal(
+    genus_not_fitted,
+    c("Hepatovirus", "Respirovirus", "Metapneumovirus")
+  ),
+  genus_not_fitted_detected["Hepatovirus", "airplane"] == 0,
+  genus_not_fitted_detected[c("Respirovirus", "Metapneumovirus"), "airplane"] >
+    genus_not_fitted_detected[c("Respirovirus", "Metapneumovirus"), "influent"]
+)
+```
+
+For the `r genus_n_fold` genera detected in at least `r genus_min_samples_per_type` airplane and `r genus_min_samples_per_type` influent samples, we also estimated the fold change in distinct reads with the model used for relative abundance (@fig-detection, panel B).
+Airplane samples yielded more distinct reads for most of these genera: The estimate was above one for `r genus_n_fold_above` of the `r genus_n_fold`, and its 95% confidence interval was above one for `r genus_n_ci_above`.
+For `r nrow(genus_ci_above_common)` of these `r genus_n_ci_above` genera, the estimate ranged from `r format_signif2(genus_fold_low$value)` (*`r genus_fold_low$genus`*) to `r format_signif2(genus_fold_high$value)` (*`r genus_fold_high$genus`*).
+The other two had larger but less certain estimates, because both were detected in fewer than half the influent samples: `r genus_ci_above_text["Alphacoronavirus", "estimate"]` for *Alphacoronavirus* (95% interval `r genus_ci_above_text["Alphacoronavirus", "interval"]`) and `r genus_ci_above_text["Orthopneumovirus", "estimate"]` for *Orthopneumovirus* (`r genus_ci_above_text["Orthopneumovirus", "interval"]`).
+The interval was below one only for *Orthoreovirus*.
+The remaining `r xfun::numbers_to_words(length(genus_not_fitted))` genera had no estimate: *Hepatovirus* was detected only in influent, and *Respirovirus* and *Metapneumovirus* mainly in airplane samples.
+
+```{r}
+#| label: genus-fold-comparison-text
+
+# Values for the paragraph that compares the fold changes in the two
+# quantities. One row per genus with an estimate for both, with the 95%
+# intervals.
+genus_fold_both <- genus_fold_intervals |>
+  filter(.width == 0.95) |>
+  pivot_wider(
+    id_cols = c(taxid, genus),
+    names_from = quantity, values_from = c(value, .lower, .upper)
+  ) |>
+  drop_na()
+# The genera whose estimated fold change in relative abundance is above one
+genus_fold_gain <- filter(genus_fold_both, value_relative_abundance > 1)
+genus_n_fold_gain <- nrow(genus_fold_gain)
+# The median fold change in distinct reads over the genera of @fig-hv, to set
+# beside `hv_fold_median`, their median for relative abundance
+hv_fold_distinct <- fold_intervals_95 |>
+  filter(taxon_type_detail == "Human virus", quantity == "distinct_reads")
+hv_fold_median_distinct <- median(hv_fold_distinct$value)
+# The genera whose interval is above one for relative abundance and includes
+# one for distinct reads
+genus_ci_lost <- genus_fold_both |>
+  filter(.lower_relative_abundance > 1, .lower_distinct_reads <= 1) |>
+  pull(genus)
+genus_ci_lost_text <- italic_words(genus_ci_lost)
+# How many times larger the fold change of each of those genera is for
+# relative abundance than for distinct reads. The paragraph gives the range
+# without the two genera that it names, and says that theirs are larger.
+genus_fold_ratio <- genus_fold_gain |>
+  mutate(ratio = value_relative_abundance / value_distinct_reads) |>
+  select(genus, ratio) |>
+  deframe()
+genus_fold_ratio_apart <- c("Orthopneumovirus", "Alphacoronavirus")
+genus_fold_ratio_range <- genus_fold_ratio |>
+  discard_at(genus_fold_ratio_apart) |>
+  range() |>
+  signif(2)
+genus_n_fold_ratio_common <- genus_n_fold_gain - length(genus_fold_ratio_apart)
+stopifnot(
+  # The paragraph says that each of these genera has a smaller fold change
+  # in distinct reads
+  with(genus_fold_gain, value_distinct_reads < value_relative_abundance),
+  # Both medians are over the genera of @fig-hv, which include the genera of
+  # the paragraph's last sentence
+  setequal(hv_fold_distinct$taxon_name_plot, focal_hv_genera),
+  genus_ci_lost %in% focal_hv_genera,
+  # The two genera given apart have the largest ratios
+  genus_fold_ratio[genus_fold_ratio_apart] > max(genus_fold_ratio_range)
+)
+```
+
+All `r genus_n_fold_gain` genera whose estimated fold change in relative abundance was above one had a smaller fold change in distinct reads (@fig-detection, panel B).
+It was smaller by a factor of `r genus_fold_ratio_range[1]` to `r genus_fold_ratio_range[2]` for `r genus_n_fold_ratio_common` genera, and by more for *Orthopneumovirus* and *Alphacoronavirus*.
+Across the focal genera, the median fold change was `r format_signif2(hv_fold_median_distinct)` for distinct reads, compared with `r format_signif2(hv_fold_median)` for relative abundance.
+For `r xfun::numbers_to_words(length(genus_ci_lost))` focal genera (`r genus_ci_lost_text`), the 95% interval was above one for relative abundance but included one for distinct reads.
+Distinct reads varied more among airplane samples than among influent samples for the same seven focal genera as relative abundance, and for _Betacoronavirus_ (@fig-sample-sd).
+
+```{r}
+#| label: fig-detection
+#| fig-cap: !expr fig_detection_caption
+#| fig-asp: 1.02
+#| out-width: "85%"
+
+# The figure has many rows, so its text is smaller than in the other figures
+theme_detection <- theme_hgrid(font_size = 12)
+facet_blocks <- facet_col(vars(block), scales = "free_y", space = "free")
+# The genus names in italics, and those of the focal genera also in bold, as
+# plotmath expressions
+label_genera <- function(genus) {
+  face <- if_else(genus %in% focal_hv_genera, "bolditalic", "italic")
+  parse(text = str_glue('{face}("{genus}")'))
+}
+sample_types_detection <- c("airplane", "influent")
+
+panel_detection <- genus_detection_freq |>
+  inner_join(
+    select(genus_results, taxid, genus_axis, block),
+    by = "taxid", relationship = "many-to-one", unmatched = "error"
+  ) |>
+  ggplot(aes(y = genus_axis, x = freq, color = sample_type, shape = sample_type)) +
+  facet_blocks +
+  geom_pointrange(
+    aes(xmin = .lower, xmax = .upper),
+    position = position_dodge(width = 0.6), size = 0.35, linewidth = 0.4
+  ) +
+  geom_text(
+    data = filter(genus_results, p_adjusted < genus_alpha),
+    aes(y = genus_axis, x = 1.1, label = "*"),
+    inherit.aes = FALSE, size = 5, vjust = 0.75
+  ) +
+  scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1")) +
+  scale_y_discrete(labels = label_genera) +
+  scale_color_manual(
+    values = colors_sample_type[sample_types_detection],
+    breaks = sample_types_detection
+  ) +
+  scale_shape_manual(
+    values = shapes_sample_type[sample_types_detection],
+    breaks = sample_types_detection
+  ) +
+  labs(
+    x = "Fraction of samples detecting", y = NULL,
+    color = "Sample type", shape = "Sample type"
+  ) +
+  theme_detection
+
+# One row per genus with an estimate, quantity and interval width. A genus
+# without an estimate for one quantity gets a placeholder for it: an interval
+# of no length at one, which draws nothing. Without the placeholder, the
+# genus's other interval would be drawn alone on the grid line and not at the
+# height of its quantity in the other rows.
+panel_fold <- genus_results |>
+  filter(block == genus_blocks[1]) |>
+  select(taxid, genus_axis, block) |>
+  cross_join(fold_shades) |>
+  left_join(
+    select(genus_fold_intervals, -genus),
+    by = c("quantity", "taxid", ".width"), relationship = "one-to-one"
+  ) |>
+  mutate(across(c(value, .lower, .upper), \(x) replace_na(x, 1))) |>
+  # Draw the widest interval first, so that the narrower ones lie on top
+  arrange(desc(.width)) |>
+  ggplot(aes(y = genus_axis)) +
+  facet_blocks +
+  # A reference line at one, in the block that has estimates
+  geom_vline(
+    data = tibble(block = factor(genus_blocks[1], genus_blocks)),
+    aes(xintercept = 1), color = "grey", linetype = "dashed"
+  ) +
+  geom_interval(
+    aes(
+      x = value, xmin = .lower, xmax = .upper,
+      color = color, group = fct_rev(quantity)
+    ),
+    position = position_dodge(width = 0.7)
+  ) +
+  # Empty rows for the genera without an estimate, which keep the panel's rows
+  # level with panel A's
+  geom_blank(data = filter(genus_results, block == genus_blocks[2])) +
+  scale_color_identity(
+    guide = guide_legend(nrow = 2, byrow = TRUE),
+    breaks = fold_shades$color,
+    labels = fold_shades$label
+  ) +
+  scale_x_log10(breaks = 10^seq(-6, 2, by = 2), labels = scales::label_log()) +
+  labs(x = "Fold change, airplane over influent", y = NULL, color = NULL) +
+  theme_detection +
+  # The genus names are on the left panel, and so are the strips' titles
+  theme(
+    axis.text.y = element_blank(),
+    strip.text = element_text(color = "transparent")
+  )
+
+# Each panel's legend sits below it
+panel_detection + panel_fold +
+  plot_layout(widths = c(1, 1.8)) +
+  plot_annotation(tag_levels = "A") &
+  theme(
+    legend.position = "bottom", legend.justification = "center",
+    legend.text = element_text(size = 10),
+    legend.title = element_text(size = 11)
+  )
+```
+
+```{r}
+#| label: retained-fraction
+
+# The fraction of a library's human-virus reads that are retained as distinct
+# at the common depth, in the libraries of the detection figure's samples
+# that reach that depth and in the ribodepleted airplane and influent
+# libraries of the pilot round. One row per library.
+sequencing_rounds <- c(
+  "NAO-240212Esv" = "Pilot round",
+  "BCL-PR-2025-08-11-a" = "Second round"
+)
+# The root of the virus taxonomy, whose clade holds every human-virus read of
+# a library
+hv_root <- vv_clade_counts |>
+  distinct(taxid, parent_taxid) |>
+  filter(taxid == parent_taxid) |>
+  pull(taxid)
+stopifnot(length(hv_root) == 1)
+retained_libraries <- bind_rows(
+  semi_join(libraries, genus_libraries, by = "library_id"),
+  libraries |>
+    filter(
+      delivery_id == "NAO-240212Esv", ribodepleted,
+      sample_type %in% c("airplane", "influent")
+    )
+) |>
+  select(library_id, delivery_id, sample_type, total_reads) |>
+  # The distinct human-virus reads expected at the common depth
+  left_join(
+    hv_clade_counts_at_depth |>
+      filter(taxid == hv_root) |>
+      select(library_id, distinct_at_depth = reads_clade_dedup_expected),
+    by = "library_id", relationship = "one-to-one"
+  ) |>
+  # The human-virus reads at full depth, counted by the exemplar of their
+  # duplicate cluster, as the distinct reads are
+  left_join(
+    hv_clade_counts |>
+      filter(taxid == hv_root) |>
+      select(library_id, reads = reads_clade_total_by_exemplar),
+    by = "library_id", relationship = "one-to-one"
+  ) |>
+  mutate(
+    sample_type = fct_drop(sample_type),
+    round = factor(sequencing_rounds[delivery_id], sequencing_rounds),
+    # Each read pair of a library is among the pairs drawn with probability
+    # `fold_depth / total_reads`
+    reads_at_depth = reads * fold_depth / total_reads,
+    retained_fraction = distinct_at_depth / reads_at_depth
+  )
+stopifnot(
+  !anyNA(retained_libraries),
+  retained_libraries$total_reads >= fold_depth,
+  retained_libraries$retained_fraction > 0,
+  retained_libraries$retained_fraction <= 1
+)
+# One row per sequencing round and sample type
+retained_medians <- retained_libraries |>
+  summarize(
+    .by = c(round, sample_type),
+    libraries = n(),
+    median = median(retained_fraction)
+  )
+# For the caption: the libraries of a round, by sample type
+retained_n_text <- function(round_name) {
+  n <- retained_medians |>
+    filter(round == round_name) |>
+    select(sample_type, libraries) |>
+    deframe()
+  str_glue("{n[['airplane']]} airplane and {n[['influent']]} influent libraries")
+}
+fig_retained_caption <- str_glue(
+  "**Airplane libraries retain a smaller fraction of their human-virus reads as distinct than influent libraries, in both rounds of MGS.** ",
+  "Each point is one library: the fraction of its human-virus reads that remain distinct when the library is rarefied to {fold_depth_text} reads. ",
+  "The libraries are those of the second round of MGS from the samples of @fig-detection ({retained_n_text('Second round')}) and the ribodepleted libraries of the pilot round ({retained_n_text('Pilot round')}). ",
+  "For each extract used in the pilot round, we prepared a second-round library from a separate aliquot of the same extract. ",
+  "Vertical lines mark medians."
+)
+```
+
+```{r}
+#| label: retained-text
+
+# Values for the paragraph on duplication. The median retained fraction as a
+# percentage: a matrix with one row per sequencing round and one column per
+# sample type.
+retained_pct <- retained_medians |>
+  mutate(pct = signif(100 * median, 2)) |>
+  select(round, sample_type, pct) |>
+  pivot_wider(names_from = sample_type, values_from = pct) |>
+  column_to_rownames("round") |>
+  as.matrix()
+# How many times larger the median of the influent libraries is than that of
+# the airplane libraries, by sequencing round
+retained_ratio <- retained_medians |>
+  pivot_wider(id_cols = round, names_from = sample_type, values_from = median) |>
+  transmute(round, ratio = signif(influent / airplane, 2)) |>
+  deframe()
+stopifnot(
+  # The paragraph says that the second round's ratio is enough to account
+  # for the reduction in the fold changes of most genera
+  retained_ratio[["Second round"]] >= genus_fold_ratio_range[2],
+  # It also says that both sample types were less duplicated in the pilot
+  # round, and that the ratio was smaller there but still above one
+  retained_pct["Pilot round", ] > retained_pct["Second round", ],
+  retained_ratio[["Pilot round"]] < retained_ratio[["Second round"]],
+  retained_ratio[["Pilot round"]] > 1
+)
+```
+
+The fold changes were smaller for distinct reads because airplane libraries were more duplicated (@fig-retained).
+In the second round, a median of `r retained_pct["Second round", "airplane"]`% of human-virus reads were distinct in airplane libraries, compared with `r retained_pct["Second round", "influent"]`% in influent libraries.
+This `r retained_ratio[["Second round"]]`-fold difference is enough to account for the `r genus_fold_ratio_range[1]`- to `r genus_fold_ratio_range[2]`-fold reduction in the fold changes of most genera.
+In the pilot round, which used a standard-throughput preparation, libraries were less duplicated and the difference was smaller (medians of `r retained_pct["Pilot round", "airplane"]`% for airplane and `r retained_pct["Pilot round", "influent"]`% for influent libraries).
+Accordingly, for the samples sequenced in both rounds, the fold change in distinct reads was larger in the pilot round for every focal genus ([Supplemental material](#sec-rounds), @fig-rounds).
+
+```{r}
+#| label: fig-retained
+#| fig-cap: !expr fig_retained_caption
+#| fig-asp: 0.4
+
+# One facet per sequencing round, with one row of points per sample type. The
+# y-axis names the sample types, so their colors and symbols have no legend.
+retained_libraries |>
+  ggplot(aes(
+    x = retained_fraction, y = fct_rev(sample_type),
+    color = sample_type, shape = sample_type
+  )) +
+  facet_col(vars(round)) +
+  geom_quasirandom(orientation = "y", width = 0.3, alpha = 0.8) +
+  # The medians are drawn from the table because a median computed by the
+  # plot on a log axis is that of the logs, which for an even number of
+  # libraries is not the log of the median
+  geom_point(
+    data = retained_medians,
+    aes(x = median), shape = "|", size = 8, color = "grey30"
+  ) +
+  scale_x_log10(
+    breaks = c(0.03, 0.1, 0.3, 1),
+    labels = \(x) format(x, drop0trailing = TRUE, trim = TRUE)
+  ) +
+  expand_limits(x = 1) +
+  scale_color_manual(values = colors_sample_type, guide = "none") +
+  scale_shape_manual(values = shapes_sample_type, guide = "none") +
+  labs(x = "Fraction of human-virus reads retained as distinct", y = NULL) +
+  theme_hgrid()
+```
+
+::: {.content-visible when-format="pdf"}
+\clearpage
+:::
+
+# Discussion
+
+We compared composite airplane wastewater from one airport with time-matched wastewater from a nearby treatment plant to ask which source yielded more human-virus reads with untargeted MGS.
+All ten focal viral genera had higher estimated relative abundance in airplane samples than in municipal influent, by a median of `r format_signif2(hv_fold_median)`-fold.
+Higher duplication in airplane libraries reduced the median gain to `r format_signif2(hv_fold_median_distinct)`-fold for distinct reads at `r fold_depth_text` reads per library.
+Other human-associated taxa were also enriched in airplane samples, whereas sewer-associated bacteria were more abundant in influent.
+
+A smaller contribution from sewer microbes could explain why human viruses and other human-associated taxa made up a larger share of reads in airplane wastewater.
+All five sewer-associated bacteria were enriched in influent instead (@fig-model-hv-and-ref), consistent with sewer-associated bacteria becoming more abundant as wastewater travels from residential sewers to treatment plants [@lamartina2021urba].
+After bacterial ribodepletion, identifiable eukaryotic rRNA was also a larger share of profiled reads in influent (@fig-comp, panel A), and free-living protists common in raw sewage could contribute to that difference [@maritz2019patt; @freudenthal2022micr].
+The contrast extended to viruses: _Leviviricetes_ accounted for a much larger share of the reads assigned to a viral family in influent (@fig-comp, panel B).
+This class includes F-specific RNA phages, which are common in domestic sewage but seldom detected in human stool [@havelaar1990fspe].
+Before ribodepletion, airplane extracts also contained less RNA relative to dsDNA than municipal extracts (@fig-qubit, panel B).
+Sewer microbes may carry more RNA per cell than human-derived microbes if they are more metabolically active, which would both lower that ratio in airplane wastewater and enlarge the enrichment seen in RNA sequencing.
+
+Because pretreatment differed by sample type, we cannot separate the effects of sample source and pretreatment on human-virus enrichment.
+We centrifuged municipal samples but instead used a 2 µm prefilter for airplane samples to prevent clogging.
+Although all samples then passed through a finer 0.45 µm filter, it is possible that the prefilter further enriched viruses by removing more intact bacteria.
+Yet the gut-associated _Bacteroides ovatus_ was enriched in airplane samples, whereas its sewer-associated relative _B. graminisolvens_ was enriched in influent; a general increase in bacterial removal would leave these opposite shifts unexplained.
+Both airplane wastewater and sludge samples were diluted and received a higher detergent concentration than influent (which was not diluted).
+Yet sludge generally resembled influent more than airplane samples in the relative abundances of both the focal viral genera and the comparison taxa (@fig-hv; @fig-ref).
+Although pretreatment may have affected the magnitude of human-virus enrichment, a smaller contribution from sewer microbes better explains the pattern across taxa.
+
+While relative abundance was generally higher in airplane samples, the magnitude of the increase varied among the genera we examined.
+We even detected two enteric genera, *Parechovirus* and *Hepatovirus*, more often in influent (@fig-detection, panel A).
+No airplane sample detected *Hepatovirus*, and the influent detections coincided with a Massachusetts hepatitis A cluster in which none of the six patients reported out-of-state travel [@massdph2023hepa].
+The two sources also sample different populations, so a genus whose incidence differs more between travelers and local residents would differ more between airplane and municipal wastewater.
+The hepatitis A cluster fits that pattern, but for the other genera we lack the infection-rate data to test the explanation.
+
+## Implications for the cost of MGS monitoring
+
+The ability to detect an emerging virus in wastewater by MGS depends on the number of distinct reads obtained from the virus.
+Across the ten focal genera, a typical airplane sample yielded a median of `r format_signif2(hv_fold_median_distinct)` times as many distinct reads as a typical influent sample at the same sequencing depth (@fig-detection, panel B).
+If a virus circulating at equal incidence among travelers and local residents showed the same increase, a surveillance program could obtain the distinct reads needed to detect the virus from proportionally fewer airplane than influent samples, or from the same number of samples sequenced proportionally less deeply.
+This estimate is likely conservative, because yields varied more among airplane samples for most focal genera (@fig-sample-sd), and samples with high yields raise the average yield above the typical sample's.
+
+Duplication limited this gain: In the second round, human-virus reads were more duplicated in airplane libraries than in influent libraries (@fig-retained).
+If a library preparation removed the difference in duplication between the sample types, the gain in distinct reads could approach the `r format_signif2(hv_fold_median)`-fold median for relative abundance (which counts duplicate reads).
+The pilot round, whose libraries were less duplicated, gave larger fold changes in distinct reads for every focal genus (@fig-rounds), which suggests that lower duplication is achievable.
+
+Equal read yields can still give different probabilities of detection.
+Airplane wastewater pools waste from fewer people than municipal influent, so when a virus is rare, an airplane sample may contain no contribution from an infected traveler.
+The smaller number of contributors, along with the changing mix of flights, may also explain why yields varied more among airplane samples (@fig-sample-sd).
+A surveillance program could therefore benefit from sampling more flights or collection dates even when the viral read yield suggests that fewer samples would suffice.
+
+## Limitations and next steps
+
+The size of the advantage we measured for airplane wastewater may not generalize beyond the conditions of our study.
+We compared only one airport with one treatment plant over six weeks, so the magnitude of human-virus enrichment at other sites and in other seasons remains uncertain.
+Our estimates of the gain in distinct reads are also specific to the library preparation and sequencing depth that we used.
+Some surveillance programs sequence much more deeply: The CASPER study sequenced municipal wastewater to a median of about one billion reads per sample [@justen2026deep].
+Because duplication increases with depth, the airplane libraries' higher duplication could reduce their advantage further at such depths.
+A preparation that yields less duplicated libraries, as in the pilot round, could limit this loss.
+
+The yield of human-virus reads also depends on how each source is sampled and processed.
+Processing aliquots of the same influent sample with both the airplane and the municipal protocol would show how much pretreatment changes the measured fraction of human-virus reads in influent.
+Municipal surveillance programs could also test whether changing the sampling site or enrichment method increases their yield.
+For known viruses and their relatives, pan-viral probe capture could improve detection in both sources [@tisza2023wast; @kantor2024cons; @mechikoff2025appl; @grimm2025infe].
+
+MGS of airplane wastewater is a complement to existing municipal wastewater monitoring, not a replacement for it.
+Composite sampling at a single airport offers a way to monitor viruses shed by travelers arriving on many domestic and international flights, whereas municipal wastewater covers more people and more directly reflects infections in the local community.
+Our results show that airplane samples can also yield more distinct human-virus reads at the same sequencing depth.
+How far this advantage lowers the cost of detecting an emerging virus will depend on how well it holds at greater depths and on how many people contribute to each sample.
+Estimates of both would help surveillance programs decide how to divide sampling and sequencing between the two sources to detect a virus while it is still rare.
+
+# Methods {#sec-methods}
+
+## Sample collection
+
+The [Results] section "Sample collection and measurement" gives an overview of the sample types, sampling locations, and timeline; here we provide further details.
+Samples were collected on weekdays, excluding holidays and unscheduled disruptions.
+
+*Composite airplane wastewater from BOS airport:*
+Composite airplane wastewater was collected at BOS as part of the CDC's TGS program [@friedman2025leve].
+An ISCO autosampler was positioned at the inlet of a triturator.
+Lavatory collection trucks routinely dispose of waste collected from one or more flights into the triturator to be broken down on its way into the sewer system.
+During each disposal event, the autosampler collected 50 mL every 2 min, collecting between 100 and 250 mL each time a truck was emptied, generating a 24-hour composite.
+During daily sample retrieval in the late morning, the composite waste container was inverted to homogenize the contents, then poured through a funnel into collection bottles.
+
+*Municipal wastewater from DITP:*
+The system feeding into DITP is a predominantly sanitary sewer system, with about 5% being combined (waste- and stormwater) sewers.
+It is divided into North and South subsystems, with the North subsystem receiving a larger daily flow (around 214 versus 114 million gallons per day).
+BOS, which is less than 3 miles from the treatment plant, is served by the North subsystem.
+
+We obtained samples from three sample sources at DITP: (i) 24-hour composites of raw influent from the North subsystem, (ii) 24-hour composites of raw influent from the South subsystem, and (iii) grab samples of primary sludge from a combined clarifier channel.
+North influent composites were typically pooled from East and West channel composites; on two dates, only one channel was available (East on 2023-11-27, West on 2023-12-21).
+South influent composites were collected from a single degritted channel; a South sample could not be collected on 2023-12-06.
+All municipal samples were prepared by treatment-plant staff in the early to mid-morning and delivered the same morning.
+
+Samples from both sites were transported on ice, refrigerated at 4 °C on arrival, and processed within 6 hours of collection.
+
+## Sample processing
+
+We processed samples with custom protocols designed with the joint aims of (i) enriching for viruses over bacterial and human cells and (ii) treating each sample type similarly while also making type-specific adjustments to account for differences in concentration and consistency.
+
+*Particle removal and viral enrichment:*
+Our protocols for each sample type involved treating samples with a detergent (Tween 20) to dissociate viruses from other particles, followed by a centrifugation (municipal samples only) and filtration to remove cells and other material larger than human viruses.
+For every sample type, we added 10% Tween 20 to the sample to reach the final concentration in @tbl-processing, vortexed the sample, and sonicated it at 40 kHz for 1 min.
+We then centrifuged municipal samples at 10,000 × *g* for 5 min to pellet large particles, and filtered the supernatant with a 0.45 µm PES vacuum filter to remove remaining cells and larger solids.
+@tbl-processing gives the settings that differed between sample types.
+Sludge and airplane wastewater were more concentrated than influent: Sludge was visibly less dilute and yielded more total DNA and RNA (measured by Qubit as described below) than influent for a given input volume.
+For these two sample types, we therefore used less input volume, diluted the sample with phosphate-buffered saline (PBS), and used a higher concentration of Tween 20.
+Airplane wastewater also had more solid material (including paper debris), which clogged the vacuum filter.
+For airplane samples, we vortexed more vigorously and, in place of centrifuging, added a 2 µm glass microfiber prefilter to the surface of the 0.45 µm PES vacuum filter to remove large solids and other debris.
+
+```{r}
+#| label: tbl-processing
+#| tbl-cap: "**Processing settings that differed between sample types.**"
+# Every row fits on one line of the PDF's table. gt's LaTeX output has no
+# rules or space between rows, so a table whose cells wrap is hard to read,
+# and one with longer cells runs off the page.
+tribble(
+  ~Step,                          ~Influent,          ~Sludge,            ~Airplane,
+  "Input volume",                 "200 mL",           "20 mL",            "40 mL",
+  "PBS added",                    "None",             "20 mL",            "40 mL",
+  "Final Tween 20 concentration", "0.1%",             "0.5%",             "0.5%",
+  "Vortexing",                    "1,000 rpm, 1 min", "1,000 rpm, 1 min", "Full speed, 2 min",
+  "Removal of large particles",   "Centrifugation",   "Centrifugation",   "Prefilter",
+) |>
+  gt() |>
+  gt_base_styling()
+```
+
+*Concentration and extraction:*
+For all sample types, we concentrated the viral-enrichment filtrate using the InnovaPrep Concentrating Pipette Select and revision E of the manufacturer-recommended parameters for wastewater concentration using Ultrafiltration Concentrating Pipette Tips. We immediately added DNA/RNA Shield to the concentrated sample and incubated at room temperature for 30 min to prevent sample degradation by RNases and inactivate any viral particles. We extracted mixed nucleic acids from the total concentrated sample volume using the Zymo Quick-DNA/RNA Viral Kit, with reagent volumes scaled to maintain the reagent-to-sample ratios recommended by the manufacturer. Nucleic acids were eluted from the spin column using 50 µL nuclease-free water and were divided into three aliquots and stored at -80 °C.
+
+*Replicates and negative controls:*
+We processed samples in duplicate when sample delivery time and laboratory schedule allowed (every processing date for airplane samples and roughly half of processing dates for municipal samples). We call the portions of one collected sample that were processed in parallel its processing replicates. Separate negative controls (PBS) were processed in parallel for each sample type during processing and viral enrichment, and were combined into a single daily negative control prior to nucleic-acid extraction.
+
+*Sample handlers:*
+Two sample handlers (Handler A and Handler B) shared the sample processing, with a single handler receiving and processing the samples on any given day.
+Assignments were staggered across weekdays to avoid conflation of day-of-the-week and batch effects.
+
+*Detailed protocols:*
+We provide detailed protocols on Protocols.io for each sample type: influent [@machtinger2025conc], sludge [@machtinger2024conca], and composite airplane wastewater [@machtinger2024conc].
+
+## Total nucleic-acid measurements
+
+We measured total dsDNA and RNA concentrations on at least one replicate of most samples, using the fluorescence-based Qubit HS dsDNA and Qubit HS RNA assays on a dedicated aliquot of extracted nucleic acid.
+From 2023-10-31 to 2023-12-01, we performed Qubit assays immediately after extraction, on fresh nucleic acid.
+After 2023-12-01, we instead froze the dedicated aliquot immediately and performed the Qubit assays later (in February 2024), on frozen nucleic acid and with a different sample volume and dilution.
+These different procedures resulted in a strong batch effect in which later measurements gave higher estimated concentrations for all sample sources even after adjusting for volume differences (@fig-qubit).
+The [Supplemental material](#sec-qubit-methods) gives the sample volumes and dilutions of each procedure and how we calculated concentrations.
+
+## Metagenomic sequencing
+
+For a pilot round of MGS, we selected four days in December across two weeks which were evenly split between two distinct days of the week (Tuesday and Friday) and our two different sample handlers (@fig-sampling).
+
+In our prior analysis (not shown) of comparable public wastewater datasets [@critschristoph2021geno; @rothman2021rnav], bacterial rRNA tended to dominate MGS data, so we included a bacterial ribodepletion step during library preparation.
+To assess the efficacy of bacterial ribodepletion, we sequenced each sample with and without ribodepletion, resulting in 32 total sequencing conditions (4 dates × 4 sample sources × 2 ribodepletion states).
+
+Prior to submission for sequencing, we treated a single 15 µL aliquot of purified total nucleic acids to remove DNA using the Invitrogen TURBO DNA-free Kit according to the manufacturer's instructions, then split the aliquot in two.
+We then submitted these 32 aliquots for library preparation (including ribodepletion) and sequencing to the MIT BioMicro Center. Aliquots receiving ribodepletion were treated with the [NEBNext rRNA Depletion Kit (Bacteria)](https://www.neb.com/en-us/products/e7850-nebnext-rrna-depletion-kit-bacteria). Libraries were then prepared for sequencing using the [NEBNext Ultra II Directional RNA Library Prep Kit](https://www.neb.com/en-us/products/e7760-nebnext-ultra-ii-directional-rna-library-prep-kit-for-illumina) and sequenced on the Illumina NovaSeq 6000 platform, generating 2×150 bp reads. As in the Results, we use "read" to mean a read pair, the two sequences obtained from one library fragment, and "mate" to mean either of the two.
+
+A broken tube during pooling required some ribodepletion preps to be repeated, resulting in two ribodepleted libraries for 9 of the 16 samples. We excluded one of these libraries as a failed preparation (see *Excluded libraries* below), leaving eight samples with two ribodepleted libraries. In total, these data comprised 3.3 billion reads (RNA; 2.1 billion with ribodepletion and 1.2 billion without).
+
+The pilot round's non-depleted libraries were dominated by rRNA, so we used them only to assess ribodepletion ([Supplemental material](#sec-ribodepletion)).
+Our other analyses of the pilot round used its ribodepleted libraries.
+
+```{r}
+# Counts for the paragraph on the second round, from the `second_round` table
+# that the Results section defines.
+# A sample is one sample source on one collection date.
+second_round_samples <- second_round |>
+  count(sample_source, collection_date, name = "n_libraries")
+# The paragraph says that every library is ribodepleted and that a sample has
+# one library per sequenced processing replicate, so one or two libraries.
+stopifnot(
+  all(second_round$ribodepleted),
+  !anyDuplicated(second_round$processed_sample_id),
+  second_round_samples$n_libraries %in% 1:2
+)
+# Every pool of the round holds at least one library from the study period,
+# so the pools of these libraries are all of the round's pools.
+second_round_n <- list(
+  libraries = nrow(second_round),
+  samples = nrow(second_round_samples),
+  pools = n_distinct(second_round$library_pool)
+)
+```
+
+In the second round, we sequenced one or both processing replicates of every sample collected during the sampling period except the South influent sample from 2023-10-31 (which was omitted from the sequencing submission in error).
+For each sequenced replicate, we submitted an aliquot of purified total nucleic acids to the MIT BioMicro Center.
+The submission also included aliquots from treatment-plant samples collected outside the sampling period, which were prepared and sequenced with the study's samples but are not analyzed here.
+The center digested DNA and then prepared a ribodepleted library from every aliquot, using the same ribodepletion and library preparation kits as in the pilot round.
+For this round, the center followed its high-throughput protocol, which runs the reactions at reduced volumes on a liquid-handling robot.
+The center prepared the libraries in `r xfun::numbers_to_words(second_round_n$pools)` pools, which were sequenced at Broad Clinical Labs on Illumina NovaSeq X Plus 25B flow cells generating 2×150 bp reads.
+We first sequenced one pool on a single lane to assess library quality and complexity, then sequenced all `r xfun::numbers_to_words(second_round_n$pools)` pools combined on two lanes.
+We analyzed only the latter run, so that all samples were sequenced together to comparable depth.
+That run included `r second_round_n$libraries` libraries from `r second_round_n$samples` samples collected during the sampling period.
+These libraries yielded `r second_round_reads$total_billions` billion reads, with a median of `r second_round_reads$median_millions` million reads per library (range: `r second_round_reads$min_millions` million to `r second_round_reads$max_millions` million).
+
+```{r}
+# The second round's libraries and samples after the exclusions. A sample is
+# one sample source on one collection date, as in the chunk above.
+second_round_analyzed <- libraries_ts |>
+  count(sample_source, collection_date, name = "n_libraries")
+second_round_analyzed_n <- list(
+  libraries = sum(second_round_analyzed$n_libraries),
+  samples = nrow(second_round_analyzed),
+  samples_with_two_libraries = sum(second_round_analyzed$n_libraries == 2)
+)
+```
+
+*Excluded libraries:*
+We excluded three libraries from all analyses, each from an airplane sample that had a second library, so no sample or date was lost.
+In the pilot round, one of the two ribodepleted libraries of the 2023-12-15 sample yielded 194,549 reads, against 31.5 million to 196 million for the other 24 ribodepleted libraries, and we treated it as a failed library preparation.
+In the second round, we excluded two libraries whose taxonomic composition was an extreme outlier among the round's airplane libraries and was inconsistent with the other library of the same sample ([Supplemental material](#sec-excluded-libraries)).
+In one library of the 2023-12-04 sample, about half of the reads were assigned to *Homo sapiens*, several times the fraction in any other library of the round, which we attribute to contamination with human material during laboratory processing.
+One library of the 2023-12-22 sample had a composition closer to that of the municipal samples than to that of any other airplane library, which we attribute to mixing with or mislabeling of a municipal sample.
+After these exclusions, the second round's analyses use `r second_round_analyzed_n$libraries` libraries from `r second_round_analyzed_n$samples` samples, `r second_round_analyzed_n$samples_with_two_libraries` of which have two libraries (@tbl-sampling).
+
+## Read processing and taxonomic assignment
+
+We processed each library's reads with a pipeline that produces two results, which the analyses below use.
+The first is a taxonomic profile of a subsample of the library.
+The pipeline draws a random subsample of about 1 million of the library's reads from each sequencing lane: about 1 million reads per library in the pilot round, whose libraries were sequenced on one lane, and about 2 million in the second round, whose libraries were sequenced on two.
+The pipeline discards the subsampled reads that fail quality filtering, and we call the remaining reads the library's profiled reads.
+The pipeline classifies each profiled read as ribosomal or non-ribosomal and assigns the read to a taxon with Kraken2.
+The second result is the library's vertebrate-virus reads: the reads that the pipeline identifies, among all the reads sequenced from the library, as coming from a virus that infects vertebrates.
+The pipeline assigns each vertebrate-virus read to a virus taxon.
+The pipeline also places vertebrate-virus reads of near-identical sequence in the same duplicate group.
+Every vertebrate-virus read belongs to one duplicate group, which can consist of that read alone, and one read of each group, the group's exemplar, represents the group.
+We count each duplicate group as one distinct read of the taxon assigned to the group's exemplar.
+We refer to all the reads sequenced from a library, before any filtering, as the library's sequenced reads.
+
+The pipeline is a custom fork of SecureBio Detection's Viral Metagenomics Pipeline (mgs-workflow), [version 3.4.0.1+mclaren2026.1](https://github.com/securebio/det-mclaren-2026-airplane-wastewater-mgs-workflow/tree/fdc449c438c4ababcae204fcc564c6c5c4836057) (commit `fdc449c`) [@mclaren2026detm], which is based on [version 3.4.0.1](https://github.com/securebio/nao-mgs-workflow/tree/3.4.0.1) of the upstream pipeline [@bradshaw2026naom].
+The fork's documentation describes each step, the fork's source code at this commit gives every setting, and the fork's changelog lists every change from the upstream pipeline; here we give the steps and settings that bear on our analyses.
+Data from both sequencing rounds were processed with the same pipeline version, settings, and reference databases; the reference databases were built on 2026-10-02 by the index workflow of mgs-workflow version 3.4.0.0.
+
+*Taxonomic profiling:*
+The pipeline cleans the subsample with fastp, which trims adapters, low-quality bases at the 3′ end, and poly-X tails, and discards reads in which a mate is of low quality, of low complexity, or shorter than 35 bp after trimming.
+Unlike the upstream pipeline, the fork does not trim the 5′ ends of mates, so that copies of a molecule keep a shared start for duplicate marking.
+The pipeline then partitions the profiled reads into ribosomal and non-ribosomal reads with SortMeRNA (version 7.0.0), calling a read ribosomal if either mate aligns to SortMeRNA's standard sensitive database.
+This database (release 4.3.4) comprises SILVA SSU and LSU and Rfam 5S and 5.8S rRNA sequences.
+The reads of each partition are classified with Kraken2 (version 2.17.2) against the PlusPF reference database (release `k2_pluspf_20260626`).
+This database contains RefSeq genomes of archaea, bacteria, viruses, protozoa, and fungi, along with the human genome and plasmid and vector sequences.
+Reads from organisms that the database lacks are likely to be left unclassified or assigned to their closest relative in the database.
+Such organisms include the many prokaryotes and viruses without a RefSeq genome, and every eukaryote other than humans, protozoa, and fungi.
+A read assigned to _Homo sapiens_ could therefore come from another eukaryote that sheds RNA into wastewater.
+
+*Identification of vertebrate-virus reads:*
+In parallel, the pipeline screens all of each library's sequenced reads for reads from vertebrate-infecting viruses.
+The reference for this screen is a database of the GenBank and RefSeq genome assemblies of virus taxa that infect vertebrates.
+The pipeline treats a virus taxon as infecting vertebrates if Virus-Host DB lists a vertebrate host for the taxon, for one of its ancestors in the NCBI Taxonomy, or for all of its descendants.
+The pipeline's settings also exclude a short list of phage and other taxa, and add a few vertebrate viruses that Virus-Host DB's annotations miss.
+Reads that pass a k-mer prescreen against this database are cleaned with fastp, with the settings above.
+The cleaned reads are aligned to the database with Bowtie2, in local mode with permissive settings.
+Reads in which either mate aligns to the human genome or to another common contaminant are discarded.
+A remaining read is a vertebrate-virus read if its primary alignment to the virus genome database passes a length-normalized score threshold: The alignment score divided by the natural log of the mate's length is at least 20 for the higher-scoring mate.
+The pipeline assigns each vertebrate-virus read to a taxon of the NCBI Taxonomy: the lowest common ancestor (LCA) of the taxa of all the read's alignments that pass the threshold, however much better the best alignment is than the others.
+As the fork's documentation describes, however, the LCA leaves out alignments to artificial sequences and some alignments to taxa with an unresolved position in the taxonomy.
+
+*Duplicate marking:*
+The pipeline marks duplicates among the vertebrate-virus reads of each library by sequence similarity alone, using the nao-dedup library.
+A read joins a duplicate group by matching the read that founded the group: Both mates must match, in either mate orientation, with an offset of at most 1 nt and at most 2% mismatches over each mate's overlap.
+The exemplar of a duplicate group is its member with the highest score, which depends mainly on mean base quality across both mates.
+Finally, the pipeline counts the reads assigned to each virus taxon or any of its descendants (its clade), both among all vertebrate-virus reads and among exemplars only (deduplicated counts).
+
+## Relative abundance of human viruses and comparison taxa
+
+*Selection of the focal genera:*
+We call the ten genera of human-infecting RNA viruses shown in @fig-hv the focal genera.
+The focal genera were chosen during the original analysis from the pilot round's 16 ribodepleted samples, using the counts of deduplicated reads produced by the version of the pipeline we used at the time (mgs-workflow version 2.3.0).
+They comprise two groups.
+The first is the genera of two families that contain respiratory viruses of public health concern, the coronaviruses (_Coronaviridae_) and the influenza viruses (_Orthomyxoviridae_), that had enough reads to compare sample types: _Betacoronavirus_ (3,475 deduplicated reads), _Alphacoronavirus_ (1,036), and _Alphainfluenzavirus_ (425).
+The other two genera of these families that we observed, _Gammainfluenzavirus_ (19) and _Betainfluenzavirus_ (8), were too rare to analyze.
+The second group is the seven other genera of human viruses with the most deduplicated reads in total across the 16 samples (_Mamastrovirus_, _Norovirus_, _Sapovirus_, _Rotavirus_, _Enterovirus_, _Salivirus_, and _Kobuvirus_), leaving out _Orthopicobirnavirus_, which ranked sixth by this total, because its host is debated and may be bacterial [@ghosh2021true].
+All seven genera in the second group contain enteric viruses, though _Enterovirus_ also contains respiratory viruses [@brierley2019tiss].
+
+*Selection of human- and sewer-associated comparison taxa:*
+We asked whether other taxa associated with human feces were enriched alongside human viruses in airplane wastewater and whether sewer-associated bacteria were enriched in municipal influent.
+We included three diet-derived plant viruses: pepper mild mottle virus (PMMoV; species _Tobamovirus capsici_), tobacco mosaic virus (_Tobamovirus tabaci_), and cucumber mosaic virus (_Cucumovirus CMV_).
+PMMoV is shed in the feces of people who eat pepper products and is widely used as a marker of human fecal input to wastewater [@symonds2018pepp; @arts2023long; @maal-bared2023does].
+From the gut microbiome, we included the bacterial species _Bacteroides ovatus_, a species that commonly dominates _Bacteroides_-rich human stool samples [@kraal2014prev].
+We also included the genus of DNA viruses _Carjivirus_, viruses that infect _Bacteroides_ and are highly abundant in the human gut [@smith2023bact; @ramosbarbero2024recr].
+For sewer-associated taxa, we included four bacterial genera---_Acinetobacter_, _Aeromonas_, _Arcobacter_, and _Trichococcus_---found to be highly abundant in US and global studies of sewage communities and thought to reside in sewer pipes [@mclellan2019unex].
+We also included the species _Bacteroides graminisolvens_, which has been found to be specifically associated with sewer pipes [@feng2019high].
+We chose _B. ovatus_ as its gut-associated counterpart because it is among the closest known relatives of _B. graminisolvens_: It was the closest phylogenetic neighbor by 16S rRNA gene sequence when _B. graminisolvens_ was described [@nishiyama2009bact], and in a genome-based phylogeny of the Bacteroidetes, _B. graminisolvens_ is the sister lineage of a clade of eight _Bacteroides_ species that includes _B. ovatus_ [@hahnke2016geno].
+
+*Relative abundance:*
+For each library, we calculated the relative abundance of each human-virus genus by dividing the number of human-virus reads in that genus, including duplicates, by the library's number of sequenced reads.
+We analyzed human viruses at the genus level because classifying short viral reads from wastewater at the species level or below remains difficult.
+
+Vertebrate-virus genomes in wastewater may derive from human infection, diet, or other animal sources.
+In the aforementioned pipeline, sequencing reads are assigned to various taxonomic levels (e.g. subspecies, species, genus, family), complicating host assignment.
+We used a classification tool, `hostassign`, to estimate, for each taxon at the species level or lower (e.g. subspecies), the probability that a detection in municipal wastewater comes from infected humans.
+For each taxon, `hostassign` pulls down the metadata fields name, host, isolation source, description, and country for all records at or below the taxonomic node from the Virus Variation Resource [@hatcher2017viru].
+It then compiles this information for Jev, a classification model (TypeSafeAI), asking: "If this virus is detected in municipal wastewater, is shedding from infected humans the most likely source (rather than animals, food, or the environment)?" Jev uses the information it is given and its internal weights to score a taxon from 0 (not likely to be human-sourced) to 1 (highly likely to be human-sourced); we call this the human-source score.
+The `hostassign` version used here is 0.1.1 and the code is available on [GitHub](https://github.com/securebio/host-assign-experiment-public/tree/v0.1.1) [@tisza2026host]. Jev version 1.14 was used for the classification step.
+We counted as human-virus reads those assigned to taxa with a human-source score of at least 0.6, excluding taxa whose names end in "sp."
+Reads assigned to any other taxon, including a genus or higher taxon, were not counted.
+The score (where available) and classification of every taxon are in the file `data/vv-host-classification.tsv` of the repository (see "Data and code availability").
+For most genera, the estimated fold change in relative abundance was nearly the same with and without this restriction ([Supplemental material](#sec-restriction), @fig-restriction).
+The restriction mattered most for _Alphacoronavirus_, because most reads of this genus in influent were assigned to a rat coronavirus species (_Alphacoronavirus ratti_).
+With those reads counted, the genus's fold change did not differ detectably from one.
+
+For each comparison taxon, we counted the non-ribosomal reads that Kraken2 assigned to the taxon, including duplicates.
+We divided this count by the total number of reads drawn for profiling from the library, including reads that failed quality filtering.
+Here we avoided deduplication because (i) deduplication rates from a small subsample are not representative of the full set of reads and (ii) with these taxa we aim to understand the taxonomic composition of the reads regardless of whether reads carry redundant genomic information.
+
+*Fold changes between airplane and influent samples:*
+We estimated the fold change in relative abundance between airplane wastewater and municipal influent for each focal genus and each comparison taxon (@fig-model-hv-and-ref, @tbl-model-estimates).
+For each taxon, we fitted a binomial generalized linear mixed model with a logit link.
+We fitted the models to the second round's libraries from the paired dates: the `r fold_n_dates` dates of that round with both an airplane and an influent sample (@fig-sampling).
+The libraries number `r fold_n_libraries[["relative_abundance"]]` and come from `r fold_n_samples[["airplane"]]` airplane and `r fold_n_samples[["influent"]]` influent samples; we left out the influent samples from the other dates.
+The response in each library is the numerator out of the denominator of the taxon's relative abundance, as defined above.
+
+The model's fixed effects are the sample type (airplane or influent) and the influent sample's sewer subsystem.
+We coded the sewer subsystem as $-1/2$ for North influent, $+1/2$ for South influent, and 0 for airplane samples, so that the sample-type coefficient compares airplane samples with the average of the two sewer subsystems on the logit scale.
+The random effects are an intercept for each collected sample, with a separate standard deviation for airplane and for influent samples, and an intercept for each library.
+The library intercept accounts for variation among replicate libraries of a sample beyond binomial sampling.
+The model has no term for collection date, so it treats samples from the same date as independent.
+The random effects are normally distributed on the logit scale, so the exponentiated sample-type coefficient is the odds ratio of a typical (median) airplane sample to a typical influent sample, so a value above one means a higher level in airplane wastewater.
+Because the modeled proportions are small, this odds ratio is close to the ratio of the typical samples' proportions (within `r fold_odds_excess_percent`% for every focal genus and comparison taxon), and we report the odds ratio as a fold change.
+
+We fitted the models by maximum likelihood, with the Laplace approximation, using `glmer` in lme4 with the BOBYQA optimizer, and computed 50%, 80%, and 95% confidence intervals for the sample-type coefficient from its profile likelihood.
+We report no estimate from a fit when the fit or its likelihood profile failed, when lme4 or its optimizer reported a problem with the fit, or when the intervals were incomplete or were not nested around the estimate.
+We did not count a singular fit, in which a standard deviation is estimated at or near zero, as a problem.
+Every fit for the focal genera and the comparison taxa passed these checks.
+For each focal genus, we tested whether the standard deviation among collected samples differed between the sample types, with a likelihood-ratio test against a model in which the sample types share one standard deviation.
+We adjusted the *P* values across the `r sd_n_genera` genera by the Benjamini–Hochberg method [@benjamini1995cont], and computed 95% confidence intervals for the two standard deviations from their profile likelihood (@fig-sample-sd).
+We also fitted this model to distinct reads at a common sequencing depth, and to the relative abundance of further genera of human viruses (see *Fold changes for the extended genera* below).
+
+## Taxonomic composition
+
+*Domain-level composition:*
+We assigned each profiled read to the domain (Archaea, Bacteria, Eukaryota, or Viruses) that contains the read's Kraken2 classification.
+Reads without a domain were grouped as "Unclassified": those that Kraken2 left unclassified, and those that it classified to a taxon outside the four domains, either above the domain level or in the database's non-organism entries such as plasmids.
+
+## Distinct reads and detection at a common sequencing depth
+
+*Distinct reads at a common depth:*
+To compare the number of distinct (deduplicated) human-virus reads recovered at the same sequencing depth, we used individual-based rarefaction, as given by Eq. 13 of Hurlbert [@hurlbert1971nonc].
+To choose the common depth ($n$), we found, for each airplane and influent sample of the paired dates, the library with the most sequenced reads.
+The common depth is the smallest of these libraries' numbers of sequenced reads, rounded down to two significant digits (`r fold_depth_text` reads), so that each of those samples has at least one library with $n$ sequenced reads or more.
+For each library with at least $n$ sequenced reads, we calculated the expected number of distinct reads of each genus in a random subsample of exactly $n$ reads drawn without replacement from that library.
+In a library of $N$ sequenced reads, a duplicate group containing $k$ reads contributes one distinct read if the subsample contains at least one of those reads, an event with probability $1-\binom{N-k}{n}/\binom{N}{n}$.
+To obtain the expected number of distinct reads of a genus, we summed this probability over all duplicate groups whose exemplar was a human-virus read in the genus.
+For the airplane–influent fold-change models described below, we rounded each library's expected number of distinct reads of each genus to the nearest integer (the library's rounded count of the genus) and used $n$ as the denominator.
+
+*Detection at the common depth:*
+To assess detection, we represented each sample by one library, the library of the first of the sample's processing replicates to have at least $n$ reads, so that a sample sequenced in two libraries has no more chances at detection than a sample sequenced in one.
+We say that a sample detects a genus when this library's rounded count of the genus is at least one, that is, when the expected number of distinct reads of the genus at depth $n$ is at least 0.5.
+
+*Selection of genera for the detection comparison:*
+For @fig-detection, we counted distinct human-virus reads in each genus at each library's full sequencing depth.
+We summed the counts across the airplane and influent libraries from the paired dates.
+For genus selection, we counted a sample as positive if any of its libraries contained a distinct read of the genus.
+We excluded *Mastadenovirus*, the only genus of DNA viruses to meet the thresholds, because many of its reads appear to come from adenovirus fragments carried in cloning vectors rather than from viral genomes or transcripts (analysis not shown).
+We included every other genus with at least `r genus_min_distinct_reads` distinct reads in total and at least `r genus_min_samples` positive samples.
+These extended genera include every focal genus.
+@fig-hv-extended shows the relative abundances of the extended genera other than the ten focal genera.
+
+*Detection frequencies:*
+For each of the extended genera and each sample type, we calculated the fraction of samples that detect the genus (@fig-detection), with a 95% Clopper–Pearson (exact binomial) confidence interval [@clopper1934use].
+We tested each genus for a difference in detection between airplane and influent samples with a two-sided Fisher's exact test stratified by collection date.
+This test is the exact conditional form of the Cochran–Mantel–Haenszel test [@agresti2012cate], and we computed it with `mantelhaen.test` in R with `exact = TRUE`.
+A date bears on this test only if some of the date's samples detect the genus and others do not, so the test cannot find a difference for a genus that every sample detects.
+Among the `r nrow(genus_results)` genera tested, there were `r genus_n_untestable` such genera, and each had a *P* value of 1.
+We adjusted the *P* values across all `r nrow(genus_results)` genera by the Benjamini–Hochberg method [@benjamini1995cont], and marked in the figure each genus whose adjusted *P* value was below `r genus_alpha`.
+
+*Fold changes for the extended genera:*
+For each of the extended genera, we fitted the mixed model described above (under *Fold changes between airplane and influent samples*) to two quantities: relative abundance and distinct reads (@fig-detection).
+For distinct reads, the response is each library's rounded count of the genus out of $n$, in the `r fold_n_libraries[["distinct_reads"]]` libraries of the paired dates with at least $n$ sequenced reads.
+The modeled proportions are smaller for distinct reads than for relative abundance, so the odds ratio is again close to the ratio of the typical samples' proportions: For the focal genera, the odds ratio for distinct reads is also within `r fold_odds_excess_percent`% of that ratio.
+We estimated a fold change only for a genus whose rounded count of distinct reads was at least one in libraries from at least `r genus_min_samples_per_type` samples of each type; every focal genus met this threshold.
+We applied this heuristic threshold because, when a genus is seen in almost no samples of one type, the data barely constrain the typical abundance in that type, so the fold change cannot be estimated reliably.
+
+*Fraction of reads retained as distinct:*
+We also calculated the fraction of each library's human-virus reads that are retained as distinct (@fig-retained).
+This fraction is the expected number of distinct human-virus reads in the library's random subsample at the common depth, divided by the expected number of human-virus reads (duplicates included) in that subsample.
+Both expectations are taken over the duplicate groups whose exemplar was a human-virus read, so each read is counted under the assignment of the exemplar of the read's duplicate group and not under the read's own assignment, which can differ.
+We calculated this fraction for the second round's libraries with at least $n$ reads from the airplane and influent samples of the paired dates, and for the ribodepleted airplane and influent libraries of the pilot round, each of which has more than $n$ reads and was rarefied to depth $n$.
+
+## Software
+
+Analysis and visualization of total nucleic-acid (Qubit) measurements and of MGS pipeline results were performed in R [@rcore2026rala] with tidyverse [@wickham2019welc].
+Standard linear regression was performed with the `lm` function from base R.
+Binomial mixed models were fitted with version 2.0-1 of the lme4 R package [@bates2015fitt].
+
+## Data and code availability
+
+The sample metadata, Qubit measurements, data-cleaning scripts, and analysis-ready tables are available at [`https://github.com/securebio/det-mclaren-2026-airplane-wastewater`](https://github.com/securebio/det-mclaren-2026-airplane-wastewater) [@mclaren2026code].
+Readers can reproduce the manuscript from these tables using the Quarto source [@allaire2026quar] and the R package versions recorded with renv [@ushey2026renv].
+The sequencing pipeline outputs used to generate the MGS tables are archived in Zenodo at [`https://doi.org/10.5281/zenodo.25138393`](https://doi.org/10.5281/zenodo.25138393) [@mclaren2026meta].
+The code created for this study also includes the fork of the MGS pipeline [@mclaren2026detm] and the host-assignment tool `hostassign` [@tisza2026host], which are available on GitHub.
+
+Raw MGS data with human reads removed are available through the NCBI Sequence Read Archive (SRA) under [BioProject ID PRJNA1460372](http://www.ncbi.nlm.nih.gov/bioproject/1460372) [@mclaren2026data].
+
+# Acknowledgments
+
+MRM, OSH, ANM, DPR, and WJB received support for this work from Coefficient Giving (formerly Open Philanthropy) via a gift to SecureBio. MRM, OSH, ANM, and WJB also received support for this work from the Musk Foundation via a gift to MIT. The funders had no role in study design, data collection and interpretation, or the decision to submit the work for publication.
+
+AMS, DG, and CWP were employed by Ginkgo Bioworks at the time of the study and received Ginkgo Bioworks stock or restricted stock units. MRM, OSH, ANM, DPR, MJT, and WJB were employees of SecureBio during the latter part of the study.
+
+We thank Cara Seaman, Steve Rhode, and the sampling team at Deer Island Wastewater Treatment Plant for providing the municipal wastewater samples. We thank Jacqueline Chretien for comments on the manuscript.
+
+The findings and conclusions of this report are those of the authors and do not necessarily represent the official position of the U.S. Centers for Disease Control and Prevention.
+
+# References
+
+::: {#refs}
+:::

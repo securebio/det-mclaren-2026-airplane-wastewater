@@ -1,0 +1,38 @@
+---
+# The supplement alone, for submission as a PDF. Render with
+# render-submission.sh. The other header options are in _metadata.yml.
+#
+# References to the main text's figures, tables and sections are filled in
+# from the main text's label table by the filter.
+subtitle: Supplemental material
+# The supplement's sections are second-level headings, because in index.qmd
+# they sit under a "Supplemental material" heading. Here they are the top
+# level, so raise them by one.
+shift-heading-level-by: -1
+# Heading for the supplement's own reference list.
+reference-section-title: References
+filters:
+  - cross-document-refs.lua
+external-labels: labels-main.tsv
+format:
+  pdf:
+    keep-tex: true
+    # Keep the .aux file, which render-submission.sh reads the figure and
+    # table numbers from, and the .log file, which it checks for bad links.
+    latex-clean: false
+---
+
+<!--
+The supplement's tables and figures use data and results computed in the main
+text, so the main text's code is run here too, with all of its output hidden.
+-->
+
+::: {.content-hidden}
+
+{{< include _main.qmd >}}
+
+:::
+
+{{< include _supplement-numbering.qmd >}}
+
+{{< include _supplement.qmd >}}

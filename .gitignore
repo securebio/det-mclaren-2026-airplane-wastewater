@@ -3,10 +3,24 @@ _output/
 **/*.html
 **/*.pdf
 **/*_files/
+**/*_cache/
 .quarto/
+
+# LaTeX files written by manuscript/render-submission.sh
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.toc
+manuscript/main.tex
+manuscript/supplement.tex
+
+# MGS pipeline results, unpacked from the Zenodo archive or downloaded by
+# code/00-download-mgs.sh; only the redacted run parameters are committed
+data-raw/mgs/mclaren2026.1/*
+!data-raw/mgs/mclaren2026.1/params/
 
 # Fetched-on-first-run external data
 data-raw/public/kraken-standard_20240605-inspect.txt
+data-raw/public/kraken-pluspf_20260626-inspect.txt
 
 # Editor / OS cruft
 .Rproj.user/
@@ -14,3 +28,7 @@ data-raw/public/kraken-standard_20240605-inspect.txt
 .RData
 .Ruserdata
 .DS_Store
+
+# Personal scratch analyses (not shared)
+*.Rproj
+scratch/

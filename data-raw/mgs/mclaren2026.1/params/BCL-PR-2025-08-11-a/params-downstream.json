@@ -1,0 +1,13 @@
+{
+    "mode": "downstream",
+    "platform": "illumina",
+    "base_dir": "s3://<bucket>/<base_path>/mclaren2026.1/BCL-PR-2025-08-11-a/downstream",
+    "ref_dir": "s3://<bucket>/20261002/output",
+    "input_file": "<local>/input.csv",
+    "sim_dup_max_error_frac": 0.02,
+    "queue": "<queue>",
+    "trace_timestamp": "2026-10-19_06-08-54",
+    "rust_tools_version": "5a5682349a7faf76",
+    "db_download_timeout": 1200,
+    "batch_job_role": ""
+}

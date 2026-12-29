@@ -17,7 +17,7 @@ Processed samples,handler,sample_processed_by,c,,
 Processed samples,collected sample name,collected_sample_id,c,,
 Processed samples,replicate #,processed_replicate_number,i,,
 Processed samples,# stored aliquots,number_stored_aliquots,i,,
-Processed samples,qPCR,qpcr_date,D,,
+Processed samples,qPCR,qpcr,c,,YYYY-MM-DD of the qPCR run; 'replicate' marks samples whose qPCR was run on the other replicate of the same collected sample instead
 Processed samples,qPCR from aliquot number,aliquot_number_for_qpcr,i,,
 Processed samples,notes,processed_notes,c,,
 Extraction aliquots,processed sample name,processed_sample_id,c,,

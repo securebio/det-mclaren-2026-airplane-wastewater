@@ -7,16 +7,17 @@ format:
     fig-format: svg
 ---
 
-This script reads the redacted sample-log exports and the BMC notification
-email under `data-raw/`, joins them into two analysis-ready tables, and
-writes them to `data/`:
+This script reads the redacted sample-log exports, the BMC notification
+email and the BCL-PR library map under `data-raw/`, and writes two
+analysis-ready tables to `data/`:
 
 - `data/processed-samples-metadata.rds`: one row per PR-experiment
   extraction; carries collection-side fields from the matching collected
   sample.
-- `data/libraries.tsv`: one row per BMC sequencing library; carries
-  all upstream fields via the (library → submission → aliquot → processed →
-  collected) join chain.
+- `data/libraries.tsv`: one row per sequencing library in the two
+  deliveries, with library-level fields only. Its `processed_sample_id`
+  joins it to the processed-samples table, and its `delivery_id` to the
+  hand-entered `data/deliveries.tsv`.
 
 ```{r setup}
 #| output: false
@@ -40,6 +41,9 @@ read_log_sheet <- function(sheet_name, file) {
   d <- dict |> filter(sheet == sheet_name)
   col_types <- str_c(d$readr_col_type, collapse = "")
   x <- read_csv(file, col_types = col_types, na = c("", "NA", "#N/A", "none"))
+  # Values that don't parse as their dictionary type become NA with only a
+  # warning; make that an error so the sheet or dictionary gets fixed.
+  stopifnot(nrow(problems(x)) == 0)
   stopifnot(identical(names(x), d$column_name))
   rename_lookup <- set_names(d$column_name, d$new_column_name)
   x |>
@@ -55,10 +59,19 @@ log_collected <- read_log_sheet(
 ) |>
   mutate(sample_received_time = hms::as_hms(sample_received_time))
 
+# The qPCR column holds the date of the sample's qPCR run, or "replicate"
+# when qPCR was run on the other replicate of the same collected sample
+# instead. Split it into a date and a flag.
 log_processed <- read_log_sheet(
   "Processed samples",
   here("data-raw", "sample-log", "processed-samples.csv")
-)
+) |>
+  mutate(
+    qpcr_date = as.Date(na_if(qpcr, "replicate")),
+    qpcr_on_other_replicate = qpcr %in% "replicate",
+    .after = qpcr
+  ) |>
+  select(-qpcr)
 
 log_aliquots <- read_log_sheet(
   "Extraction aliquots",
@@ -71,63 +84,93 @@ log_sequencing <- read_log_sheet(
 )
 ```
 
-## Parse BMC notification email
+## NAO-240212Esv libraries
 
 The BMC email lists one line per sequenced library in the format
-`    D24-NNNNNN : <submission_sample_id> (<i7+i5>)`. We extract those
-lines and build the library table.
+`    D24-NNNNNN : <submission_sample_id> (<i7+i5>)`. The sample log's
+sequencing submissions map each submission sample to the aliquot it came
+from and to its library preparation method.
 
 ```{r}
-email_lines <- here("data-raw", "bmc-email.txt") |> read_lines()
-lib_lines <- email_lines |>
-  str_subset("^    D24-[0-9]+ : ")
-
-provider <- tibble(raw = lib_lines) |>
-  mutate(
-    raw = raw |>
-      str_replace("^ +", "") |>
-      str_replace(" : ", " ") |>
-      str_replace_all("\\(|\\)", "")
+esv_libraries <- here("data-raw", "bmc-email.txt") |>
+  read_lines() |>
+  str_subset("^    D24-[0-9]+ : ") |>
+  str_match("(D24-([0-9]+)) : (\\S+)") |>
+  as_tibble(
+    .name_repair = \(x) c("line", "library_id", "number", "submission_sample_id")
   ) |>
-  separate(raw,
-    into = c("library_id_short", "submission_sample_id", "index_sequences"),
-    sep = " "
-  ) |>
-  mutate(
-    library_id = str_c("240212Esv_6656R_", library_id_short),
-    provider = "MIT BioMicro Center",
-    provider_abbrev = "MIT BMC",
+  left_join(log_sequencing, by = "submission_sample_id") |>
+  transmute(
+    delivery_id = "NAO-240212Esv",
+    library_id,
+    extraction_aliquot_id = submission_extraction_aliquot_id,
+    ribodepleted = str_detect(library_preparation_method, "rRNA Depletion"),
     # The first prep batch was D24-138001..138032; the second was
     # D24-138101 onward (a re-prep after a broken-tube incident).
-    provider_library_number = str_extract(library_id, "(?<=D24-)[0-9]+$") |>
-      as.integer(),
-    provider_prep_batch = if_else(provider_library_number >= 138101, 2L, 1L),
-    library_layout = "Paired-end",
-    platform = "Illumina",
-    instrument_model = "NovaSeq 6000"
-  ) |>
-  select(-provider_library_number, -library_id_short) |>
-  relocate(library_id)
+    prep_batch = if_else(as.integer(number) >= 138101, 2L, 1L)
+  )
 ```
 
-## Build BMC library manifest
+## BCL-PR-2025-08-11-a libraries
 
-Same `sample_source` / `sample_type` recodes apply here as for the
-processed-samples table.
+`data-raw/bcl-pr-libraries.tsv` gives each library's extraction aliquot
+and its BMC pool. We asked BMC to ribodeplete every library in this
+delivery, so all are marked ribodepleted.
 
 ```{r}
-bmc_libraries <- provider |>
-  left_join(log_sequencing, by = "submission_sample_id") |>
-  rename(extraction_aliquot_id = submission_extraction_aliquot_id) |>
-  left_join(log_aliquots, by = "extraction_aliquot_id") |>
-  left_join(log_processed, by = "processed_sample_id") |>
-  left_join(log_collected, by = "collected_sample_id") |>
-  mutate(
-    sample_source = fct_recode(sample_source, "BOS" = "BST"),
-    sample_type = fct_recode(sample_type, "airplane" = "triturator inflow")
-  )
+bclpr_libraries <- here("data-raw", "bcl-pr-libraries.tsv") |>
+  read_tsv(show_col_types = FALSE) |>
+  mutate(delivery_id = "BCL-PR-2025-08-11-a", ribodepleted = TRUE) |>
+  rename(library_pool = pool)
+```
 
-write_tsv(bmc_libraries, here("data", "libraries.tsv"))
+## Library table
+
+Each library's aliquot resolves to its processed sample through the
+sample log's extraction-aliquot sheet. The paper's samples are those in
+the sample log, which were collected from 2023-10-31 to 2023-12-22, so
+the library table includes only libraries made from them. The BCL-PR
+delivery also sequenced 18 libraries from treatment-plant samples
+collected outside that window (on one date in October 2023 and six
+weekly dates from January to February 2024). These 18 libraries have no
+processed sample in the log, so this step drops them.
+
+```{r}
+libraries <- bind_rows(esv_libraries, bclpr_libraries) |>
+  left_join(
+    log_aliquots |> select(extraction_aliquot_id, processed_sample_id),
+    by = "extraction_aliquot_id",
+    relationship = "many-to-one"
+  ) |>
+  relocate(library_id, delivery_id, extraction_aliquot_id, processed_sample_id)
+
+# Every library with no processed sample is a BCL-PR treatment-plant
+# library from outside the sample log's date window (2023-10-31 to
+# 2023-12-22); there are 18 of them.
+unresolved <- libraries |>
+  filter(is.na(processed_sample_id)) |>
+  mutate(
+    date = ymd(str_extract(extraction_aliquot_id, "(?<=^PR-)[0-9]{6}")),
+    site = str_extract(extraction_aliquot_id, "(?<=^PR-[0-9]{6}-)[A-Z]+")
+  )
+stopifnot(
+  !anyDuplicated(libraries$library_id),
+  nrow(unresolved) == 18,
+  all(unresolved$delivery_id == "BCL-PR-2025-08-11-a"),
+  all(unresolved$site %in% c("DCS", "DNI", "DSI")),
+  all(!between(unresolved$date, ymd("2023-10-31"), ymd("2023-12-22")))
+)
+
+libraries <- libraries |>
+  filter(!is.na(processed_sample_id))
+libraries |> count(delivery_id)
+
+write_tsv(libraries, here("data", "libraries.tsv"))
+
+# The hand-entered delivery table must cover exactly these deliveries
+deliveries <- here("data", "deliveries.tsv") |>
+  read_tsv(show_col_types = FALSE)
+stopifnot(setequal(deliveries$delivery_id, libraries$delivery_id))
 ```
 
 ## Build processed-sample metadata
@@ -170,5 +213,5 @@ write_rds(
 ```{r}
 processed_samples_metadata |> count(sample_type)
 processed_samples_metadata |> count(sample_source)
-bmc_libraries |> count(submission_sample_id) |> count(n, name = "n_libs")
+libraries |> count(delivery_id, ribodepleted)
 ```
