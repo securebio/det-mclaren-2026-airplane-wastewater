@@ -63,3 +63,21 @@ The Massachusetts COVID-19 dashboard archive
 (`data-raw/public/archived-covid-19-dashboard-2023-2024.xlsx`) has no
 cleaning step. The submitted manuscript read it directly; the revised
 manuscript uses neither it nor `data/qpcr.rds`.
+
+## Use of AI
+
+The scripts written for the revision relied heavily on AI. Claude Code
+(Anthropic), running Claude Opus 5, Opus 5.5 and Fable 5.2, wrote all
+of the code in the files below and drafted their text. The authors
+directed and reviewed the work, and rewrote parts of the text.
+
+- `00-download-mgs.sh`, `package-mgs-archive.sh`,
+  `03-prepare-mgs-data.qmd` and `04-prepare-human-virus-counts.qmd`,
+  which are new in the revision;
+- the revision's changes to `01-prepare-metadata.qmd`, `_helpers.R` and
+  this README.
+
+The original submission's code was written without AI tools. Claude
+Code was then used to extract that code from a private notebook into
+this repository, to scrub private details, and to write the README
+files and code comments.

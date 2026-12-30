@@ -21,6 +21,8 @@
 # The downloads directory defaults to data-raw/mgs/mclaren2026.1. A relative
 # output path is taken from the current directory, and a relative downloads
 # directory from the repository root.
+#
+# Written with Claude Code (Anthropic); see "Use of AI" in code/README.md.
 
 set -euo pipefail
 [[ $# -eq 1 || $# -eq 2 ]] ||
