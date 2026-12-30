@@ -8,6 +8,8 @@ format:
     df-print: paged
 ---
 
+Written with Claude Code (Anthropic); see "Use of AI" in `code/README.md`.
+
 Restricts the vertebrate-infecting virus (VV) counts in `data/vv-clade-counts.tsv.gz` to reads that could plausibly be human-derived, and writes `data/hv-clade-counts.tsv.gz`: one row per library and taxon, with the three clade-count columns recomputed from the retained reads. A library-taxon pair absent from the output has no retained reads. Also writes `data/hv-clade-counts-at-depth.tsv.gz`, the distinct human-virus reads expected in each library at a common sequencing depth; see [Distinct reads at a common depth](#distinct-reads-at-a-common-depth).
 
 The rule selects taxa whose directly assigned reads are retained. It does not select which taxa count as human viruses in later analyses, so the output has rows for taxa that fail the rule but have retained reads beneath them; see [What a row means](#what-a-row-means).

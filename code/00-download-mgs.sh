@@ -9,6 +9,8 @@
 # Usage: bash code/00-download-mgs.sh <results prefix> <delivery>
 # Needs the AWS CLI, jq, and AWS credentials that can read the results and
 # the index.
+#
+# Written with Claude Code (Anthropic); see "Use of AI" in code/README.md.
 
 set -euo pipefail
 [[ $# -eq 2 ]] || { echo "usage: $0 <results prefix> <delivery>" >&2; exit 2; }

@@ -7,6 +7,8 @@ format:
     toc: true
 ---
 
+Written with Claude Code (Anthropic); see "Use of AI" in `code/README.md`.
+
 For the revision, an updated version of the metagenomic sequencing (MGS) pipeline was rerun on two sequencing deliveries: NAO-240212Esv, which holds the 41 libraries of the original submission, and BCL-PR-2025-08-11-a, which was sequenced later and from which the revision uses 174 libraries, for 215 libraries in all. This script turns the pipeline's results for both deliveries into the tables that the revision's analyses read. It reads the results from `data-raw/mgs/mclaren2026.1/`, which holds either the unpacked Zenodo archive of the results (see the main `README.md`) or the files that `00-download-mgs.sh` downloads, and writes seven tables to `data/`.
 
 Four tables hold counts for each library.
